@@ -3,3 +3,4 @@
 pillow==12.3.0
 pytest==9.1.1
 pytest-xdist==3.8.0
+cryptography==51.0.1  # the tests sign tokens the way Supabase does
