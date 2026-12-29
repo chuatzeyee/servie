@@ -73,10 +73,11 @@ const NEXT: readonly string[] = ['/organisations', '/register'];
       </section>
 
       <section class="in">
-        <h2>How a team gets in</h2>
-        <p>One person registers the organisation and adds the others by e-mail address. Each signs in with Google, so there are no passwords to look after.
-          Registration is by invitation for now.</p>
-        <p>The database is in Singapore. The callers and staff that ticket exports name are stored as numbers, not as names. The <a href="#/privacy">privacy notice</a> says the rest.</p>
+        <h2>Getting started</h2>
+        <p>To start, you register your organisation and add your teammates by email address. Everyone signs in with Google, so there are no new passwords to remember.
+          For now, you need an invitation to register.</p>
+        <p>Your data is kept in a database in Singapore. When you import tickets, Servie replaces the names of callers and staff with numbers.
+          For the details, read the <a href="#/privacy">privacy notice</a>.</p>
       </section>
     </servie-frame>
   `,
