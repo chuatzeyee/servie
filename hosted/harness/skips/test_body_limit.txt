@@ -1,0 +1,3 @@
+# test_name: why the test cannot say anything about the function
+test_a_file_of_the_documented_size_gets_through: files are read in the browser here, and no request may pass 4 MB
+test_every_route_that_takes_a_file_is_known: files are read in the browser here, and no request may pass 4 MB

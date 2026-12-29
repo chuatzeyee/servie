@@ -1,0 +1,10 @@
+/* Servie's own tests: `ng test --configuration servie`. */
+{
+  "extends": "./tsconfig.spec.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@app/*": ["./src/app/*"], "@servie/*": ["./src/servie/*"] }
+  },
+  "include": ["src/servie/**/*.spec.ts", "src/**/*.d.ts"],
+  "exclude": []
+}

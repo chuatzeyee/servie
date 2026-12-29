@@ -1,0 +1,62 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  function:
+    name: Function
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: pip install -r hosted/requirements.txt
+      - run: npm ci --no-audit --no-fund
+        working-directory: hosted/reader
+      - run: hosted/check.sh
+      - run: python hosted/stack.py up
+      - name: The self-hosted server's tests, against the function
+        run: python hosted/prove.py -n 4
+      - name: Tests of what only Servie has
+        run: python hosted/prove.py own -n 4
+      - name: What the function said, if that failed
+        if: failure()
+        run: python hosted/stack.py logs
+
+  screens:
+    name: Screens
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NG_CLI_ANALYTICS: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+        working-directory: hosted/reader
+      - run: npx ng test --configuration servie --watch=false --browsers=ChromeHeadless
+      - run: node --test ../hosted/pages/pages.test.mjs

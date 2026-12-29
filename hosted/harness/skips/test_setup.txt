@@ -1,0 +1,3 @@
+# test_name: why the test cannot say anything about the function
+test_a_new_installation_prints_a_new_code_at_each_start: setup code
+test_a_database_with_a_user_prints_nothing_and_needs_nothing: setup code

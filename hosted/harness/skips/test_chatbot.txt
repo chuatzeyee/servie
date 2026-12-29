@@ -1,0 +1,15 @@
+test_admins_get_figures_even_when_no_article_matches: its model answers inside the Python process; hosted/tests/test_chatbot_ai.py has the same with a stand-in for Groq
+test_stats_need_tickets_view_too: its model answers inside the Python process; the same is in hosted/tests/test_chatbot_ai.py
+test_staff_and_engineers_never_get_the_stats_tools: its model answers inside the Python process; the same is in hosted/tests/test_chatbot_ai.py
+test_an_unlisted_article_is_only_for_staff_who_see_tickets: its model answers inside the Python process; the same, with and without one, is in hosted/tests/test_chatbot_ai.py
+test_staff_never_receive_ticket_numbers_or_problem_text: its model answers inside the Python process; the same is in hosted/tests/test_chatbot_ai.py
+test_tickets_switched_off_are_never_searched: its model answers inside the Python process; the same is in hosted/tests/test_chatbot_ai.py
+test_staff_log_keeps_the_real_ticket_ref: its model answers inside the Python process; the same is in hosted/tests/test_chatbot_ai.py
+test_engineers_with_tickets_access_still_see_ticket_numbers: its model answers inside the Python process; the same is in hosted/tests/test_chatbot_ai.py
+test_staff_s_model_reads_only_the_fix_with_ticket_numbers_blanked: its model answers inside the Python process; the same is in hosted/tests/test_chatbot_ai.py
+test_the_stream_sends_sources_first_then_the_answer_in_pieces_then_what_it_cited: sets the ticket system's address in the Python process only; hosted/tests/test_chatbot.py has it as a setting
+test_ask_answers_from_the_matching_articles_and_cites_them: sets the ticket system's address in the Python process only; hosted/tests/test_chatbot.py has it as a setting
+test_raise_a_ticket_opens_the_ticket_system_s_incident_form_once_it_is_configured: the form is a setting of the self-hosted server's operator; an organisation here has no setting for it, and the answer is always null
+test_only_managers_import_and_the_import_replaces_the_articles: expects the names of knowledge bases from a pack, which the hosted edition does not have; the rest of it is in hosted/tests/test_chatbot.py
+test_listed_knowledge_bases_decide_whatever_is_said_of_the_file: there is no pack that lists knowledge bases here: whoever imports says whether the file is open to everyone
+test_new_tickets_reach_the_index_in_the_background_while_the_old_one_answers: there is no index in memory here: a ticket is found as soon as it is stored (hosted/tests/test_search.py)

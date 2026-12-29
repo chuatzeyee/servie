@@ -1,0 +1,4 @@
+{
+  "imports": { "fflate": "npm:fflate@0.8.2" },
+  "compilerOptions": { "strict": true, "lib": ["deno.window", "dom"] }
+}

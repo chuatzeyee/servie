@@ -1,0 +1,40 @@
+# One local stack of Servie: a database like Supabase's and the edge runtime. Started by
+# hosted/stack.py, which names it, picks its ports and makes its passwords.
+name: servie-${STACK:?run hosted/stack.py}
+services:
+  db:
+    image: public.ecr.aws/supabase/postgres:17.6.1.121
+    container_name: servie-${STACK}-db
+    environment:
+      POSTGRES_PASSWORD: ${OWNER_PASSWORD:?}
+    # pg_cron and the others are not needed; the data lives in memory and goes with the container
+    command: [postgres, -c, config_file=/etc/postgresql/postgresql.conf, -c, log_min_messages=fatal,
+              -c, fsync=off, -c, synchronous_commit=off, -c, full_page_writes=off]
+    tmpfs: [/var/lib/postgresql/data]
+    ports: ["127.0.0.1:${DB_PORT:?}:5432"]
+    healthcheck:
+      # over the network: during its first start the server answers on its socket only
+      test: [CMD-SHELL, "pg_isready -U postgres -h 127.0.0.1"]
+      interval: 1s
+      timeout: 2s
+      retries: 90
+  edge:
+    image: public.ecr.aws/supabase/edge-runtime:v1.83.0
+    container_name: servie-${STACK}-edge
+    command: [start, --main-service, /servie/gateway, --policy, per_worker]
+    environment:
+      SERVIE_DB_URL: postgresql://servie_api:${API_PASSWORD:?}@db:5432/postgres
+      SERVIE_SIGNING_KEY: ${SIGNING_KEY:?}
+      GATEWAY_DB_URL: postgresql://supabase_admin:${OWNER_PASSWORD}@db:5432/postgres
+      SERVIE_DB_CONNECTIONS: ${DB_CONNECTIONS:-1}
+      DENO_DIR: /deno
+      DENO_NO_UPDATE_CHECK: "1"
+    volumes:
+      - ./gateway:/servie/gateway:ro
+      - ../supabase/functions:/servie/functions:ro
+      - deno:/deno
+    ports: ["127.0.0.1:${GATEWAY_PORT:?}:9000"]
+volumes:
+  deno:
+    name: servie-deno  # the packages, shared by every stack
+    external: true

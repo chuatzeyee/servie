@@ -1,0 +1,138 @@
+/* ---------- motion ---------- */
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes enter-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes exit-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+/* kept for existing .rise users */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* popovers grow from their anchored corner (set --pop-origin) */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--pop-dy, -4px)) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--pop-dy, -4px)) scale(0.98);
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sheet-down {
+  from {
+    transform: translateY(var(--drag-y, 0px));
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Entrance utilities. Fill mode is backwards, not both: the start frame holds during the
+   stagger delay, and once finished no transform lingers (a lingering transform would turn
+   the element into the containing block of any position: fixed drawer or popover inside it). */
+.enter {
+  animation: enter-rise var(--dur-3) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.enter-fade {
+  animation: enter-fade var(--dur-3) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.enter-scale {
+  animation: enter-scale var(--dur-2) var(--ease-out) backwards;
+}
+.rise {
+  animation: rise-in var(--dur-2) var(--ease-out) backwards;
+}
+.press {
+  transition: transform var(--dur-1) var(--ease-out);
+}
+.press:active {
+  transform: scale(0.98);
+}
+
+/* routed views fade and rise in once per module or tab switch (hosts are created once,
+   so data refreshes never replay it) */
+.main > router-outlet + *,
+.ta .content > router-outlet + * {
+  display: block;
+  animation: enter-rise var(--dur-3) var(--ease-out) backwards;
+}
+
+/* Sticky Ticket Analyser chrome: until [appStickyOffset] measures it (inline --sticky-h on
+   main.main wins), assume its usual height so focused rows never land under it */
+@media (min-width: 1001px) {
+  main.main:has(.ta > .chrome) {
+    --sticky-h: 114px;
+  }
+}
+
+/* popover recipe: add .pop-in when shown, .pop-out while leaving */
+.pop-in {
+  transform-origin: var(--pop-origin, top left);
+  animation: pop-in var(--dur-2) var(--ease-out) backwards;
+}
+.pop-out {
+  transform-origin: var(--pop-origin, top left);
+  animation: pop-out var(--dur-1) var(--ease-in-out) forwards;
+  pointer-events: none;
+}

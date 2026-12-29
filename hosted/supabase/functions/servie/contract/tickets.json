@@ -1,0 +1,1583 @@
+{
+ "default_rules": [
+  [
+   "topic",
+   "\\bmonitoring alert\\b|\\b(sensor|host|probe)\\b.{0,40}\\b(down|unreachable)\\b|threshold (exceeded|breached|reached)",
+   "Monitoring Alert",
+   8
+  ],
+  [
+   "topic",
+   "\\bbadge\\b|\\b(staff|visitor|building) pass\\b|door (lock|handle|access)|\\belevator\\b|air.?con(dition\\w*)?\\b|light bulb|water leak|plumbing|toilet|furniture|office chair",
+   "Facilities or Building",
+   9
+  ],
+  [
+   "topic",
+   "authenticator|\\bmfa\\b|\\b2fa\\b|(two|multi).?factor|one.?time (code|password|passcode)|security key",
+   "Authenticator or MFA",
+   10
+  ],
+  [
+   "topic",
+   "missing.{0,30}updat|cumulative update|windows update|\\bpatch(ing|es|ed)?\\b",
+   "Updates or Patching",
+   12
+  ],
+  [
+   "topic",
+   "\\busb (drive|stick)|thumb\\s*drive|hard\\s*(disk|drive)|\\bhdd\\b|\\bssd\\b|storage media|bitlocker",
+   "Storage Media or Hard Disk",
+   24
+  ],
+  [
+   "topic",
+   "offboard|\\bleaver\\b|last day (of|at) work|leaving the company",
+   "Offboarding",
+   26
+  ],
+  [
+   "topic",
+   "onboard|new (joiner|starter|hire|employee)",
+   "Onboarding",
+   27
+  ],
+  [
+   "topic",
+   "antivirus|anti-virus|virus (scan|definition)|malware|phishing",
+   "Antivirus or Malware",
+   28
+  ],
+  [
+   "topic",
+   "\\bvpn\\b|remote access|work from home|\\bwfh\\b",
+   "VPN or Remote Access",
+   30
+  ],
+  [
+   "topic",
+   "wi-?fi|wireless|\\blan\\b|network (port|point|slow|down)|no network|ethernet",
+   "Network Connectivity",
+   31
+  ],
+  [
+   "topic",
+   "outlook|e-?mail|mailbox|shared calendar",
+   "Email Issue",
+   32
+  ],
+  [
+   "topic",
+   "printer|printing|\\bprint\\b|toner|scanner|photocop",
+   "Printer Issue",
+   33
+  ],
+  [
+   "topic",
+   "password|account.{0,30}(lock|expire|disabled)|(unlock|reset).{0,20}account|new account",
+   "Account or Password",
+   34
+  ],
+  [
+   "topic",
+   "shared? (drive|folder)|network drive|\\bnas\\b|file server",
+   "Shared Drive Access",
+   35
+  ],
+  [
+   "topic",
+   "file transfer|\\bs?ftp\\b|transfer.{0,30}(file|data)|(file|data).{0,30}transfer|large file",
+   "File Transfer Issue",
+   36
+  ],
+  [
+   "topic",
+   "sharepoint|onedrive|\\bteams\\b|\\bslack\\b|intranet",
+   "Collaboration Platform",
+   37
+  ],
+  [
+   "topic",
+   "log\\s?in|log\\s?on|sign.?in|certificat|smart\\s*card",
+   "Login or Certificate Issue",
+   38
+  ],
+  [
+   "topic",
+   "purchas|procure|quotation|new order",
+   "Procurement",
+   39
+  ],
+  [
+   "topic",
+   "install|software|application|licen[cs]e|program",
+   "Software or Application Issue",
+   40
+  ],
+  [
+   "topic",
+   "laptop|desktop|workstation|monitor|docking|keyboard|mouse|headset|webcam|hardware|\\bpc\\b|battery|screen|cannot boot|\\bbsod\\b",
+   "Hardware Issue",
+   41
+  ],
+  [
+   "topic",
+   "access (right|to)|permission|authoris|authoriz|grant.{0,40}(access|right|control)",
+   "Access Rights",
+   42
+  ],
+  [
+   "topic",
+   "phone|mobile|\\bbyod\\b|\\bipad\\b|tablet|hotspot",
+   "Mobile or Phone",
+   43
+  ],
+  [
+   "topic",
+   "meeting room|video conferenc|projector|audio.?visual",
+   "Meeting Room or AV",
+   48
+  ],
+  [
+   "topic",
+   "status of (my|the)? ?(ticket|request|order)|check.{0,30}status",
+   "Ticket or Request Status",
+   49
+  ],
+  [
+   "topic",
+   "write.?off|inventory|\\basset\\b",
+   "Inventory or Asset",
+   50
+  ],
+  [
+   "topic",
+   "connect.{0,40}network|network.{0,40}connect|internet",
+   "Network Connectivity",
+   51
+  ],
+  [
+   "app",
+   "power automate",
+   "Power Automate",
+   12
+  ],
+  [
+   "app",
+   "\\bintune\\b",
+   "Intune",
+   13
+  ],
+  [
+   "app",
+   "vmware",
+   "VMware",
+   14
+  ],
+  [
+   "app",
+   "sql server",
+   "SQL Server",
+   15
+  ],
+  [
+   "app",
+   "tableau",
+   "Tableau",
+   16
+  ],
+  [
+   "app",
+   "power\\s*bi\\b",
+   "Power BI",
+   17
+  ],
+  [
+   "app",
+   "visual studio code|vs\\s*code",
+   "Visual Studio Code",
+   18
+  ],
+  [
+   "app",
+   "visual studio",
+   "Visual Studio",
+   19
+  ],
+  [
+   "app",
+   "\\bpython\\b",
+   "Python",
+   20
+  ],
+  [
+   "app",
+   "\\bdocker\\b",
+   "Docker",
+   21
+  ],
+  [
+   "app",
+   "\\bgitlab\\b",
+   "GitLab",
+   22
+  ],
+  [
+   "app",
+   "\\bgithub\\b",
+   "GitHub",
+   23
+  ],
+  [
+   "app",
+   "\\bjava\\b",
+   "Java",
+   24
+  ],
+  [
+   "app",
+   "acrobat|adobe (reader|standard|pro)",
+   "Adobe Acrobat",
+   25
+  ],
+  [
+   "app",
+   "photoshop",
+   "Adobe Photoshop",
+   26
+  ],
+  [
+   "app",
+   "\\badobe\\b",
+   "Adobe",
+   27
+  ],
+  [
+   "app",
+   "7\\s*-?zip",
+   "7-Zip",
+   28
+  ],
+  [
+   "app",
+   "\\bsap\\b",
+   "SAP",
+   29
+  ],
+  [
+   "app",
+   "servicenow",
+   "ServiceNow",
+   30
+  ],
+  [
+   "app",
+   "\\bsccm\\b|software cent(er|re)",
+   "SCCM/Software Center",
+   31
+  ],
+  [
+   "app",
+   "\\bteams\\b",
+   "Microsoft Teams",
+   32
+  ],
+  [
+   "app",
+   "\\bslack\\b",
+   "Slack",
+   33
+  ],
+  [
+   "app",
+   "sharepoint",
+   "SharePoint",
+   34
+  ],
+  [
+   "app",
+   "onedrive",
+   "OneDrive",
+   35
+  ],
+  [
+   "app",
+   "outlook",
+   "Outlook",
+   36
+  ],
+  [
+   "app",
+   "onenote",
+   "OneNote",
+   37
+  ],
+  [
+   "app",
+   "\\bvisio\\b",
+   "Visio",
+   38
+  ],
+  [
+   "app",
+   "ms project|microsoft project",
+   "Microsoft Project",
+   39
+  ],
+  [
+   "app",
+   "powerpoint",
+   "PowerPoint",
+   40
+  ],
+  [
+   "app",
+   "\\bexcel\\b",
+   "Excel",
+   41
+  ],
+  [
+   "app",
+   "(ms|microsoft) word|\\bword (document|file)",
+   "Word",
+   42
+  ],
+  [
+   "app",
+   "microsoft 365|\\bm365\\b|\\bo365\\b|office 365|(ms|microsoft) office",
+   "Microsoft Office",
+   43
+  ],
+  [
+   "app",
+   "\\bchrome\\b",
+   "Google Chrome",
+   44
+  ],
+  [
+   "app",
+   "firefox",
+   "Firefox",
+   45
+  ],
+  [
+   "app",
+   "microsoft edge",
+   "Microsoft Edge",
+   46
+  ],
+  [
+   "app",
+   "\\bzoom\\b",
+   "Zoom",
+   47
+  ],
+  [
+   "app",
+   "cumulative update|windows update|microsoft update",
+   "Windows Update",
+   48
+  ],
+  [
+   "app",
+   "\\bwindows\\b",
+   "Windows",
+   49
+  ],
+  [
+   "app",
+   "crowdstrike",
+   "CrowdStrike",
+   11
+  ],
+  [
+   "app",
+   "symantec",
+   "Symantec Endpoint Protection",
+   10
+  ]
+ ],
+ "context_topics": {
+  "alerts": "Monitoring Alert",
+  "facilities": "Facilities or Building"
+ },
+ "context_category_words": {
+  "alerts": [
+   "monitoring",
+   "monitoring alert"
+  ],
+  "facilities": [
+   "facilities",
+   "building issue"
+  ]
+ },
+ "group_rules": [],
+ "app_stop_words": [],
+ "software_topic": "Software or Application Issue",
+ "enquiry": "\\b(how (do|to|can)|is it possible|would like to (check|know|ask|enquire)|can i|may i know|any way to|what is the|clarif|enquir|inquir|advise|advice|question about|check (if|whether|with))\\b",
+ "issue": "\\b(not working|cannot|can't|unable|error|fail(ed|s|ure)?|down|hang|hung|crash|blocked|locked|stuck|slow|missing|corrupt|blank|frozen|no (access|response|display)|issue|problem|fault|broken|rejected|denied|expired)\\b",
+ "request": "\\b(request|set\\s?up|install|apply for|new account|create)\\b",
+ "install": "\\binstall(?:ing|ed)?\\s+(?:the\\s+|latest\\s+|a\\s+)*([A-Za-z][A-Za-z0-9.+#/_-]{1,28}(?:\\s+[A-Za-z0-9.+#/_-]{1,20}){0,2})",
+ "install_stop": [
+  "a",
+  "admin",
+  "after",
+  "an",
+  "and",
+  "anymore",
+  "app",
+  "application",
+  "applications",
+  "as",
+  "back",
+  "because",
+  "boot",
+  "but",
+  "by",
+  "cd",
+  "compliance",
+  "correct",
+  "couple",
+  "currently",
+  "data",
+  "desktop",
+  "disk",
+  "disks",
+  "drive",
+  "driver",
+  "drivers",
+  "due",
+  "error",
+  "few",
+  "for",
+  "from",
+  "hard",
+  "in",
+  "into",
+  "is",
+  "it",
+  "laptop",
+  "latest",
+  "like",
+  "management",
+  "many",
+  "my",
+  "never",
+  "new",
+  "of",
+  "on",
+  "onto",
+  "or",
+  "out",
+  "pc",
+  "profile",
+  "program",
+  "properly",
+  "rolled",
+  "run",
+  "same",
+  "secure",
+  "software",
+  "some",
+  "successfully",
+  "thank",
+  "that",
+  "the",
+  "their",
+  "there",
+  "this",
+  "times",
+  "to",
+  "together",
+  "update",
+  "updates",
+  "using",
+  "vendor",
+  "ver",
+  "version",
+  "via",
+  "was",
+  "weeks",
+  "well",
+  "were",
+  "when",
+  "win",
+  "windows",
+  "with",
+  "yesterday",
+  "you"
+ ],
+ "install_generic": [
+  "driver",
+  "drivers",
+  "os",
+  "software",
+  "update",
+  "updates",
+  "windows"
+ ],
+ "header_aliases": {
+  "number": [
+   "number"
+  ],
+  "opened": [
+   "opened"
+  ],
+  "description": [
+   "description",
+   "short description"
+  ],
+  "caller": [
+   "caller",
+   "opened for"
+  ],
+  "department": [
+   "department string",
+   "department",
+   "caller.department"
+  ],
+  "incident_type": [
+   "incident type",
+   "type"
+  ],
+  "category": [
+   "category"
+  ],
+  "subcategory": [
+   "subcategory"
+  ],
+  "state": [
+   "state"
+  ],
+  "assignment_group": [
+   "assignment group"
+  ],
+  "assigned_to": [
+   "assigned to"
+  ],
+  "location": [
+   "location"
+  ],
+  "priority": [
+   "priority"
+  ],
+  "resolved_at": [
+   "resolved",
+   "resolved at",
+   "resolved_at"
+  ],
+  "closed_at": [
+   "closed",
+   "closed at",
+   "closed_at"
+  ],
+  "resolution_notes": [
+   "resolution notes",
+   "close notes",
+   "close_notes"
+  ],
+  "close_code": [
+   "resolution code",
+   "close code",
+   "close_code"
+  ]
+ },
+ "text_limits": {
+  "number": 40,
+  "caller": 200,
+  "department": 120,
+  "incident_type": 80,
+  "category": 120,
+  "subcategory": 120,
+  "description": null,
+  "state": 40,
+  "assignment_group": 120,
+  "assigned_to": 200,
+  "location": 80,
+  "priority": 40,
+  "resolution_notes": null,
+  "close_code": 80
+ },
+ "fields": [
+  "number",
+  "description",
+  "opened",
+  "resolved_at",
+  "closed_at",
+  "caller",
+  "department",
+  "incident_type",
+  "category",
+  "subcategory",
+  "state",
+  "priority",
+  "assignment_group",
+  "assigned_to",
+  "location",
+  "resolution_notes",
+  "close_code"
+ ],
+ "systems": {
+  "servicenow": {
+   "name": "ServiceNow",
+   "logo": "servicenow.png",
+   "aliases": {
+    "number": [
+     "Number"
+    ],
+    "description": [
+     "Description",
+     "Short description"
+    ],
+    "caller": [
+     "Caller"
+    ],
+    "category": [
+     "Category"
+    ],
+    "subcategory": [
+     "Subcategory"
+    ],
+    "state": [
+     "State"
+    ],
+    "priority": [
+     "Priority"
+    ],
+    "assignment_group": [
+     "Assignment group"
+    ],
+    "assigned_to": [
+     "Assigned to"
+    ]
+   }
+  },
+  "jira-service-management": {
+   "name": "Jira Service Management",
+   "logo": "jira-service-management.svg",
+   "aliases": {
+    "number": [
+     "Issue key"
+    ],
+    "description": [
+     "Summary"
+    ],
+    "opened": [
+     "Created"
+    ],
+    "caller": [
+     "Reporter"
+    ],
+    "incident_type": [
+     "Issue Type"
+    ],
+    "state": [
+     "Status"
+    ],
+    "priority": [
+     "Priority"
+    ],
+    "assigned_to": [
+     "Assignee"
+    ],
+    "close_code": [
+     "Resolution"
+    ]
+   }
+  },
+  "zendesk": {
+   "name": "Zendesk",
+   "logo": "zendesk.svg",
+   "aliases": {
+    "number": [
+     "ID"
+    ],
+    "description": [
+     "Subject"
+    ],
+    "opened": [
+     "Created at"
+    ],
+    "resolved_at": [
+     "Solved at"
+    ],
+    "caller": [
+     "Requester"
+    ],
+    "department": [
+     "Organization"
+    ],
+    "incident_type": [
+     "Ticket type"
+    ],
+    "state": [
+     "Status"
+    ],
+    "priority": [
+     "Priority"
+    ],
+    "assignment_group": [
+     "Group"
+    ],
+    "assigned_to": [
+     "Assignee"
+    ]
+   }
+  },
+  "freshservice": {
+   "name": "Freshservice",
+   "logo": "freshservice.svg",
+   "aliases": {
+    "number": [
+     "ID"
+    ],
+    "description": [
+     "Description"
+    ],
+    "opened": [
+     "Created Date"
+    ],
+    "resolved_at": [
+     "Resolved Date"
+    ],
+    "closed_at": [
+     "Closed Date"
+    ],
+    "incident_type": [
+     "Type"
+    ],
+    "category": [
+     "Service Category"
+    ],
+    "state": [
+     "Status"
+    ],
+    "priority": [
+     "Priority"
+    ]
+   }
+  },
+  "freshdesk": {
+   "name": "Freshdesk",
+   "logo": "freshdesk.svg",
+   "aliases": {
+    "description": [
+     "Subject"
+    ],
+    "resolved_at": [
+     "Resolved date"
+    ],
+    "caller": [
+     "Requester name"
+    ],
+    "state": [
+     "Status"
+    ],
+    "priority": [
+     "Priority"
+    ],
+    "assignment_group": [
+     "Group name"
+    ]
+   }
+  },
+  "servicedesk-plus": {
+   "name": "ManageEngine ServiceDesk Plus",
+   "logo": "servicedesk-plus.svg",
+   "aliases": {
+    "number": [
+     "Request ID"
+    ],
+    "description": [
+     "Subject"
+    ],
+    "opened": [
+     "Created Time"
+    ],
+    "caller": [
+     "Requester"
+    ],
+    "category": [
+     "Category"
+    ],
+    "subcategory": [
+     "Subcategory"
+    ],
+    "state": [
+     "Request Status"
+    ],
+    "priority": [
+     "Priority"
+    ],
+    "assignment_group": [
+     "Group"
+    ]
+   }
+  },
+  "bmc-helix": {
+   "name": "BMC Helix",
+   "logo": "bmc-helix.svg",
+   "aliases": {
+    "number": [
+     "Display Id"
+    ],
+    "description": [
+     "Summary"
+    ],
+    "priority": [
+     "Priority"
+    ],
+    "assigned_to": [
+     "Assignee name"
+    ]
+   }
+  },
+  "ivanti": {
+   "name": "Ivanti",
+   "logo": "ivanti.png",
+   "aliases": {
+    "number": [
+     "Incident"
+    ],
+    "description": [
+     "Summary"
+    ],
+    "opened": [
+     "Created On"
+    ],
+    "caller": [
+     "Customer"
+    ],
+    "category": [
+     "Category"
+    ],
+    "state": [
+     "Status"
+    ],
+    "priority": [
+     "Priority"
+    ],
+    "assignment_group": [
+     "Team"
+    ],
+    "assigned_to": [
+     "Owner"
+    ],
+    "location": [
+     "Location"
+    ]
+   }
+  },
+  "solarwinds": {
+   "name": "SolarWinds Service Desk",
+   "logo": "solarwinds.svg",
+   "aliases": {
+    "number": [
+     "Number"
+    ],
+    "description": [
+     "Description",
+     "Title"
+    ],
+    "opened": [
+     "Created At"
+    ],
+    "caller": [
+     "Requester"
+    ],
+    "department": [
+     "Department"
+    ],
+    "category": [
+     "Category"
+    ],
+    "subcategory": [
+     "Subcategory"
+    ],
+    "state": [
+     "State"
+    ],
+    "priority": [
+     "Priority"
+    ],
+    "assigned_to": [
+     "Assigned To"
+    ],
+    "location": [
+     "Site"
+    ],
+    "close_code": [
+     "Resolution code"
+    ]
+   }
+  },
+  "glpi": {
+   "name": "GLPI",
+   "logo": "glpi.svg",
+   "aliases": {
+    "number": [
+     "ID"
+    ],
+    "description": [
+     "Description",
+     "Title"
+    ],
+    "opened": [
+     "Opening date"
+    ],
+    "resolved_at": [
+     "Resolution date"
+    ],
+    "closed_at": [
+     "Closing date"
+    ],
+    "category": [
+     "Category"
+    ],
+    "state": [
+     "Status"
+    ],
+    "priority": [
+     "Priority"
+    ]
+   }
+  },
+  "zammad": {
+   "name": "Zammad",
+   "logo": "zammad.svg",
+   "aliases": {
+    "number": [
+     "#"
+    ],
+    "description": [
+     "Title"
+    ],
+    "opened": [
+     "Created At"
+    ],
+    "closed_at": [
+     "Closed At"
+    ],
+    "caller": [
+     "Customer"
+    ],
+    "department": [
+     "Organization"
+    ],
+    "state": [
+     "State"
+    ],
+    "priority": [
+     "Priority"
+    ],
+    "assignment_group": [
+     "Group"
+    ],
+    "assigned_to": [
+     "Owner"
+    ]
+   }
+  },
+  "osticket": {
+   "name": "osTicket",
+   "logo": "osticket.png",
+   "aliases": {
+    "number": [
+     "Ticket Number"
+    ],
+    "description": [
+     "Subject"
+    ],
+    "opened": [
+     "Date Created"
+    ],
+    "closed_at": [
+     "Closed Date"
+    ],
+    "caller": [
+     "From"
+    ],
+    "department": [
+     "Department"
+    ],
+    "category": [
+     "Help Topic"
+    ],
+    "state": [
+     "Current Status"
+    ],
+    "priority": [
+     "Priority"
+    ],
+    "assignment_group": [
+     "Team Assigned"
+    ],
+    "assigned_to": [
+     "Agent Assigned"
+    ]
+   }
+  },
+  "other": {
+   "name": "Another system",
+   "logo": null,
+   "aliases": {}
+  }
+ },
+ "common_names": {
+  "number": [
+   "number",
+   "ticket number",
+   "ticket id",
+   "ticket no",
+   "ticket",
+   "request id",
+   "case number",
+   "incident number",
+   "issue key",
+   "key",
+   "reference",
+   "id",
+   "#"
+  ],
+  "description": [
+   "description",
+   "short description",
+   "summary",
+   "subject",
+   "title"
+  ],
+  "opened": [
+   "opened",
+   "opened at",
+   "created",
+   "created at",
+   "created on",
+   "created date",
+   "created time",
+   "creation date",
+   "date created",
+   "date opened"
+  ],
+  "resolved_at": [
+   "resolved",
+   "resolved at",
+   "resolved on",
+   "resolved date",
+   "resolved time",
+   "resolution date",
+   "solved at",
+   "date resolved"
+  ],
+  "closed_at": [
+   "closed",
+   "closed at",
+   "closed on",
+   "closed date",
+   "closed time",
+   "closing date",
+   "date closed"
+  ],
+  "caller": [
+   "caller",
+   "requester",
+   "requester name",
+   "requested by",
+   "customer",
+   "reporter",
+   "opened for"
+  ],
+  "department": [
+   "department",
+   "organization",
+   "organisation",
+   "company"
+  ],
+  "incident_type": [
+   "incident type",
+   "ticket type",
+   "issue type",
+   "request type",
+   "type"
+  ],
+  "category": [
+   "category"
+  ],
+  "subcategory": [
+   "subcategory",
+   "sub category"
+  ],
+  "state": [
+   "state",
+   "status"
+  ],
+  "priority": [
+   "priority"
+  ],
+  "assignment_group": [
+   "assignment group",
+   "assigned group",
+   "group",
+   "group name",
+   "team"
+  ],
+  "assigned_to": [
+   "assigned to",
+   "assignee",
+   "agent",
+   "technician",
+   "owner"
+  ],
+  "location": [
+   "location",
+   "site"
+  ],
+  "resolution_notes": [
+   "resolution notes",
+   "close notes"
+  ],
+  "close_code": [
+   "resolution code",
+   "close code"
+  ]
+ },
+ "people": {
+  "word": "[^\\W\\d_]+(?:['\\u2019-](?!s\\b)[^\\W\\d_]+)*",
+  "email": "(?<![\\w.+-])[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+",
+  "personal_data": [
+   "(?<![\\w.])\\+\\d[\\d ()-]{7,17}\\d",
+   "(?<![\\w-])\\(?0?\\d{2,4}\\)?[ -]\\d{3,4}[ -]\\d{3,4}(?![\\w-])",
+   "(?<![\\w-])(?<!\\d\\.)(?:(?!20)[2-9]\\d{3}[ -]?\\d{4}|\\d{5}[ -]\\d{5,6}|\\d{3}-\\d{4}|\\d{9,11})(?![\\w-])"
+  ],
+  "account": "(?i)\\b((?:users[\\\\/]|(?:(?-i:(?<![\\\\/:.\\w-])(?!HK)[A-Z][A-Z0-9-]{1,14})|corp)\\\\))[\\w.-]+",
+  "around_names": [
+   "(\\b(?i:(?:full |user |staff |caller )?name|caller|requestor|requester|contact(?: person)?|poc|owner|reported by|on behalf of)[ \\t]*(?:[:=][ \\t]*|(?<=of )|(?<=by )))[A-Z][\\w'\\u2019-]*(?:[ \\t]+[A-Z][\\w'\\u2019-]*){0,4}",
+   "\\b((?:[Dd]ear|DEAR|[Hh]i|HI|[Hh]ello|Mr|Ms|Mrs|Mdm|Miss|Dr|Prof)\\b[.,]?[ \\t]+)(?!(?:Team|All|Sir|Sirs|Madam|IT|Help|Helpdesk|Support|There|Colleague|Colleagues|Admin|I|We|Please|Pls|Kindly|Can|Could|My|The|This)\\b)[A-Z][\\w'\\u2019-]*(?:[ \\t]+[A-Z][\\w'\\u2019-]*){0,4}",
+   "(\\b(?i:regards|rgds|thanks|thank you|cheers|sincerely)\\b[ \\t]*[,.!]*\\s+)(?!(?:Team|All|Sir|Sirs|Madam|IT|Help|Helpdesk|Support|There|Colleague|Colleagues|Admin|I|We|Please|Pls|Kindly|Can|Could|My|The|This)\\b)[A-Z][\\w'\\u2019-]*(?:[ \\t]+[A-Z][\\w'\\u2019-]*){0,4}(?=[ \\t]*[,.]?[ \\t]*(?:\\n|$))"
+  ],
+  "ordinary": [
+   "an",
+   "ann",
+   "art",
+   "ban",
+   "bill",
+   "can",
+   "chat",
+   "dash",
+   "dean",
+   "don",
+   "end",
+   "faith",
+   "fan",
+   "gay",
+   "grace",
+   "grant",
+   "han",
+   "hang",
+   "hope",
+   "it",
+   "jack",
+   "joy",
+   "key",
+   "lan",
+   "law",
+   "lay",
+   "long",
+   "low",
+   "mac",
+   "man",
+   "mark",
+   "max",
+   "may",
+   "men",
+   "pin",
+   "ping",
+   "ram",
+   "ray",
+   "rose",
+   "sim",
+   "sin",
+   "so",
+   "son",
+   "sue",
+   "sun",
+   "tag",
+   "tan",
+   "the",
+   "to",
+   "wan",
+   "will",
+   "win",
+   "wing",
+   "yes",
+   "you",
+   "young"
+  ],
+  "most_words": 8
+ },
+ "letters": {
+  "alike": [
+   "iı",
+   "sſ",
+   "µμ",
+   "ͅιι",
+   "ΐΐ",
+   "ΰΰ",
+   "βϐ",
+   "εϵ",
+   "θϑ",
+   "κϰ",
+   "πϖ",
+   "ρϱ",
+   "ςσ",
+   "φϕ",
+   "вᲀ",
+   "дᲁ",
+   "оᲂ",
+   "сᲃ",
+   "тᲄᲅ",
+   "ъᲆ",
+   "ѣᲇ",
+   "ᲈꙋ",
+   "ṡẛ",
+   "ﬅﬆ"
+  ],
+  "odd_capitals": {
+   "İ": "i",
+   "ǅ": "ǆ",
+   "ǈ": "ǉ",
+   "ǋ": "ǌ",
+   "ǲ": "ǳ",
+   "ϴ": "θ",
+   "ẞ": "ß",
+   "ᾈ": "ᾀ",
+   "ᾉ": "ᾁ",
+   "ᾊ": "ᾂ",
+   "ᾋ": "ᾃ",
+   "ᾌ": "ᾄ",
+   "ᾍ": "ᾅ",
+   "ᾎ": "ᾆ",
+   "ᾏ": "ᾇ",
+   "ᾘ": "ᾐ",
+   "ᾙ": "ᾑ",
+   "ᾚ": "ᾒ",
+   "ᾛ": "ᾓ",
+   "ᾜ": "ᾔ",
+   "ᾝ": "ᾕ",
+   "ᾞ": "ᾖ",
+   "ᾟ": "ᾗ",
+   "ᾨ": "ᾠ",
+   "ᾩ": "ᾡ",
+   "ᾪ": "ᾢ",
+   "ᾫ": "ᾣ",
+   "ᾬ": "ᾤ",
+   "ᾭ": "ᾥ",
+   "ᾮ": "ᾦ",
+   "ᾯ": "ᾧ",
+   "ᾼ": "ᾳ",
+   "ῌ": "ῃ",
+   "ῼ": "ῳ",
+   "Ω": "ω",
+   "K": "k",
+   "Å": "å"
+  },
+  "casefold": {
+   "µ": "μ",
+   "ß": "ss",
+   "ŉ": "ʼn",
+   "ſ": "s",
+   "ǰ": "ǰ",
+   "ͅ": "ι",
+   "ΐ": "ΐ",
+   "ΰ": "ΰ",
+   "ς": "σ",
+   "ϐ": "β",
+   "ϑ": "θ",
+   "ϕ": "φ",
+   "ϖ": "π",
+   "ϰ": "κ",
+   "ϱ": "ρ",
+   "ϵ": "ε",
+   "և": "եւ",
+   "Ꭰ": "Ꭰ",
+   "Ꭱ": "Ꭱ",
+   "Ꭲ": "Ꭲ",
+   "Ꭳ": "Ꭳ",
+   "Ꭴ": "Ꭴ",
+   "Ꭵ": "Ꭵ",
+   "Ꭶ": "Ꭶ",
+   "Ꭷ": "Ꭷ",
+   "Ꭸ": "Ꭸ",
+   "Ꭹ": "Ꭹ",
+   "Ꭺ": "Ꭺ",
+   "Ꭻ": "Ꭻ",
+   "Ꭼ": "Ꭼ",
+   "Ꭽ": "Ꭽ",
+   "Ꭾ": "Ꭾ",
+   "Ꭿ": "Ꭿ",
+   "Ꮀ": "Ꮀ",
+   "Ꮁ": "Ꮁ",
+   "Ꮂ": "Ꮂ",
+   "Ꮃ": "Ꮃ",
+   "Ꮄ": "Ꮄ",
+   "Ꮅ": "Ꮅ",
+   "Ꮆ": "Ꮆ",
+   "Ꮇ": "Ꮇ",
+   "Ꮈ": "Ꮈ",
+   "Ꮉ": "Ꮉ",
+   "Ꮊ": "Ꮊ",
+   "Ꮋ": "Ꮋ",
+   "Ꮌ": "Ꮌ",
+   "Ꮍ": "Ꮍ",
+   "Ꮎ": "Ꮎ",
+   "Ꮏ": "Ꮏ",
+   "Ꮐ": "Ꮐ",
+   "Ꮑ": "Ꮑ",
+   "Ꮒ": "Ꮒ",
+   "Ꮓ": "Ꮓ",
+   "Ꮔ": "Ꮔ",
+   "Ꮕ": "Ꮕ",
+   "Ꮖ": "Ꮖ",
+   "Ꮗ": "Ꮗ",
+   "Ꮘ": "Ꮘ",
+   "Ꮙ": "Ꮙ",
+   "Ꮚ": "Ꮚ",
+   "Ꮛ": "Ꮛ",
+   "Ꮜ": "Ꮜ",
+   "Ꮝ": "Ꮝ",
+   "Ꮞ": "Ꮞ",
+   "Ꮟ": "Ꮟ",
+   "Ꮠ": "Ꮠ",
+   "Ꮡ": "Ꮡ",
+   "Ꮢ": "Ꮢ",
+   "Ꮣ": "Ꮣ",
+   "Ꮤ": "Ꮤ",
+   "Ꮥ": "Ꮥ",
+   "Ꮦ": "Ꮦ",
+   "Ꮧ": "Ꮧ",
+   "Ꮨ": "Ꮨ",
+   "Ꮩ": "Ꮩ",
+   "Ꮪ": "Ꮪ",
+   "Ꮫ": "Ꮫ",
+   "Ꮬ": "Ꮬ",
+   "Ꮭ": "Ꮭ",
+   "Ꮮ": "Ꮮ",
+   "Ꮯ": "Ꮯ",
+   "Ꮰ": "Ꮰ",
+   "Ꮱ": "Ꮱ",
+   "Ꮲ": "Ꮲ",
+   "Ꮳ": "Ꮳ",
+   "Ꮴ": "Ꮴ",
+   "Ꮵ": "Ꮵ",
+   "Ꮶ": "Ꮶ",
+   "Ꮷ": "Ꮷ",
+   "Ꮸ": "Ꮸ",
+   "Ꮹ": "Ꮹ",
+   "Ꮺ": "Ꮺ",
+   "Ꮻ": "Ꮻ",
+   "Ꮼ": "Ꮼ",
+   "Ꮽ": "Ꮽ",
+   "Ꮾ": "Ꮾ",
+   "Ꮿ": "Ꮿ",
+   "Ᏸ": "Ᏸ",
+   "Ᏹ": "Ᏹ",
+   "Ᏺ": "Ᏺ",
+   "Ᏻ": "Ᏻ",
+   "Ᏼ": "Ᏼ",
+   "Ᏽ": "Ᏽ",
+   "ᏸ": "Ᏸ",
+   "ᏹ": "Ᏹ",
+   "ᏺ": "Ᏺ",
+   "ᏻ": "Ᏻ",
+   "ᏼ": "Ᏼ",
+   "ᏽ": "Ᏽ",
+   "ᲀ": "в",
+   "ᲁ": "д",
+   "ᲂ": "о",
+   "ᲃ": "с",
+   "ᲄ": "т",
+   "ᲅ": "т",
+   "ᲆ": "ъ",
+   "ᲇ": "ѣ",
+   "ᲈ": "ꙋ",
+   "ẖ": "ẖ",
+   "ẗ": "ẗ",
+   "ẘ": "ẘ",
+   "ẙ": "ẙ",
+   "ẚ": "aʾ",
+   "ẛ": "ṡ",
+   "ẞ": "ss",
+   "ὐ": "ὐ",
+   "ὒ": "ὒ",
+   "ὔ": "ὔ",
+   "ὖ": "ὖ",
+   "ᾀ": "ἀι",
+   "ᾁ": "ἁι",
+   "ᾂ": "ἂι",
+   "ᾃ": "ἃι",
+   "ᾄ": "ἄι",
+   "ᾅ": "ἅι",
+   "ᾆ": "ἆι",
+   "ᾇ": "ἇι",
+   "ᾈ": "ἀι",
+   "ᾉ": "ἁι",
+   "ᾊ": "ἂι",
+   "ᾋ": "ἃι",
+   "ᾌ": "ἄι",
+   "ᾍ": "ἅι",
+   "ᾎ": "ἆι",
+   "ᾏ": "ἇι",
+   "ᾐ": "ἠι",
+   "ᾑ": "ἡι",
+   "ᾒ": "ἢι",
+   "ᾓ": "ἣι",
+   "ᾔ": "ἤι",
+   "ᾕ": "ἥι",
+   "ᾖ": "ἦι",
+   "ᾗ": "ἧι",
+   "ᾘ": "ἠι",
+   "ᾙ": "ἡι",
+   "ᾚ": "ἢι",
+   "ᾛ": "ἣι",
+   "ᾜ": "ἤι",
+   "ᾝ": "ἥι",
+   "ᾞ": "ἦι",
+   "ᾟ": "ἧι",
+   "ᾠ": "ὠι",
+   "ᾡ": "ὡι",
+   "ᾢ": "ὢι",
+   "ᾣ": "ὣι",
+   "ᾤ": "ὤι",
+   "ᾥ": "ὥι",
+   "ᾦ": "ὦι",
+   "ᾧ": "ὧι",
+   "ᾨ": "ὠι",
+   "ᾩ": "ὡι",
+   "ᾪ": "ὢι",
+   "ᾫ": "ὣι",
+   "ᾬ": "ὤι",
+   "ᾭ": "ὥι",
+   "ᾮ": "ὦι",
+   "ᾯ": "ὧι",
+   "ᾲ": "ὰι",
+   "ᾳ": "αι",
+   "ᾴ": "άι",
+   "ᾶ": "ᾶ",
+   "ᾷ": "ᾶι",
+   "ᾼ": "αι",
+   "ι": "ι",
+   "ῂ": "ὴι",
+   "ῃ": "ηι",
+   "ῄ": "ήι",
+   "ῆ": "ῆ",
+   "ῇ": "ῆι",
+   "ῌ": "ηι",
+   "ῒ": "ῒ",
+   "ΐ": "ΐ",
+   "ῖ": "ῖ",
+   "ῗ": "ῗ",
+   "ῢ": "ῢ",
+   "ΰ": "ΰ",
+   "ῤ": "ῤ",
+   "ῦ": "ῦ",
+   "ῧ": "ῧ",
+   "ῲ": "ὼι",
+   "ῳ": "ωι",
+   "ῴ": "ώι",
+   "ῶ": "ῶ",
+   "ῷ": "ῶι",
+   "ῼ": "ωι",
+   "ꭰ": "Ꭰ",
+   "ꭱ": "Ꭱ",
+   "ꭲ": "Ꭲ",
+   "ꭳ": "Ꭳ",
+   "ꭴ": "Ꭴ",
+   "ꭵ": "Ꭵ",
+   "ꭶ": "Ꭶ",
+   "ꭷ": "Ꭷ",
+   "ꭸ": "Ꭸ",
+   "ꭹ": "Ꭹ",
+   "ꭺ": "Ꭺ",
+   "ꭻ": "Ꭻ",
+   "ꭼ": "Ꭼ",
+   "ꭽ": "Ꭽ",
+   "ꭾ": "Ꭾ",
+   "ꭿ": "Ꭿ",
+   "ꮀ": "Ꮀ",
+   "ꮁ": "Ꮁ",
+   "ꮂ": "Ꮂ",
+   "ꮃ": "Ꮃ",
+   "ꮄ": "Ꮄ",
+   "ꮅ": "Ꮅ",
+   "ꮆ": "Ꮆ",
+   "ꮇ": "Ꮇ",
+   "ꮈ": "Ꮈ",
+   "ꮉ": "Ꮉ",
+   "ꮊ": "Ꮊ",
+   "ꮋ": "Ꮋ",
+   "ꮌ": "Ꮌ",
+   "ꮍ": "Ꮍ",
+   "ꮎ": "Ꮎ",
+   "ꮏ": "Ꮏ",
+   "ꮐ": "Ꮐ",
+   "ꮑ": "Ꮑ",
+   "ꮒ": "Ꮒ",
+   "ꮓ": "Ꮓ",
+   "ꮔ": "Ꮔ",
+   "ꮕ": "Ꮕ",
+   "ꮖ": "Ꮖ",
+   "ꮗ": "Ꮗ",
+   "ꮘ": "Ꮘ",
+   "ꮙ": "Ꮙ",
+   "ꮚ": "Ꮚ",
+   "ꮛ": "Ꮛ",
+   "ꮜ": "Ꮜ",
+   "ꮝ": "Ꮝ",
+   "ꮞ": "Ꮞ",
+   "ꮟ": "Ꮟ",
+   "ꮠ": "Ꮠ",
+   "ꮡ": "Ꮡ",
+   "ꮢ": "Ꮢ",
+   "ꮣ": "Ꮣ",
+   "ꮤ": "Ꮤ",
+   "ꮥ": "Ꮥ",
+   "ꮦ": "Ꮦ",
+   "ꮧ": "Ꮧ",
+   "ꮨ": "Ꮨ",
+   "ꮩ": "Ꮩ",
+   "ꮪ": "Ꮪ",
+   "ꮫ": "Ꮫ",
+   "ꮬ": "Ꮬ",
+   "ꮭ": "Ꮭ",
+   "ꮮ": "Ꮮ",
+   "ꮯ": "Ꮯ",
+   "ꮰ": "Ꮰ",
+   "ꮱ": "Ꮱ",
+   "ꮲ": "Ꮲ",
+   "ꮳ": "Ꮳ",
+   "ꮴ": "Ꮴ",
+   "ꮵ": "Ꮵ",
+   "ꮶ": "Ꮶ",
+   "ꮷ": "Ꮷ",
+   "ꮸ": "Ꮸ",
+   "ꮹ": "Ꮹ",
+   "ꮺ": "Ꮺ",
+   "ꮻ": "Ꮻ",
+   "ꮼ": "Ꮼ",
+   "ꮽ": "Ꮽ",
+   "ꮾ": "Ꮾ",
+   "ꮿ": "Ꮿ",
+   "ﬀ": "ff",
+   "ﬁ": "fi",
+   "ﬂ": "fl",
+   "ﬃ": "ffi",
+   "ﬄ": "ffl",
+   "ﬅ": "st",
+   "ﬆ": "st",
+   "ﬓ": "մն",
+   "ﬔ": "մե",
+   "ﬕ": "մի",
+   "ﬖ": "վն",
+   "ﬗ": "մխ"
+  }
+ }
+}

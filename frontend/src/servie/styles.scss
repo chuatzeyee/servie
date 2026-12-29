@@ -1,0 +1,13 @@
+// Servie's styles: the shared ones, then its own tokens and the few rules where the two products part.
+// The order is that of src/styles.scss; reduced motion stays last.
+@import "../styles/tokens";
+@import "tokens";
+@import "../styles/base";
+@import "../styles/motion";
+@import "../styles/sheet";
+@import "../styles/buttons";
+@import "../styles/forms";
+@import "../styles/surfaces";
+@import "../styles/responsive";
+@import "own";
+@import "../styles/reduced-motion";

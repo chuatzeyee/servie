@@ -1,0 +1,3 @@
+# test_name: why the test cannot say anything about the function
+test_the_first_seeding_lists_every_category_a_task_has: runs the self-hosted seeding in the process and expects capitals before small letters, as SQLite sorts; here registering seeds in SQL, before there is any task
+test_an_accepted_request_is_a_request_when_that_is_listed: takes for granted that its first request is number 1; hosted/tests/test_intake.py has the same, listed and not

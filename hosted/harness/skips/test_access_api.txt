@@ -1,0 +1,2 @@
+# test_name: why the test cannot say anything about the function
+test_lockout_rolls_back_disable_and_delete: patches a Python function to refuse; hosted/tests/test_last_administrator.py shows that a refused change is undone

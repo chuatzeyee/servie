@@ -1,0 +1,5 @@
+# test_name: why the test cannot say anything about the function
+test_ai_classify_is_manager_only_and_marks_source: puts a provider into the process; hosted/tests/test_ticket_ai.py does it with the stand-in for the AI service
+test_ai_classify_keeps_rule_application_when_ai_names_none: puts a provider into the process; hosted/tests/test_ticket_ai.py does it with the stand-in for the AI service
+test_ai_classify_logs_failed_chunks: puts a provider into the process; hosted/tests/test_ticket_ai.py does it with the stand-in for the AI service
+test_ai_classify_requires_azure: names the self-hosted providers; here an administrator turns the AI on (hosted/tests/test_ticket_ai.py)

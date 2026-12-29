@@ -1,0 +1,2 @@
+# test_name: why the test cannot say anything about the function
+*: holds one request inside a Python function while another runs; the module needs races of its own in hosted/tests

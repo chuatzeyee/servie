@@ -1,0 +1,71 @@
+# Builds Servie's screens and publishes them to GitHub Pages. In the repository chuatzeyee/servie this
+# file is .github/workflows/pages.yml, and the Pages source is "GitHub Actions".
+#
+# It reads two repository variables, both public by design, and no secret:
+#   SERVIE_PROJECT_URL       https://<project>.supabase.co
+#   SERVIE_PUBLISHABLE_KEY   sb_publishable_...
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# One at a time; one that is publishing is allowed to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: The ticket reader's one package
+        run: npm ci --prefix ../hosted/reader
+      - name: Test Servie's own parts
+        run: npx ng test --configuration servie --watch=false --browsers=ChromeHeadless
+      - name: Test what finishes and checks a build
+        run: node --test ../hosted/pages/pages.test.mjs
+      - name: Build
+        run: npx ng build --configuration servie
+      - name: Write in the project and the policy, then look for what must not be published
+        env:
+          SERVIE_PROJECT_URL: ${{ vars.SERVIE_PROJECT_URL }}
+          SERVIE_PUBLISHABLE_KEY: ${{ vars.SERVIE_PUBLISHABLE_KEY }}
+        run: |
+          node ../hosted/pages/finish.mjs dist/servie/browser
+          node ../hosted/pages/check.mjs dist/servie/browser
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: frontend/dist/servie/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

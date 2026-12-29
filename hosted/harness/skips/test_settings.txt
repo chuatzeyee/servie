@@ -1,0 +1,5 @@
+# test_name: why the test cannot say anything about the function
+test_no_approval_registers_active_with_default_profile: patches the starter values in the process; here nobody joins unless an administrator adds them
+test_approval_off_refused_while_default_joiner_manages_admin: patches the starter values in the process; approval cannot be switched off here at all
+test_admin_manage_default_refused_while_approval_off: patches the starter values in the process; approval cannot be switched off here at all
+test_session_hours_applies_to_new_tokens: opens the self-hosted token; here the length of a session is checked on every request (hosted/tests/test_sign_in.py)

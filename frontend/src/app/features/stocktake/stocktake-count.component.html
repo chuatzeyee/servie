@@ -1,0 +1,91 @@
+<button type="button" class="back" (click)="leave.emit()"><ng-icon name="lucideArrowLeft" size="16" aria-hidden="true" />All warehouses</button>
+<div class="page">
+  <section class="card main" aria-labelledby="stc-title">
+    <header class="head">
+      <div>
+        <h1 id="stc-title">{{ session().warehouse.name }}</h1>
+        <p>{{ quarterLabel(session().quarter) }}, begun {{ session().started_at | date: 'd MMM y' }}</p>
+      </div>
+      <button type="button" class="btn finish" [disabled]="closing()" (click)="finish()">{{ closing() ? 'Finishing' : 'Finish' }}</button>
+    </header>
+    @if (error()) {<p class="err" role="alert">{{ error() }}</p>}
+
+    <div class="far">
+      <p class="count">
+        <b [appCountUp]="variance()?.total_sighted ?? null" countUpEmpty="0"></b>
+        <span>of {{ variance()?.total_expected ?? '' }} sighted</span>
+      </p>
+      <div class="bar" role="progressbar" aria-label="Sighted" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="done()"><span [style.width.%]="done()"></span></div>
+    </div>
+
+    <div class="dock">
+      <div class="answer" role="status" [attr.data-o]="last()?.outcome ?? null">
+        @if (last(); as l) {
+          <!-- keyed, so that the same answer twice is still seen to change -->
+          @for (e of [l]; track e.id) {
+            <span class="mark" aria-hidden="true"><ng-icon [name]="icons[e.outcome]" size="20" /></span>
+            <span class="said"><b class="mono">{{ e.title }}</b><span>{{ e.detail }}</span></span>
+          }
+        } @else {
+          <span class="said"><span>Scan or type the first number. The answer shows here.</span></span>
+        }
+      </div>
+      @if (candidates().length) {
+        <div class="cands" role="group" aria-label="Which one did you mean?">
+          @for (c of candidates(); track c.id) {
+            <button type="button" (click)="pickCandidate(c)"><b class="mono">{{ c.inventory_number }}</b><span>{{ name(c) }}</span></button>
+          }
+          <button type="button" class="neither" (click)="candidates.set([])">None of these</button>
+        </div>
+      }
+      @if (voice.listening()) {
+        <p class="hearing" aria-live="polite"><span class="dot" aria-hidden="true"></span>{{ voice.interim() ? 'Heard: ' + voice.interim() : 'Listening. Say an inventory number.' }}</p>
+      } @else if (voice.micStopped()) {
+        <p class="hearing stopped" role="alert">The microphone stopped. Tap it to go on.</p>
+      }
+      <form class="entry" (submit)="sightEntry(); $event.preventDefault()">
+        <div class="box">
+          <input #field class="input mono" name="entry" [ngModel]="entry()" (ngModelChange)="entry.set($event)" aria-label="Inventory number or barcode" placeholder="Number or barcode"
+            enterkeyhint="done" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" />
+          @if (camera) {
+            <button type="button" class="tool" (click)="scanning.set(true)" aria-label="Scan with the camera" title="Scan with the camera"><ng-icon name="lucideCamera" size="20" aria-hidden="true" /></button>
+          }
+          @if (voice.available) {
+            <button type="button" class="tool" [class.on]="voice.listening()" [attr.aria-pressed]="voice.listening()" (click)="voice.toggle()" aria-label="Say the numbers aloud" title="Say the numbers aloud"><ng-icon name="lucideMic" size="20" aria-hidden="true" /></button>
+          }
+        </div>
+        <!-- pointerdown keeps the field focused, so that a phone's keyboard stays up between two numbers -->
+        <button type="submit" class="btn btn-primary" [disabled]="!entry().trim()" (pointerdown)="$event.preventDefault()">Sight</button>
+      </form>
+    </div>
+
+    @if (earlier().length) {
+      <div class="log">
+        <h2>Just before</h2>
+        <ul>
+          @for (e of earlier(); track e.id) {
+            <li [attr.data-o]="e.outcome">
+              <ng-icon [name]="icons[e.outcome]" size="16" aria-hidden="true" />
+              <span class="said"><b class="mono">{{ e.title }}</b><span>{{ e.detail }}</span></span>
+              <time>{{ e.at | date: 'HH:mm' }}</time>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </section>
+
+  <section class="card list" aria-label="Assets of this warehouse">
+    @if (variance(); as v) {
+      <app-stocktake-items [variance]="v" [find]="entry()" [pickable]="true" [scroll]="!touch()" (pick)="sightListed($event)" />
+    } @else if (failed()) {
+      <div class="off" role="alert"><p>The list did not load.</p><button type="button" class="btn" (click)="refreshVariance()">Try again</button></div>
+    } @else {
+      <p class="off">Loading the list</p>
+    }
+  </section>
+</div>
+
+@if (scanning()) {
+  <app-scan-sheet (close)="scanning.set(false)" (found)="scanned($event.inventory_number)" />
+}

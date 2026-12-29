@@ -1,0 +1,134 @@
+/* Servie's own look, over the shared tokens (src/styles/_tokens.scss): the console's moulded panels and spacing, in blue-black and
+   brass by night and in pale blue-grey by day. Patina, the blue-green that brass turns with age, says that something is well; copper
+   says blocked or late. Titles and large figures are Newsreader, the screens Instrument Sans, and asset and ticket numbers IBM Plex Mono. */
+:root,
+.theme-dark {
+  --void: #0f141b;
+  --panel: #161e28;
+  --raise: #202b38;
+  --well: #0b1016;
+  --ink: #f1ebdd;
+  --ink-2: #cfcdc6;
+  --ink-3: #9fa9b4;
+  --ink-4: #93a0ad;
+  --line: rgba(214,226,240,.09);
+  --line-soft: rgba(214,226,240,.055);
+  --line-strong: rgba(214,226,240,.2);
+  --line-field: rgba(214,226,240,.36);
+  --ring: #e3b768;
+  --duty: #e0ae5a;
+  --duty-hover: #edc47e;
+  --duty-ink: #1a1206;
+  --duty-fill: #dcaa55;
+  --duty-fill-hover: #e9bd72;
+  --duty-fill-ink: #1a1206;
+  --duty-tint: rgba(220,170,85,.12);
+  --duty-rim: rgba(220,170,85,.35);
+  --duty-edge: rgba(220,170,85,.32);
+  --crimson: #ee9a6c;
+  --volt: linear-gradient(100deg,#b57c28 0%,#e0ae5a 60%,#f6dca4 100%);
+  --volt-soft: linear-gradient(100deg,rgba(181,124,40,.18),rgba(224,174,90,.15) 60%,rgba(127,195,201,.10));
+  --green: #7fc3c9;
+  --green-tint: rgba(127,195,201,.13);
+  --amber: #e9c46a;
+  --amber-tint: rgba(233,196,106,.12);
+  --red: #f08a6a;
+  --red-tint: rgba(240,138,106,.14);
+  --ok: #7fc3c9;
+  --warn: #e9c46a;
+  --danger: #f08a6a;
+  --danger-tint: rgba(240,138,106,.14);
+  --c-issue: #dcaa55;
+  --c-enquiry: #8fb0e6;
+  --c-incident: #ee9a6c;
+  --c-walkup: #6fb8bf;
+  --c-hatch: rgba(214,226,240,.28);
+  --c-hatch-bg: rgba(214,226,240,.04);
+  --c-seq-1: #1f2935;
+  --c-seq-2: #46402f;
+  --c-seq-3: #7d6335;
+  --c-seq-4: #b1863f;
+  --c-seq-5: #ecc06c;
+  --grid-line: rgba(214,226,240,.014);
+  --shimmer: #243040;
+  --neu-hi: rgba(220,234,255,.055);
+  --neu-lo: rgba(0,0,0,.36);
+  --orb-opacity: .08;
+  --orb-a: #dcaa55;
+  --orb-b: #4f97a3;
+
+  --t-h1: 27px;
+  --t-h2: 19px;
+  --font-ui: 'Instrument Sans', system-ui, sans-serif;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-figure: var(--font-display);
+  --w-figure: 330;
+}
+
+:root[data-theme='light'] {
+  --void: #e9edf0;
+  --panel: #f3f6f8;
+  --raise: #e0e6ea;
+  --well: #d8dfe4;
+  --ink: #131b25;
+  --ink-2: #36424e;
+  --ink-3: #54616d;
+  --ink-4: #55626e;
+  --line: rgba(19,34,50,.11);
+  --line-soft: rgba(19,34,50,.065);
+  --line-strong: rgba(19,34,50,.21);
+  --line-field: rgba(19,34,50,.5);
+  --ring: #7d520f;
+  --duty: #7d520f;
+  --duty-hover: #5e3c08;
+  --duty-ink: #fff;
+  --duty-fill: #dcaa55;
+  --duty-fill-hover: #e9bd72;
+  --duty-fill-ink: #1a1206;
+  --duty-tint: rgba(184,125,30,.13);
+  --duty-rim: rgba(125,82,15,.3);
+  --duty-edge: rgba(125,82,15,.32);
+  --crimson: #a8431a;
+  --volt: linear-gradient(100deg,#6b4309 0%,#a06c17 60%,#c08a2c 100%);
+  --volt-soft: linear-gradient(100deg,rgba(184,125,30,.13),rgba(184,125,30,.09) 60%,rgba(34,109,120,.08));
+  --green: #1f6771;
+  --green-tint: rgba(31,103,113,.11);
+  --amber: #7d5a00;
+  --amber-tint: rgba(160,115,0,.12);
+  --red: #94340f;
+  --red-tint: rgba(178,66,24,.1);
+  --ok: #1f6771;
+  --warn: #7d5a00;
+  --danger: #94340f;
+  --danger-tint: rgba(178,66,24,.1);
+  --c-single: #a86f18;
+  --c-issue: #b0771b;
+  --c-enquiry: #3c66b0;
+  --c-incident: #b0491d;
+  --c-walkup: #2a7d88;
+  --c-hatch: rgba(19,34,50,.3);
+  --c-hatch-bg: rgba(19,34,50,.04);
+  --c-seq-1: #e0e6ea;
+  --c-seq-2: #e2d3b4;
+  --c-seq-3: #d3b071;
+  --c-seq-4: #bd8a34;
+  --c-seq-5: #93600f;
+  --grid-line: rgba(19,34,50,.03);
+  --shimmer: #d3dbe1;
+  --neu-hi: rgba(255,255,255,.75);
+  --neu-lo: rgba(30,50,70,.11);
+  --orb-opacity: .07;
+}
+
+.deck-light {
+  --c-issue: #b0771b;
+  --c-enquiry: #3c66b0;
+  --c-incident: #b0491d;
+  --c-walkup: #2a7d88;
+}
+.present-theme {
+  --paper: #0b1016;
+  --card: #161e28;
+  --popover: #202b38;
+  --inset: #070b10;
+}

@@ -1,0 +1,3698 @@
+{
+ "GET /api/access/modules": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "GET /api/access/profiles": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/access/profiles": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "ProfileIn"
+   }
+  }
+ },
+ "PATCH /api/access/profiles/{profile_id}": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "profile_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "ProfilePatch"
+   }
+  }
+ },
+ "DELETE /api/access/profiles/{profile_id}": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "profile_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "PUT /api/access/users/{user_id}/profile": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "user_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "ProfileAssignIn"
+   }
+  }
+ },
+ "GET /api/access/users/{user_id}": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "user_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "PUT /api/access/users/{user_id}/overrides": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "user_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "OverridesIn"
+   }
+  }
+ },
+ "POST /api/access/view-as/end": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "ViewAsEndIn"
+   }
+  }
+ },
+ "POST /api/access/view-as/{user_id}": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "user_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/access/history": {
+  "module": "access",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "user_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "kind": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "limit": {
+    "t": "default",
+    "of": {
+     "t": "int"
+    },
+    "value": 100
+   },
+   "before_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  }
+ },
+ "POST /api/auth/register": {
+  "module": "auth",
+  "access": "public",
+  "status": 201,
+  "limit": "10/minute",
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "RegisterIn"
+   }
+  },
+  "left_out": "People sign in with Google: there are no passwords"
+ },
+ "POST /api/auth/login": {
+  "module": "auth",
+  "access": "public",
+  "status": 200,
+  "limit": "20/minute",
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "LoginIn"
+   }
+  },
+  "left_out": "People sign in with Google: there are no passwords"
+ },
+ "GET /api/users/me": {
+  "module": "users",
+  "access": "signed-in",
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "GET /api/users": {
+  "module": "users",
+  "access": "signed-in",
+  "status": 200,
+  "path": {},
+  "query": {
+   "status_filter": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   }
+  }
+ },
+ "POST /api/users/{user_id}/approve": {
+  "module": "users",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "user_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "ApproveIn"
+   }
+  }
+ },
+ "PATCH /api/users/{user_id}": {
+  "module": "users",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "user_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "UserPatch"
+   }
+  }
+ },
+ "POST /api/users/{user_id}/reset-password": {
+  "module": "users",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "user_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "left_out": "People sign in with Google: there are no passwords"
+ },
+ "POST /api/users/me/change-password": {
+  "module": "users",
+  "access": "signed-in",
+  "status": 200,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "ChangePasswordIn"
+   }
+  },
+  "left_out": "People sign in with Google: there are no passwords"
+ },
+ "DELETE /api/users/{user_id}": {
+  "module": "users",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "user_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/users/{user_id}/disable": {
+  "module": "users",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "user_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/tasks": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "edit"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "TaskIn"
+   }
+  }
+ },
+ "GET /api/tasks": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "owner_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "involving": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "category": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "status_": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "enum",
+      "values": [
+       "backlog",
+       "in_progress",
+       "blocked",
+       "done"
+      ]
+     }
+    },
+    "value": null
+   },
+   "tag": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "overdue": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": false
+   },
+   "huddle_flag": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": false
+   },
+   "q": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   }
+  }
+ },
+ "GET /api/tasks/tags": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "GET /api/tasks/{task_id}": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "task_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "PATCH /api/tasks/{task_id}": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "task_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "TaskPatch"
+   }
+  }
+ },
+ "PATCH /api/tasks/{task_id}/status": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "task_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "StatusIn"
+   }
+  }
+ },
+ "DELETE /api/tasks/{task_id}": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "task_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/tasks/{task_id}/comments": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "edit"
+   ]
+  ],
+  "status": 201,
+  "path": {
+   "task_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "CommentIn"
+   }
+  }
+ },
+ "PUT /api/tasks/{task_id}/checklist": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "task_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "list",
+    "of": {
+     "t": "model",
+     "name": "ChecklistItemIn"
+    }
+   }
+  }
+ },
+ "PUT /api/tasks/{task_id}/milestones": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "task_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "list",
+    "of": {
+     "t": "model",
+     "name": "MilestoneIn"
+    }
+   }
+  }
+ },
+ "GET /api/tasks/{task_id}/dependencies": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "task_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/tasks/{task_id}/dependencies": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "edit"
+   ]
+  ],
+  "status": 201,
+  "path": {
+   "task_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "DependencyIn"
+   }
+  }
+ },
+ "DELETE /api/tasks/{task_id}/dependencies/{dependency_id}": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "task_id": {
+    "t": "int"
+   },
+   "dependency_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/tasks/{task_id}/activity": {
+  "module": "tasks",
+  "access": [
+   [
+    "tasks",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "task_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/dashboard": {
+  "module": "dashboard",
+  "access": [
+   [
+    "home",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "GET /api/inventory/warehouses": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/inventory/warehouses": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "WarehouseIn"
+   }
+  }
+ },
+ "PATCH /api/inventory/warehouses/{warehouse_id}": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "warehouse_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "WarehousePatch"
+   }
+  }
+ },
+ "DELETE /api/inventory/warehouses/{warehouse_id}": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "warehouse_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/inventory/templates": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/inventory/templates": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "TemplateIn"
+   }
+  }
+ },
+ "PUT /api/inventory/templates/{template_id}": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "template_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "TemplateIn"
+   }
+  }
+ },
+ "DELETE /api/inventory/templates/{template_id}": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "template_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/inventory/assets": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "warehouse_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "network": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "stage": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "enum",
+      "values": [
+       "new",
+       "imaging",
+       "ready",
+       "deployed",
+       "repair",
+       "returned",
+       "written_off"
+      ]
+     }
+    },
+    "value": null
+   },
+   "is_storage_device": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "bool"
+     }
+    },
+    "value": null
+   },
+   "q": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   }
+  }
+ },
+ "GET /api/inventory/scan/{code:path}": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "code": {
+    "t": "str"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/inventory/assets/{asset_id}/movements": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "asset_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/inventory/assets": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "AssetIn"
+   }
+  }
+ },
+ "POST /api/inventory/assets/from-template/{template_id}": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {
+   "template_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "BatchFromTemplateIn"
+   }
+  }
+ },
+ "PATCH /api/inventory/assets/{asset_id}": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "asset_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "AssetPatch"
+   }
+  }
+ },
+ "POST /api/inventory/assets/{asset_id}/stage": {
+  "module": "inventory",
+  "access": [
+   [
+    "stocktake",
+    "edit"
+   ],
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "asset_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "StageIn"
+   }
+  }
+ },
+ "DELETE /api/inventory/assets/{asset_id}": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "asset_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/inventory/loans": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "open_only": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": false
+   }
+  }
+ },
+ "POST /api/inventory/loans": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "LoanIn"
+   }
+  }
+ },
+ "POST /api/inventory/loans/{loan_id}/return": {
+  "module": "inventory",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "loan_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/stocktake/sessions": {
+  "module": "stocktake",
+  "access": [
+   [
+    "stocktake",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/stocktake/sessions": {
+  "module": "stocktake",
+  "access": [
+   [
+    "stocktake",
+    "edit"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "SessionIn"
+   }
+  }
+ },
+ "POST /api/stocktake/sessions/{session_id}/sight": {
+  "module": "stocktake",
+  "access": [
+   [
+    "stocktake",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "session_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "SightIn"
+   }
+  }
+ },
+ "GET /api/stocktake/sessions/{session_id}/variance": {
+  "module": "stocktake",
+  "access": [
+   [
+    "stocktake",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "session_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/stocktake/sessions/{session_id}/close": {
+  "module": "stocktake",
+  "access": [
+   [
+    "stocktake",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "session_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/huddles": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/huddles": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "HuddleIn"
+   }
+  }
+ },
+ "GET /api/huddles/{huddle_id}": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "huddle_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/huddles/{huddle_id}/items": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {
+   "huddle_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "HuddleItemIn"
+   }
+  }
+ },
+ "POST /api/huddles/{huddle_id}/agenda/auto": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "huddle_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/huddles/{huddle_id}/items/reorder": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "huddle_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "ReorderIn"
+   }
+  }
+ },
+ "DELETE /api/huddles/{huddle_id}/items/{item_id}": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "huddle_id": {
+    "t": "int"
+   },
+   "item_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/huddles/{huddle_id}/status": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "huddle_id": {
+    "t": "int"
+   }
+  },
+  "query": {
+   "new_status": {
+    "t": "enum",
+    "values": [
+     "draft",
+     "live",
+     "ended"
+    ]
+   }
+  }
+ },
+ "POST /api/huddles/{huddle_id}/minutes": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {
+   "huddle_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "MinutesIn"
+   }
+  }
+ },
+ "GET /api/huddles/{huddle_id}/minutes": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "huddle_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/huddles/{huddle_id}/action-items": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "huddle_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/huddles/{huddle_id}/action-items": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {
+   "huddle_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "ActionItemIn"
+   }
+  }
+ },
+ "POST /api/huddles/action-items/{item_id}/to-task": {
+  "module": "huddles",
+  "access": [
+   [
+    "huddles",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {
+   "item_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/notifications": {
+  "module": "notifications",
+  "access": "signed-in",
+  "status": 200,
+  "path": {},
+  "query": {
+   "unread_only": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": false
+   }
+  }
+ },
+ "POST /api/notifications/read-all": {
+  "module": "notifications",
+  "access": "signed-in",
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/notifications/{notification_id}/read": {
+  "module": "notifications",
+  "access": "signed-in",
+  "status": 200,
+  "path": {
+   "notification_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/notifications/sweep": {
+  "module": "notifications",
+  "access": [
+   [
+    "tasks",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "GET /api/workload": {
+  "module": "workload",
+  "access": [
+   [
+    "workload",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/intake": {
+  "module": "intake",
+  "access": "public",
+  "status": 201,
+  "limit": "5/minute",
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "IntakeIn"
+   }
+  }
+ },
+ "GET /api/intake": {
+  "module": "intake",
+  "access": [
+   [
+    "requests",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "status_filter": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   }
+  }
+ },
+ "POST /api/intake/{request_id}/accept": {
+  "module": "intake",
+  "access": [
+   [
+    "requests",
+    "edit"
+   ]
+  ],
+  "status": 201,
+  "path": {
+   "request_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/intake/{request_id}/decline": {
+  "module": "intake",
+  "access": [
+   [
+    "requests",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "request_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/keys": {
+  "module": "keys",
+  "access": [
+   [
+    "inventory",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "warehouse_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  }
+ },
+ "POST /api/keys": {
+  "module": "keys",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "KeyIn"
+   }
+  }
+ },
+ "PUT /api/keys/{key_id}": {
+  "module": "keys",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "key_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "KeyIn"
+   }
+  }
+ },
+ "DELETE /api/keys/{key_id}": {
+  "module": "keys",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "key_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/keys/{key_id}/issue": {
+  "module": "keys",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {
+   "key_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "KeyIssueIn"
+   }
+  }
+ },
+ "POST /api/keys/issues/{issue_id}/return": {
+  "module": "keys",
+  "access": [
+   [
+    "inventory",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "issue_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/tickets/upload": {
+  "module": "tickets",
+  "access": [
+   [
+    "tickets",
+    "edit"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "form": {
+    "file": {
+     "t": "file"
+    },
+    "system": {
+     "t": "default",
+     "of": {
+      "t": "nullable",
+      "of": {
+       "t": "str"
+      }
+     },
+     "value": null
+    },
+    "mapping": {
+     "t": "default",
+     "of": {
+      "t": "nullable",
+      "of": {
+       "t": "str"
+      }
+     },
+     "value": null
+    },
+    "date_order": {
+     "t": "default",
+     "of": {
+      "t": "nullable",
+      "of": {
+       "t": "str"
+      }
+     },
+     "value": null
+    },
+    "dataset": {
+     "t": "default",
+     "of": {
+      "t": "nullable",
+      "of": {
+       "t": "str"
+      }
+     },
+     "value": null
+    }
+   }
+  }
+ },
+ "GET /api/tickets/backfill": {
+  "module": "tickets",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "DELETE /api/tickets/batches/{batch_id}": {
+  "module": "tickets",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "batch_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/tickets/sources": {
+  "module": "tickets",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/tickets/coverage/acks": {
+  "module": "tickets",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "after",
+    "check": "GapAckIn.ordered",
+    "of": {
+     "t": "model",
+     "name": "GapAckIn"
+    }
+   }
+  }
+ },
+ "DELETE /api/tickets/coverage/acks/{ack_id}": {
+  "module": "tickets",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "ack_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/tickets/rows": {
+  "module": "tickets",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "q": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "sort": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": "-opened"
+   },
+   "page": {
+    "t": "default",
+    "of": {
+     "t": "int"
+    },
+    "value": 1
+   },
+   "limit": {
+    "t": "default",
+    "of": {
+     "t": "int"
+    },
+    "value": 50
+   },
+   "noise": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": "show"
+   },
+   "topic": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "family": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "application": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "team": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "kind": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "department": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "state": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "priority": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "GET /api/tickets/rows/{row_id}/explain": {
+  "module": "tickets",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "row_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/tickets/facets": {
+  "module": "tickets",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "noise": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": "show"
+   }
+  }
+ },
+ "GET /api/tickets/download": {
+  "module": "tickets",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "q": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "sort": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": "-opened"
+   },
+   "noise": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": "show"
+   },
+   "topic": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "family": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "application": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "team": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "kind": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "department": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "state": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "priority": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "GET /api/tickets/import/systems": {
+  "module": "ticket_import",
+  "access": [
+   [
+    "tickets",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/tickets/import/inspect": {
+  "module": "ticket_import",
+  "access": [
+   [
+    "tickets",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {},
+  "body": {
+   "form": {
+    "file": {
+     "t": "file"
+    },
+    "system": {
+     "t": "str"
+    }
+   }
+  }
+ },
+ "GET /api/tickets/rules": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/tickets/rules": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "TicketRuleIn"
+   }
+  }
+ },
+ "PUT /api/tickets/rules/{rule_id}": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "rule_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "TicketRuleIn"
+   }
+  }
+ },
+ "DELETE /api/tickets/rules/{rule_id}": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "rule_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/tickets/rules/hits": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "days": {
+    "t": "default",
+    "of": {
+     "t": "int",
+     "ge": 1,
+     "le": 3650
+    },
+    "value": 365
+   }
+  }
+ },
+ "POST /api/tickets/rules/preview": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "days": {
+    "t": "default",
+    "of": {
+     "t": "int",
+     "ge": 1,
+     "le": 3650
+    },
+    "value": 365
+   }
+  },
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "RulePreviewIn"
+   }
+  }
+ },
+ "POST /api/tickets/rules/test": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "RuleTestIn"
+   }
+  }
+ },
+ "POST /api/tickets/reclassify": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "GET /api/tickets/quality": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "GET /api/tickets/ai-classify/candidates": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "POST /api/tickets/ai-classify": {
+  "module": "ticket_rules",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "GET /api/tickets/report": {
+  "module": "ticket_reports",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "teams": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "GET /api/tickets/mobile-summary": {
+  "module": "ticket_reports",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "teams": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "GET /api/tickets/weekly-email": {
+  "module": "ticket_reports",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "teams": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "GET /api/tickets/insight": {
+  "module": "ticket_insight",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "compare": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": "prev"
+   },
+   "noise": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": "hide"
+   },
+   "topic": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "family": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "application": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "team": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "kind": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "department": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "state": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "priority": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "POST /api/tickets/analyse": {
+  "module": "ticket_insight",
+  "access": [
+   [
+    "tickets",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "compare": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": "prev"
+   },
+   "noise": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": "hide"
+   },
+   "topic": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "family": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "application": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "team": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "kind": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "department": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "state": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "priority": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "GET /api/leave": {
+  "module": "leave",
+  "access": [
+   [
+    "leave",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   },
+   "user_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  }
+ },
+ "POST /api/leave": {
+  "module": "leave",
+  "access": [
+   [
+    "leave",
+    "edit"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "LeaveIn"
+   }
+  }
+ },
+ "PUT /api/leave/{entry_id}": {
+  "module": "leave",
+  "access": [
+   [
+    "leave",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "entry_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "LeaveIn"
+   }
+  }
+ },
+ "DELETE /api/leave/{entry_id}": {
+  "module": "leave",
+  "access": [
+   [
+    "leave",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "entry_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/leave/summary": {
+  "module": "leave",
+  "access": [
+   [
+    "leave",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "year": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int",
+      "ge": 1970,
+      "le": 9999
+     }
+    },
+    "value": null
+   }
+  }
+ },
+ "GET /api/leave/board": {
+  "module": "leave",
+  "access": [
+   [
+    "leave",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "month": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   }
+  }
+ },
+ "GET /api/org": {
+  "module": "org",
+  "access": "signed-in",
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/org/titles": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "JobTitleIn"
+   }
+  }
+ },
+ "PATCH /api/org/titles/{title_id}": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "title_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "JobTitlePatch"
+   }
+  }
+ },
+ "DELETE /api/org/titles/{title_id}": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "title_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "PUT /api/org/titles/order": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "OrgOrderIn"
+   }
+  }
+ },
+ "POST /api/org/teams": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "TeamIn"
+   }
+  }
+ },
+ "PATCH /api/org/teams/{team_id}": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "team_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "TeamPatch"
+   }
+  }
+ },
+ "DELETE /api/org/teams/{team_id}": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "team_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/org/roles": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "OrgRoleIn"
+   }
+  }
+ },
+ "PATCH /api/org/roles/{role_id}": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "role_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "OrgRolePatch"
+   }
+  }
+ },
+ "DELETE /api/org/roles/{role_id}": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "role_id": {
+    "t": "int"
+   }
+  },
+  "query": {}
+ },
+ "PUT /api/org/roles/{role_id}/members": {
+  "module": "org",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "role_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "RoleMembersIn"
+   }
+  }
+ },
+ "GET /api/settings": {
+  "module": "settings",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "PATCH /api/settings": {
+  "module": "settings",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "SettingsPatch"
+   }
+  }
+ },
+ "GET /api/setup": {
+  "module": "setup",
+  "access": "public",
+  "status": 200,
+  "limit": "240/minute",
+  "path": {},
+  "query": {},
+  "left_out": "Registering an organisation takes the place of the setup code"
+ },
+ "POST /api/setup": {
+  "module": "setup",
+  "access": "public",
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "SetupIn"
+   }
+  },
+  "left_out": "Registering an organisation takes the place of the setup code"
+ },
+ "GET /api/setup/sample": {
+  "module": "setup",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/setup/sample": {
+  "module": "setup",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {}
+ },
+ "DELETE /api/setup/sample": {
+  "module": "setup",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "GET /api/profile": {
+  "module": "profile",
+  "access": "public",
+  "status": 200,
+  "limit": "240/minute",
+  "path": {},
+  "query": {}
+ },
+ "GET /api/profile/logo": {
+  "module": "profile",
+  "access": "public",
+  "status": 200,
+  "limit": "240/minute",
+  "path": {},
+  "query": {
+   "theme": {
+    "t": "default",
+    "of": {
+     "t": "literal",
+     "values": [
+      "dark",
+      "light"
+     ]
+    },
+    "value": "dark"
+   }
+  }
+ },
+ "PUT /api/profile/logo": {
+  "module": "profile",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "limit": "20/minute",
+  "path": {},
+  "query": {}
+ },
+ "DELETE /api/profile/logo": {
+  "module": "profile",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "limit": "20/minute",
+  "path": {},
+  "query": {}
+ },
+ "GET /api/reference": {
+  "module": "reference",
+  "access": "signed-in",
+  "status": 200,
+  "path": {},
+  "query": {}
+ },
+ "POST /api/reference/networks": {
+  "module": "reference",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "NetworkIn"
+   }
+  }
+ },
+ "PATCH /api/reference/networks/{key}": {
+  "module": "reference",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "key": {
+    "t": "str"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "NetworkPatch"
+   }
+  }
+ },
+ "DELETE /api/reference/networks/{key}": {
+  "module": "reference",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "key": {
+    "t": "str"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/reference/sites": {
+  "module": "reference",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "SiteIn"
+   }
+  }
+ },
+ "PATCH /api/reference/sites/{key}": {
+  "module": "reference",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "key": {
+    "t": "str"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "SitePatch"
+   }
+  }
+ },
+ "DELETE /api/reference/sites/{key}": {
+  "module": "reference",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "key": {
+    "t": "str"
+   }
+  },
+  "query": {}
+ },
+ "POST /api/reference/categories": {
+  "module": "reference",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "CategoryIn"
+   }
+  }
+ },
+ "PATCH /api/reference/categories/{key}": {
+  "module": "reference",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "key": {
+    "t": "str"
+   }
+  },
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "CategoryPatch"
+   }
+  }
+ },
+ "DELETE /api/reference/categories/{key}": {
+  "module": "reference",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {
+   "key": {
+    "t": "str"
+   }
+  },
+  "query": {}
+ },
+ "GET /api/activity": {
+  "module": "activity",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "path": {},
+  "query": {
+   "before_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "limit": {
+    "t": "default",
+    "of": {
+     "t": "int"
+    },
+    "value": 50
+   }
+  }
+ },
+ "GET /api/upload-keys": {
+  "module": "upload_keys",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "limit": "60/minute",
+  "path": {},
+  "query": {},
+  "left_out": "No unattended uploads at first"
+ },
+ "POST /api/upload-keys": {
+  "module": "upload_keys",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "limit": "5/minute",
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "UploadKeyIn"
+   }
+  },
+  "left_out": "No unattended uploads at first"
+ },
+ "GET /api/upload-keys/me": {
+  "module": "upload_keys",
+  "access": "public",
+  "status": 200,
+  "limit": "30/minute",
+  "path": {},
+  "query": {},
+  "left_out": "No unattended uploads at first"
+ },
+ "DELETE /api/upload-keys/{key_id}": {
+  "module": "upload_keys",
+  "access": [
+   [
+    "admin",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "limit": "30/minute",
+  "path": {
+   "key_id": {
+    "t": "int"
+   }
+  },
+  "query": {},
+  "left_out": "No unattended uploads at first"
+ },
+ "GET /api/tickets/exclusions": {
+  "module": "ticket_exclusions",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "limit": "60/minute",
+  "path": {},
+  "query": {}
+ },
+ "GET /api/tickets/exclusions/topics": {
+  "module": "ticket_exclusions",
+  "access": [
+   [
+    "tickets",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "limit": "60/minute",
+  "path": {},
+  "query": {
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_from": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "date_to": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  }
+ },
+ "PUT /api/tickets/exclusions": {
+  "module": "ticket_exclusions",
+  "access": [
+   [
+    "tickets",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "limit": "30/minute",
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "ExclusionsIn"
+   }
+  }
+ },
+ "GET /api/chatbot/status": {
+  "module": "chatbot",
+  "access": [
+   [
+    "ask",
+    "view"
+   ]
+  ],
+  "status": 200,
+  "limit": "60/minute",
+  "path": {},
+  "query": {}
+ },
+ "POST /api/chatbot/kb": {
+  "module": "chatbot",
+  "access": [
+   [
+    "ask",
+    "manage"
+   ]
+  ],
+  "status": 201,
+  "limit": "10/minute",
+  "path": {},
+  "query": {},
+  "body": {
+   "form": {
+    "file": {
+     "t": "file"
+    },
+    "open_to_all": {
+     "t": "default",
+     "of": {
+      "t": "bool"
+     },
+     "value": false
+    }
+   }
+  }
+ },
+ "POST /api/chatbot/ask": {
+  "module": "chatbot",
+  "access": [
+   [
+    "ask",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "limit": "20/minute",
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "AskIn"
+   }
+  }
+ },
+ "POST /api/chatbot/ask/stream": {
+  "module": "chatbot",
+  "access": [
+   [
+    "ask",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "limit": "20/minute",
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "AskIn"
+   }
+  }
+ },
+ "POST /api/chatbot/feedback": {
+  "module": "chatbot",
+  "access": [
+   [
+    "ask",
+    "edit"
+   ]
+  ],
+  "status": 200,
+  "limit": "60/minute",
+  "path": {},
+  "query": {},
+  "body": {
+   "json": {
+    "t": "model",
+    "name": "FeedbackIn"
+   }
+  }
+ },
+ "GET /api/chatbot/insights": {
+  "module": "chatbot",
+  "access": [
+   [
+    "ask",
+    "manage"
+   ]
+  ],
+  "status": 200,
+  "limit": "30/minute",
+  "path": {},
+  "query": {
+   "days": {
+    "t": "default",
+    "of": {
+     "t": "int"
+    },
+    "value": 30
+   }
+  }
+ },
+ "GET /api/health": {
+  "module": "main",
+  "access": "public",
+  "status": 200,
+  "path": {},
+  "query": {}
+ }
+}

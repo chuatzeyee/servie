@@ -1,0 +1,66 @@
+# Reads four times a day how much of its monthly allowance Servie has used, and opens an issue for the operator at
+# 75 and at 90 per cent, once in a month for each level. The figures are three percentages that anybody can
+# read; nothing of any organisation is in them.
+#
+# It needs the repository variable SERVIE_PROJECT_URL (https://<project>.supabase.co), which is public. It
+# reads no code and no secret, and may write issues and nothing else.
+#
+# The question is answered from the database's own tables, so it is also use of it: Supabase pauses a free project
+# after a week with too little. If the project does not answer, the run fails and GitHub writes to the operator.
+name: Watch
+
+on:
+  schedule:
+    - cron: "17 1,7,13,19 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  # GitHub switches a schedule off after 60 days without a change in a public repository; switched on again, it counts afresh.
+  # A job of its own: the one that reads what comes from outside may not do this.
+  stay-on:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Keep the schedule on
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh api --method PUT "repos/$GH_REPO/actions/workflows/watch.yml/enable"
+
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Read the figures and open an issue where one is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PROJECT_URL: ${{ vars.SERVIE_PROJECT_URL }}
+        run: |
+          set -euo pipefail
+          answer=$(curl --fail --silent --show-error --max-time 30 --max-filesize 2000 --retry 3 --proto '=https' "$PROJECT_URL/functions/v1/servie/api/service-use")
+          # whole numbers and a month, or nothing: what comes from outside is not put into an issue as it is
+          read -r month calls answered database < <(jq -er '.data
+            | select((.month | test("^[0-9]{4}-[0-9]{2}$")) and ([.calls, .answered, .database] | all(type == "number" and . == floor and . >= 0 and . <= 100)))
+            | [.month, .calls, .answered, .database] | map(tostring) | join(" ")' <<< "$answer")
+          highest=$(printf '%s\n' "$calls" "$answered" "$database" | sort -n | tail -1)
+          echo "$month: calls $calls %, bytes answered $answered %, database $database %"
+          for level in 75 90; do
+            [ "$highest" -ge "$level" ] || continue
+            title="Servie has passed $level % of a limit in $month"
+            # opened by this workflow only: a title is something that anybody can write
+            known=$(gh issue list --state all --limit 200 --author "app/github-actions" --json title | jq --arg title "$title" 'any(.[]; .title == $title)')
+            [ "$known" = false ] || continue
+            printf '| | Used |\n| --- | --- |\n| Calls this month | %s %% |\n| Bytes answered this month | %s %% |\n| Size of the database | %s %% |\n\nAt 100 %% of the first two Servie pauses until next month. At 100 %% of the third it takes no new organisations and no imports. `hosted/README.md`, "Limits", has the figures.\n' \
+              "$calls" "$answered" "$database" | gh issue create --title "$title" --assignee chuatzeyee --body-file -
+          done

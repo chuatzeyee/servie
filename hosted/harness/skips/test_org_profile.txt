@@ -1,0 +1,7 @@
+# test_name: why the test cannot say anything about the function
+test_environment_wins_over_the_pack_and_the_database_over_both: the hosted edition has no environment settings for an organisation
+test_no_domains_and_no_approval_together_are_refused: patches the starter values in the process; approval cannot be switched off here at all
+test_a_reload_that_fails_after_a_save_is_tried_again: makes the process's own copy of the profile fail; the function keeps no copy between requests
+test_setup_is_needed_until_there_is_a_user: setup code; an organisation is registered whole, with its first administrator
+test_an_oversized_body_is_refused_before_it_is_all_read: calls the ASGI application in the process
+test_the_profile_is_read_from_the_database_at_startup: calls the application's startup in the process

@@ -1,0 +1,63 @@
+/* ---------- sheet (phones): scrim + bottom panel, grab handle drags to dismiss ---------- */
+
+.sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  background: rgba(10, 8, 6, 0.6);
+  animation: enter-fade var(--dur-2) var(--ease-out) backwards;
+}
+.sheet-scrim.closing {
+  animation: exit-fade var(--dur-2) var(--ease-in-out) forwards;
+}
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: calc(var(--z-sheet) + 1);
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  padding: 0 max(var(--s4), env(safe-area-inset-right, 0px)) calc(var(--s4) + env(safe-area-inset-bottom, 0px))
+    max(var(--s4), env(safe-area-inset-left, 0px));
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.45);
+  animation: sheet-up var(--dur-3) var(--ease-out) backwards;
+}
+.sheet.closing {
+  animation: sheet-down var(--dur-2) var(--ease-in-out) forwards;
+}
+.sheet-grab {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 14px;
+  cursor: grab;
+  touch-action: none;
+}
+/* every drag handle (grab bar and sheet header) owns its vertical pans, otherwise a drag on
+   the header turns into a page scroll and the browser cancels the pointer mid-gesture */
+[data-drag-handle] {
+  touch-action: none;
+}
+.sheet-grab::before {
+  content: "";
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+/* ---------- loading skeleton: shimmer sweep, hidden for loads under 150ms ---------- */
+
+.skeleton {
+  display: block;
+  border-radius: var(--r1);
+  background: linear-gradient(100deg, var(--raise) 30%, var(--shimmer) 50%, var(--raise) 70%) 0 0 / 300% 100%;
+  animation:
+    shimmer 1.6s var(--ease-in-out) infinite,
+    enter-fade var(--dur-2) var(--ease-out) 150ms backwards;
+}

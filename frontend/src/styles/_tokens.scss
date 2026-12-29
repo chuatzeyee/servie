@@ -1,0 +1,256 @@
+/* the dark theme is the default; .theme-dark pins it for surfaces that are always dark
+   (the presentation decks) whatever the user picked */
+:root,
+.theme-dark {
+  /* BREAKPOINTS (Angular inline styles cannot import SCSS, so these are the shared numbers):
+     phone  <= 600px  (@media (max-width: 600px))
+     tablet <= 1000px (@media (max-width: 1000px)); the shell switches to top bar + bottom bar here
+     touch sizing is independent of width: @media (pointer: coarse) gives 44px targets */
+
+  /* mobile shell (shell.component.ts, <=1000px). The bottom bar is exactly
+     --mobile-nav-h tall plus the home-indicator inset; dock things above it with --above-nav */
+  --mobile-nav-h: 60px;
+  --mobile-top-h: 56px;
+  --above-nav: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
+
+  /* stacking: one ladder for the whole app */
+  --z-rail: 25; /* the desktop sidebar's fold handle, over sticky page bands; the bell sits one above it */
+  --z-nav: 50;
+  --z-popover: 60;
+  --z-sheet: 70;
+  --z-toast: 80;
+
+  /* motion: one set of curves and durations; reduced motion shortens everything to ~1ms */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-key: cubic-bezier(0.3, 0.7, 0.4, 1.15); /* a console key settling: the faintest overshoot, toggles and keys only */
+  --dur-1: 140ms; /* press, hover, colour */
+  --dur-2: 240ms; /* popovers, tabs, small state changes */
+  --dur-3: 420ms; /* view and card entrances, sheets */
+  --dur-4: 700ms; /* count-up, chart draw */
+
+  /* controls: one height ladder for buttons, icon buttons and inputs (44px under touch) */
+  --ctl-h-sm: 32px;
+  --ctl-h: 36px;
+  --ctl-h-lg: 44px;
+
+  /* card padding outside the Ticket Analyser (16px on phones) */
+  --card-pad: 24px;
+
+  /* a warm charcoal console. Page and panels sit a hair apart, because the panels
+     are moulded from the same material: a shade lighter than the page, with a faint lit top edge (see --neu-*) */
+  --void: #161310;
+  --panel: #1e1a16;
+  --raise: #28231e;
+  --well: #12100d;
+
+  /* legacy aliases used across components */
+  --paper: var(--void);
+  --card: var(--panel);
+  --popover: var(--raise);
+  --inset: var(--well);
+
+  /* ink: four levels of readable light-on-dark */
+  --ink: #f0ece4;
+  --ink-2: #c8c0b2;
+  --ink-3: #a59b8b;
+  --ink-4: #625a4c;
+
+  /* border progression: quiet, findable, never harsh */
+  --line: rgba(240, 236, 228, 0.08);
+  --line-soft: rgba(240, 236, 228, 0.05);
+  --line-strong: rgba(240, 236, 228, 0.18);
+  --ring: #ff6b1a; /* solid: the focus ring must reach 3:1 on every surface */
+
+  /* duty orange: the single action accent, safety orange; dark ink on it (6.8:1, white would be 2.9:1).
+     --duty-fill is what a primary key is filled with (the same here; light mode keeps it bright while --duty darkens for text).
+     Crimson is the second brand hue (the --volt sweep, incidents); marks only, it is 4.2:1 as text */
+  --duty: #ff6b1a;
+  --duty-hover: #ff8a45;
+  --duty-ink: #1a0a00;
+  --duty-fill: var(--duty);
+  --duty-fill-hover: var(--duty-hover);
+  --duty-fill-ink: var(--duty-ink);
+  --duty-tint: rgba(255, 107, 26, 0.11);
+  --duty-rim: rgba(255, 107, 26, 0.35); /* the edge of the avatar */
+  --crimson: #e8344e;
+  --volt: linear-gradient(100deg, #e8344e 0%, #ff6b1a 60%, #ffa066 100%);
+  --volt-soft: linear-gradient(100deg, rgba(232, 52, 78, 0.18), rgba(255, 107, 26, 0.16) 60%, rgba(255, 160, 102, 0.12));
+
+  /* named tints: the signature, and what a network's colour is chosen from; amber leans yellow so it never reads as the orange accent */
+  --green: #6cc287;
+  --green-tint: rgba(108, 194, 135, 0.14);
+  --amber: #f0c43c;
+  --amber-tint: rgba(240, 196, 60, 0.13);
+  --red: #ff5a52;
+  --red-tint: rgba(255, 90, 82, 0.14);
+
+  /* semantic */
+  --ok: #6cc287;
+  --warn: #f0c43c;
+  --danger: #ff5a52;
+  --danger-tint: rgba(255, 90, 82, 0.14);
+
+  /* type */
+  --font-ui: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* the large figures: a face and a weight of their own in Servie (src/servie/_tokens.scss) */
+  --font-figure: var(--font-mono);
+  --w-figure: 600;
+
+  /* spacing: 8px grid with half-step */
+  --s1: 6px;
+  --s2: 10px;
+  --s3: 14px;
+  --s4: 20px;
+  --s5: 28px;
+  --s6: 40px;
+  --s7: 56px;
+
+  /* radius: soft enough to feel friendly, not bubbly */
+  --r1: 8px;
+  --r2: 10px;
+  --r3: 14px;
+
+  /* type scale (Ticket Analyser). Meaningful text never below --ink-3; --ink-4 is decorative only */
+  --t-kpi: 40px; /* mono, weight 600 */
+  --t-h1: 24px; /* weight 650 */
+  --t-h2: 17px; /* weight 600 */
+  --t-body: 15px;
+  --t-small: 13px;
+  --t-label: 12px; /* weight 600, uppercase, letter-spacing .08em */
+  --t-stat: 32px; /* mono headline number inside a card */
+  --t-hero: 56px; /* mono hero number (Home) */
+
+  /* Ticket Analyser layout rhythm: one card surface, one gutter, one control height */
+  --ta-pad: 24px; /* card padding, all four sides */
+  --ta-gap: var(--s4); /* gutter between cards and grid cells */
+  --ta-ctl-h: 36px; /* every toolbar control: buttons, selects, segmented, inputs */
+  --ta-ctl-r: var(--r1); /* inputs, selects, segmented, period picker; buttons, chips and icon buttons stay round (app-wide) */
+
+  /* chart colours: one pair per chart (kind pair OR dataset pair), always labelled */
+  --c-single: var(--duty); /* a chart of one kind */
+  --c-issue: #ff6b1a;
+  --c-enquiry: #7c9cf0;
+  --c-incident: #e8344e;
+  --c-walkup: #3fb8a8;
+
+  /* chart lines: previous period outline, average, grid, partial/gap hatch */
+  --c-prev: var(--line-strong);
+  --c-avg: var(--ink-3);
+  --c-grid: var(--line-soft);
+  --c-axis: var(--line);
+  --c-hatch: rgba(240, 236, 228, 0.28);
+  --c-hatch-bg: rgba(240, 236, 228, 0.04);
+
+  /* sequential ramp (heatmap): --raise to --duty-hover in 5 steps */
+  --c-seq-1: #26221d;
+  --c-seq-2: #5c3c27;
+  --c-seq-3: #925631;
+  --c-seq-4: #c9703b;
+  --c-seq-5: #ff8a45;
+
+  /* page texture and loading shimmer */
+  --grid-line: rgba(240, 236, 228, 0.012);
+  --shimmer: #2f2a23;
+
+  /* neumorphism: console hardware moulded from one material. A warm highlight from the top left,
+     a deep shadow to the bottom right. Raised = panels and keys; inset = wells that receive input;
+     pressed = a key held down or latched on. Hairline borders stay on top. */
+  /* whisper-quiet on purpose: a hairline top highlight (the moulded edge catching light) and a short,
+     faint shadow beneath. You should feel the depth more than see it */
+  --neu-hi: rgba(255, 236, 214, 0.05);
+  --neu-lo: rgba(0, 0, 0, 0.32);
+  --neu-raised: inset 0 1px 0 var(--neu-hi), 0 2px 6px -3px var(--neu-lo);
+  --neu-raised-hover: inset 0 1px 0 var(--neu-hi), 0 6px 14px -8px var(--neu-lo);
+  --neu-key: inset 0 1px 0 var(--neu-hi), 0 1px 2px var(--neu-lo);
+  --neu-inset: inset 0 1px 2px var(--neu-lo);
+  --neu-pressed: inset 0 1px 3px var(--neu-lo);
+  /* a key latched on (the selected tab, section or option): a soft orange tint (components set
+     background: var(--duty-tint)) inside a faint orange rim. Kept quiet, so selection must
+     also show in text weight, ink or an orange icon, never in the rim alone. --neu-pressed is for :active */
+  --neu-latched: inset 0 0 0 1px var(--duty-edge);
+  --duty-edge: rgba(255, 107, 26, 0.3); /* the latched key's faint orange rim */
+  --neu-glow: 0 0 0 2px var(--ring); /* a focused well: the pilot light, strong enough to be the focus indicator */
+  --line-field: rgba(240, 236, 228, 0.36); /* a well's edge: 3:1 so an empty field is still findable */
+  --orb-opacity: 0.09;
+}
+
+/* light theme (account menu): soft greige moulding, never cream. Text-weight orange darkens to
+   #a33508 (4.7:1 even on its own tint); primary keys stay safety orange with dark ink */
+:root[data-theme='light'] {
+  --void: #ecebe8;
+  --panel: #f0efec;
+  --raise: #e4e2de;
+  --well: #dcd9d4; /* darker than every surface, so a pressed key reads as sunk */
+
+  --ink: #1c1a17;
+  --ink-2: #3f3b35;
+  --ink-3: #5f5a52;
+  --ink-4: #9d978c;
+
+  --line: rgba(28, 26, 23, 0.1);
+  --line-soft: rgba(28, 26, 23, 0.06);
+  --line-strong: rgba(28, 26, 23, 0.2);
+  --ring: #a33508;
+
+  --duty: #a33508;
+  --duty-hover: #85290a;
+  --duty-ink: #ffffff;
+  --duty-fill: #ff6b1a;
+  --duty-fill-hover: #ff8a45;
+  --duty-fill-ink: #1a0a00;
+  --duty-tint: rgba(234, 88, 12, 0.1);
+  --crimson: #be123c;
+  --volt: linear-gradient(100deg, #be123c 0%, #c2410c 60%, #d9661a 100%);
+  --volt-soft: linear-gradient(100deg, rgba(190, 18, 60, 0.1), rgba(194, 65, 12, 0.08) 60%, rgba(217, 102, 26, 0.06));
+
+  --green: #1f6e3b;
+  --green-tint: rgba(31, 110, 59, 0.1);
+  --amber: #8f5600;
+  --amber-tint: rgba(143, 86, 0, 0.1);
+  --red: #b01c1c;
+  --red-tint: rgba(200, 30, 30, 0.08);
+
+  --ok: #1f6e3b;
+  --warn: #8f5600;
+  --danger: #b01c1c;
+  --danger-tint: rgba(200, 30, 30, 0.08);
+
+  --c-issue: #c2410c;
+  --c-enquiry: #2f5fc4;
+  --c-incident: #b91c3c;
+  --c-walkup: #008979;
+  --c-hatch: rgba(28, 26, 23, 0.3);
+  --c-hatch-bg: rgba(28, 26, 23, 0.04);
+  --c-seq-1: #e4e2de;
+  --c-seq-2: #dcbaaa;
+  --c-seq-3: #d39275;
+  --c-seq-4: #ca6940;
+  --c-seq-5: #c2410c;
+
+  --grid-line: rgba(28, 26, 23, 0.03);
+  --shimmer: #d8d5cf;
+
+  --neu-hi: rgba(255, 255, 255, 0.6);
+  --neu-lo: rgba(70, 58, 44, 0.1);
+  --duty-edge: rgba(163, 53, 8, 0.3);
+  --line-field: rgba(28, 26, 23, 0.5);
+  --orb-opacity: 0.07;
+}
+
+/* Ticket Analyser light deck (projector): chart colours validated for light surfaces */
+.deck-light {
+  --c-issue: #c2410c;
+  --c-enquiry: #2f5fc4;
+  --c-incident: #b91c3c;
+  --c-walkup: #008979;
+}
+
+/* huddle presentation mode: deeper black for the projector */
+.present-theme {
+  --paper: #0a0a0c;
+  --card: #121215;
+  --popover: #1a1a1e;
+  --inset: #060607;
+}

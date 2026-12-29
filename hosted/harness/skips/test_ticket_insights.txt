@@ -1,0 +1,3 @@
+# test_name: why the test cannot say anything about the function
+test_analyse_digest_uses_the_comparison_cut: puts an AI service into the process; hosted/tests/test_ticket_analysis.py has the same with a stand-in for Groq
+test_analyse_falls_back_to_local_when_azure_fails: puts an AI service into the process; hosted/tests/test_ticket_analysis.py has the same with a stand-in for Groq

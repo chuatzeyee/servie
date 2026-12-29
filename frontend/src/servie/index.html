@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- hosted/pages/finish.mjs fills in the policy, the project and its publishable key after the build -->
+  <meta http-equiv="Content-Security-Policy" content="%SERVIE_POLICY%">
+  <title>Servie</title>
+  <base href="/servie/">
+  <meta name="servie-project" content="%SERVIE_PROJECT%">
+  <meta name="servie-key" content="%SERVIE_KEY%">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Servie keeps an IT support team's tickets, tasks, assets and leave in one place. Early preview.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#e9edf0">
+  <meta name="color-scheme" content="light dark">
+  <!-- the theme before the first paint, and nothing at all inside another site's frame -->
+  <script src="start.js"></script>
+  <meta name="apple-mobile-web-app-title" content="Servie">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <app-root><div class="starting"><img src="favicon.svg" width="40" height="40" alt="Servie is starting"></div></app-root>
+  <noscript>Servie needs JavaScript.</noscript>
+</body>
+</html>

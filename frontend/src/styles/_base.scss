@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-feature-settings: "cv11" 1, "ss01" 1;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    var(--void);
+  background-size: 44px 44px, 44px 44px, auto;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] body {
+  color-scheme: light;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--duty-fill) 35%, transparent);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--duty);
+  text-decoration: none;
+}
+/* a plain text link (no class, not navigation: never a card, row, key or nav item) is underlined at
+   rest, so it is not told apart by colour alone (WCAG 1.4.1); the line thickens on hover and focus.
+   Nav links bind their classes, so an inactive one has no class attribute at all, hence the nav exclusion */
+a:not([class], nav a) {
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition:
+    color var(--dur-1) var(--ease-out),
+    background-size var(--dur-2) var(--ease-out);
+}
+a:not([class], nav a):focus-visible {
+  background-size: 100% 2px;
+}
+@media (hover: hover) {
+  a:not([class], nav a):hover {
+    background-size: 100% 2px;
+  }
+}
+
+/* native checkboxes and radios: the console's orange, and a small press when ticked */
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--duty);
+  transition: transform var(--dur-1) var(--ease-key);
+}
+input[type='checkbox']:active,
+input[type='radio']:active {
+  transform: scale(0.88);
+}
+
+button {
+  font-family: var(--font-ui);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}

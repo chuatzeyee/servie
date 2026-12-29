@@ -1,0 +1,4 @@
+# test_name: why the test cannot say anything about the function
+test_key_issue_and_return_post_events: the webhook, which the hosted edition leaves out
+test_overdue_key_sweep_posts_once_per_day: the webhook, which the hosted edition leaves out; hosted/tests/test_notifications.py has the sweep's note of an overdue key
+test_storage_loan_posts_events: the webhook, which the hosted edition leaves out

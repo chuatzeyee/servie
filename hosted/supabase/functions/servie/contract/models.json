@@ -1,0 +1,2506 @@
+{
+ "ActionItemIn": {
+  "fields": {
+   "text": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 500
+   },
+   "assignee_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "ApproveIn": {
+  "fields": {
+   "profile_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "AskIn": {
+  "fields": {
+   "question": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 1000,
+    "strip_whitespace": true
+   },
+   "history": {
+    "t": "default",
+    "of": {
+     "t": "list",
+     "of": {
+      "t": "model",
+      "name": "Turn"
+     },
+     "max_length": 8
+    },
+    "value": []
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "AssetIn": {
+  "fields": {
+   "inventory_number": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 80
+   },
+   "serial_number": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 120
+    },
+    "value": ""
+   },
+   "asset_type": {
+    "t": "default",
+    "of": {
+     "t": "enum",
+     "values": [
+      "desktop",
+      "laptop",
+      "monitor",
+      "printer",
+      "storage",
+      "peripheral",
+      "other"
+     ]
+    },
+    "value": "other"
+   },
+   "model": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 200
+    },
+    "value": ""
+   },
+   "os": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 100
+    },
+    "value": ""
+   },
+   "network": {
+    "t": "str",
+    "max_length": 20
+   },
+   "warehouse_id": {
+    "t": "int"
+   },
+   "template_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "assigned_to": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 200
+    },
+    "value": ""
+   },
+   "is_storage_device": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": false
+   },
+   "barcode": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 120
+    },
+    "value": ""
+   },
+   "rfid_tag": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 120
+    },
+    "value": ""
+   },
+   "notes": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "AssetPatch": {
+  "fields": {
+   "inventory_number": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 80
+     }
+    },
+    "value": null
+   },
+   "serial_number": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "asset_type": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "enum",
+      "values": [
+       "desktop",
+       "laptop",
+       "monitor",
+       "printer",
+       "storage",
+       "peripheral",
+       "other"
+      ]
+     }
+    },
+    "value": null
+   },
+   "model": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "os": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "network": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "max_length": 20
+     }
+    },
+    "value": null
+   },
+   "warehouse_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "assigned_to": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "is_storage_device": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "bool"
+     }
+    },
+    "value": null
+   },
+   "barcode": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "max_length": 120
+     }
+    },
+    "value": null
+   },
+   "rfid_tag": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "max_length": 120
+     }
+    },
+    "value": null
+   },
+   "notes": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "BatchFromTemplateIn": {
+  "fields": {
+   "warehouse_id": {
+    "t": "int"
+   },
+   "inventory_numbers": {
+    "t": "list",
+    "of": {
+     "t": "str"
+    },
+    "min_length": 1,
+    "max_length": 500
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "CategoryIn": {
+  "fields": {
+   "name": {
+    "t": "before",
+    "check": "_one_space",
+    "of": {
+     "t": "after",
+     "check": "_line",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 60,
+      "strip_whitespace": true
+     }
+    }
+   }
+  },
+  "forbid": true,
+  "checks": []
+ },
+ "CategoryPatch": {
+  "fields": {
+   "name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "before",
+      "check": "_one_space",
+      "of": {
+       "t": "after",
+       "check": "_line",
+       "of": {
+        "t": "str",
+        "min_length": 1,
+        "max_length": 60,
+        "strip_whitespace": true
+       }
+      }
+     }
+    },
+    "value": null
+   },
+   "sort": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int",
+      "ge": 0,
+      "le": 1000
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": true,
+  "checks": []
+ },
+ "ChangePasswordIn": {
+  "fields": {
+   "current_password": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 72
+   },
+   "new_password": {
+    "t": "str",
+    "min_length": 10,
+    "max_length": 72,
+    "pattern": "^[^\\x00]*$"
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "ChecklistItemIn": {
+  "fields": {
+   "text": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 500
+   },
+   "done": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": false
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "CommentIn": {
+  "fields": {
+   "body": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 10000
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "DatasetLabels": {
+  "fields": {
+   "interaction": {
+    "t": "after",
+    "check": "_line",
+    "of": {
+     "t": "str",
+     "min_length": 1,
+     "max_length": 60,
+     "strip_whitespace": true
+    }
+   },
+   "incident": {
+    "t": "after",
+    "check": "_line",
+    "of": {
+     "t": "str",
+     "min_length": 1,
+     "max_length": 60,
+     "strip_whitespace": true
+    }
+   }
+  },
+  "forbid": true,
+  "checks": []
+ },
+ "DependencyIn": {
+  "fields": {
+   "depends_on_id": {
+    "t": "int"
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "ExclusionsIn": {
+  "fields": {
+   "topics": {
+    "t": "list",
+    "of": {
+     "t": "str",
+     "min_length": 1,
+     "max_length": 160,
+     "strip_whitespace": true
+    },
+    "max_length": 50
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "FeedbackIn": {
+  "fields": {
+   "id": {
+    "t": "int"
+   },
+   "rating": {
+    "t": "literal",
+    "values": [
+     -1,
+     0,
+     1
+    ]
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "GapAckIn": {
+  "fields": {
+   "dataset": {
+    "t": "literal",
+    "values": [
+     "interaction",
+     "incident"
+    ]
+   },
+   "date_from": {
+    "t": "date"
+   },
+   "date_to": {
+    "t": "date"
+   },
+   "reason": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 200,
+    "strip_whitespace": true
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "GrantIn": {
+  "fields": {
+   "level": {
+    "t": "str"
+   },
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "HuddleIn": {
+  "fields": {
+   "title": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 200
+   },
+   "scheduled_for": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "HuddleItemIn": {
+  "fields": {
+   "task_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "title": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 300
+    },
+    "value": ""
+   },
+   "notes": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "source": {
+    "t": "default",
+    "of": {
+     "t": "enum",
+     "values": [
+      "shortlist",
+      "auto",
+      "adhoc"
+     ]
+    },
+    "value": "adhoc"
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "IntakeIn": {
+  "fields": {
+   "requester_name": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 120
+   },
+   "requester_email": {
+    "t": "after",
+    "check": "EmailStr._validate",
+    "of": {
+     "t": "str"
+    }
+   },
+   "location": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 120
+    },
+    "value": ""
+   },
+   "summary": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 300
+   },
+   "detail": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 5000
+    },
+    "value": ""
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "JobTitleIn": {
+  "fields": {
+   "name": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 60
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "JobTitlePatch": {
+  "fields": {
+   "name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 60
+     }
+    },
+    "value": null
+   },
+   "sort": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "KeyIn": {
+  "fields": {
+   "warehouse_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "registry_no": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int",
+      "ge": 1,
+      "le": 9999
+     }
+    },
+    "value": null
+   },
+   "site": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 40
+    },
+    "value": ""
+   },
+   "label": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 160
+   },
+   "code": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 80
+    },
+    "value": ""
+   },
+   "copies": {
+    "t": "default",
+    "of": {
+     "t": "int",
+     "ge": 1,
+     "le": 99
+    },
+    "value": 1
+   },
+   "notes": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 2000
+    },
+    "value": ""
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "KeyIssueIn": {
+  "fields": {
+   "holder": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 200
+   },
+   "due_back": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "LeaveIn": {
+  "fields": {
+   "leave_type": {
+    "t": "enum",
+    "values": [
+     "annual",
+     "medical",
+     "planned"
+    ]
+   },
+   "start_date": {
+    "t": "date"
+   },
+   "end_date": {
+    "t": "after",
+    "check": "LeaveIn.end_not_before_start",
+    "of": {
+     "t": "date"
+    }
+   },
+   "day_part": {
+    "t": "default",
+    "of": {
+     "t": "after",
+     "check": "LeaveIn.half_day_single_day_only",
+     "of": {
+      "t": "enum",
+      "values": [
+       "full",
+       "am",
+       "pm"
+      ]
+     }
+    },
+    "value": "full"
+   },
+   "note": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 300
+    },
+    "value": ""
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "LoanIn": {
+  "fields": {
+   "asset_id": {
+    "t": "int"
+   },
+   "borrower": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 200
+   },
+   "due_back": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "LoginIn": {
+  "fields": {
+   "email": {
+    "t": "after",
+    "check": "EmailStr._validate",
+    "of": {
+     "t": "str"
+    }
+   },
+   "password": {
+    "t": "str",
+    "max_length": 1024
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "MilestoneIn": {
+  "fields": {
+   "label": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 200
+   },
+   "due_date": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   },
+   "done": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": false
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "MinutesIn": {
+  "fields": {
+   "raw_transcript": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 200000
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "NetworkIn": {
+  "fields": {
+   "name": {
+    "t": "before",
+    "check": "_one_space",
+    "of": {
+     "t": "after",
+     "check": "_line",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 60,
+      "strip_whitespace": true
+     }
+    }
+   },
+   "colour": {
+    "t": "enum",
+    "values": [
+     "green",
+     "amber",
+     "red"
+    ]
+   },
+   "classification": {
+    "t": "default",
+    "of": {
+     "t": "after",
+     "check": "_line",
+     "of": {
+      "t": "str",
+      "min_length": 0,
+      "max_length": 40,
+      "strip_whitespace": true
+     }
+    },
+    "value": ""
+   }
+  },
+  "forbid": true,
+  "checks": []
+ },
+ "NetworkPatch": {
+  "fields": {
+   "name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "before",
+      "check": "_one_space",
+      "of": {
+       "t": "after",
+       "check": "_line",
+       "of": {
+        "t": "str",
+        "min_length": 1,
+        "max_length": 60,
+        "strip_whitespace": true
+       }
+      }
+     }
+    },
+    "value": null
+   },
+   "colour": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "enum",
+      "values": [
+       "green",
+       "amber",
+       "red"
+      ]
+     }
+    },
+    "value": null
+   },
+   "classification": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_line",
+      "of": {
+       "t": "str",
+       "min_length": 0,
+       "max_length": 40,
+       "strip_whitespace": true
+      }
+     }
+    },
+    "value": null
+   },
+   "sort": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int",
+      "ge": 0,
+      "le": 1000
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": true,
+  "checks": []
+ },
+ "OrgOrderIn": {
+  "fields": {
+   "ids": {
+    "t": "list",
+    "of": {
+     "t": "int"
+    },
+    "min_length": 1,
+    "max_length": 500
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "OrgRoleIn": {
+  "fields": {
+   "team_id": {
+    "t": "int"
+   },
+   "name": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 80
+   },
+   "lead_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "OrgRolePatch": {
+  "fields": {
+   "name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 80
+     }
+    },
+    "value": null
+   },
+   "team_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "lead_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "OverrideFieldIn": {
+  "fields": {
+   "level": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "scope": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "OverridesIn": {
+  "fields": {
+   "overrides": {
+    "t": "default",
+    "of": {
+     "t": "dict",
+     "keys": {
+      "t": "str"
+     },
+     "of": {
+      "t": "model",
+      "name": "OverrideFieldIn"
+     }
+    },
+    "value": {}
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "ProfileAssignIn": {
+  "fields": {
+   "profile_id": {
+    "t": "int"
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "ProfileIn": {
+  "fields": {
+   "name": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 60
+   },
+   "copy_from": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "ProfilePatch": {
+  "fields": {
+   "name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 60
+     }
+    },
+    "value": null
+   },
+   "grants": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "dict",
+      "keys": {
+       "t": "str"
+      },
+      "of": {
+       "t": "model",
+       "name": "GrantIn"
+      }
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "RegisterIn": {
+  "fields": {
+   "email": {
+    "t": "after",
+    "check": "EmailStr._validate",
+    "of": {
+     "t": "str"
+    }
+   },
+   "password": {
+    "t": "str",
+    "min_length": 10,
+    "max_length": 72,
+    "pattern": "^[^\\x00]*$"
+   },
+   "full_name": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 120
+   },
+   "title": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 120
+    },
+    "value": ""
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "ReorderIn": {
+  "fields": {
+   "item_ids": {
+    "t": "list",
+    "of": {
+     "t": "int"
+    }
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "RoleMembersIn": {
+  "fields": {
+   "user_ids": {
+    "t": "default",
+    "of": {
+     "t": "list",
+     "of": {
+      "t": "int"
+     },
+     "max_length": 500
+    },
+    "value": []
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "RulePreviewIn": {
+  "fields": {
+   "kind": {
+    "t": "str",
+    "pattern": "^(topic|app)$"
+   },
+   "pattern": {
+    "t": "after",
+    "check": "TicketRuleIn.valid_regex",
+    "of": {
+     "t": "str",
+     "min_length": 1,
+     "max_length": 400
+    }
+   },
+   "label": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 160
+   },
+   "priority": {
+    "t": "default",
+    "of": {
+     "t": "int",
+     "ge": 0,
+     "le": 10000
+    },
+    "value": 100
+   },
+   "enabled": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": true
+   },
+   "rule_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "RuleTestIn": {
+  "fields": {
+   "text": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 4000
+    },
+    "value": ""
+   },
+   "incident_type": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 200
+    },
+    "value": ""
+   },
+   "category": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 200
+    },
+    "value": ""
+   },
+   "subcategory": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 200
+    },
+    "value": ""
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "SessionIn": {
+  "fields": {
+   "warehouse_id": {
+    "t": "int"
+   },
+   "quarter": {
+    "t": "str",
+    "pattern": "^\\d{4}-Q[1-4]$"
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "SettingsPatch": {
+  "fields": {
+   "org_name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_line",
+      "of": {
+       "t": "str",
+       "min_length": 1,
+       "max_length": 120,
+       "strip_whitespace": true
+      }
+     }
+    },
+    "value": null
+   },
+   "short_name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_line",
+      "of": {
+       "t": "str",
+       "min_length": 1,
+       "max_length": 40,
+       "strip_whitespace": true
+      }
+     }
+    },
+    "value": null
+   },
+   "division": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_line",
+      "of": {
+       "t": "str",
+       "min_length": 0,
+       "max_length": 80,
+       "strip_whitespace": true
+      }
+     }
+    },
+    "value": null
+   },
+   "timezone": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_known_zone",
+      "of": {
+       "t": "str"
+      }
+     }
+    },
+    "value": null
+   },
+   "fy_start_month": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int",
+      "ge": 1,
+      "le": 12
+     }
+    },
+    "value": null
+   },
+   "banner": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_line",
+      "of": {
+       "t": "str",
+       "min_length": 0,
+       "max_length": 80,
+       "strip_whitespace": true
+      }
+     }
+    },
+    "value": null
+   },
+   "email_domains": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_domains",
+      "of": {
+       "t": "list",
+       "of": {
+        "t": "str"
+       },
+       "max_length": 50
+      }
+     }
+    },
+    "value": null
+   },
+   "ticket_system_url": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_web_address",
+      "of": {
+       "t": "after",
+       "check": "_line",
+       "of": {
+        "t": "str",
+        "min_length": 0,
+        "max_length": 200,
+        "strip_whitespace": true
+       }
+      }
+     }
+    },
+    "value": null
+   },
+   "ticket_system_name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_line",
+      "of": {
+       "t": "str",
+       "min_length": 0,
+       "max_length": 60,
+       "strip_whitespace": true
+      }
+     }
+    },
+    "value": null
+   },
+   "dataset_labels": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "model",
+      "name": "DatasetLabels"
+     }
+    },
+    "value": null
+   },
+   "storage_label": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_line",
+      "of": {
+       "t": "str",
+       "min_length": 1,
+       "max_length": 60,
+       "strip_whitespace": true
+      }
+     }
+    },
+    "value": null
+   },
+   "weekly_recipient": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_line",
+      "of": {
+       "t": "str",
+       "min_length": 0,
+       "max_length": 80,
+       "strip_whitespace": true
+      }
+     }
+    },
+    "value": null
+   },
+   "weekly_label": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "after",
+      "check": "_line",
+      "of": {
+       "t": "str",
+       "min_length": 1,
+       "max_length": 80,
+       "strip_whitespace": true
+      }
+     }
+    },
+    "value": null
+   },
+   "approval_required": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "bool"
+     }
+    },
+    "value": null
+   },
+   "session_hours": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int",
+      "ge": 1,
+      "le": 168
+     }
+    },
+    "value": null
+   },
+   "default_profile_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   },
+   "modules_off": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "list",
+      "of": {
+       "t": "str"
+      }
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": true,
+  "checks": []
+ },
+ "SetupIn": {
+  "fields": {
+   "code": {
+    "t": "str",
+    "max_length": 40
+   },
+   "full_name": {
+    "t": "after",
+    "check": "_line",
+    "of": {
+     "t": "str",
+     "min_length": 1,
+     "max_length": 120,
+     "strip_whitespace": true
+    }
+   },
+   "email": {
+    "t": "after",
+    "check": "EmailStr._validate",
+    "of": {
+     "t": "str"
+    }
+   },
+   "password": {
+    "t": "str",
+    "min_length": 10,
+    "max_length": 72,
+    "pattern": "^[^\\x00]*$"
+   },
+   "org_name": {
+    "t": "after",
+    "check": "_line",
+    "of": {
+     "t": "str",
+     "min_length": 1,
+     "max_length": 120,
+     "strip_whitespace": true
+    }
+   },
+   "short_name": {
+    "t": "after",
+    "check": "_line",
+    "of": {
+     "t": "str",
+     "min_length": 1,
+     "max_length": 40,
+     "strip_whitespace": true
+    }
+   },
+   "timezone": {
+    "t": "after",
+    "check": "_known_zone",
+    "of": {
+     "t": "str"
+    }
+   }
+  },
+  "forbid": true,
+  "checks": []
+ },
+ "SightIn": {
+  "fields": {
+   "heard": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 300
+   },
+   "method": {
+    "t": "default",
+    "of": {
+     "t": "enum",
+     "values": [
+      "voice",
+      "manual"
+     ]
+    },
+    "value": "manual"
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "SiteIn": {
+  "fields": {
+   "name": {
+    "t": "before",
+    "check": "_one_space",
+    "of": {
+     "t": "after",
+     "check": "_line",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 40,
+      "strip_whitespace": true
+     }
+    }
+   }
+  },
+  "forbid": true,
+  "checks": []
+ },
+ "SitePatch": {
+  "fields": {
+   "name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "before",
+      "check": "_one_space",
+      "of": {
+       "t": "after",
+       "check": "_line",
+       "of": {
+        "t": "str",
+        "min_length": 1,
+        "max_length": 40,
+        "strip_whitespace": true
+       }
+      }
+     }
+    },
+    "value": null
+   },
+   "sort": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int",
+      "ge": 0,
+      "le": 1000
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": true,
+  "checks": []
+ },
+ "StageIn": {
+  "fields": {
+   "stage": {
+    "t": "enum",
+    "values": [
+     "new",
+     "imaging",
+     "ready",
+     "deployed",
+     "repair",
+     "returned",
+     "written_off"
+    ]
+   },
+   "override": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": false
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "StatusIn": {
+  "fields": {
+   "status": {
+    "t": "enum",
+    "values": [
+     "backlog",
+     "in_progress",
+     "blocked",
+     "done"
+    ]
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "TaskIn": {
+  "fields": {
+   "title": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 300
+   },
+   "description": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 20000
+    },
+    "value": ""
+   },
+   "category": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "max_length": 40
+     }
+    },
+    "value": null
+   },
+   "status": {
+    "t": "default",
+    "of": {
+     "t": "enum",
+     "values": [
+      "backlog",
+      "in_progress",
+      "blocked",
+      "done"
+     ]
+    },
+    "value": "backlog"
+   },
+   "priority": {
+    "t": "default",
+    "of": {
+     "t": "enum",
+     "values": [
+      "low",
+      "normal",
+      "high",
+      "urgent"
+     ]
+    },
+    "value": "normal"
+   },
+   "start_date": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   },
+   "end_date": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   },
+   "approval_needed": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 300
+    },
+    "value": ""
+   },
+   "approval_due": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   },
+   "blocked_on": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 500
+    },
+    "value": ""
+   },
+   "support_needed": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 5000
+    },
+    "value": ""
+   },
+   "accesses_needed": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 5000
+    },
+    "value": ""
+   },
+   "external_stakeholders": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 500
+    },
+    "value": ""
+   },
+   "raise_at_huddle": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": false
+   },
+   "recurring": {
+    "t": "default",
+    "of": {
+     "t": "enum",
+     "values": [
+      "none",
+      "weekly",
+      "monthly",
+      "quarterly"
+     ]
+    },
+    "value": "none"
+   },
+   "collaborator_ids": {
+    "t": "default",
+    "of": {
+     "t": "list",
+     "of": {
+      "t": "int"
+     },
+     "max_length": 100
+    },
+    "value": []
+   },
+   "tags": {
+    "t": "default",
+    "of": {
+     "t": "list",
+     "of": {
+      "t": "str"
+     },
+     "max_length": 50
+    },
+    "value": []
+   },
+   "checklist": {
+    "t": "default",
+    "of": {
+     "t": "list",
+     "of": {
+      "t": "model",
+      "name": "ChecklistItemIn"
+     },
+     "max_length": 200
+    },
+    "value": []
+   },
+   "milestones": {
+    "t": "default",
+    "of": {
+     "t": "list",
+     "of": {
+      "t": "model",
+      "name": "MilestoneIn"
+     },
+     "max_length": 100
+    },
+    "value": []
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "TaskPatch": {
+  "fields": {
+   "title": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 300
+     }
+    },
+    "value": null
+   },
+   "description": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "category": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "max_length": 40
+     }
+    },
+    "value": null
+   },
+   "status": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "enum",
+      "values": [
+       "backlog",
+       "in_progress",
+       "blocked",
+       "done"
+      ]
+     }
+    },
+    "value": null
+   },
+   "priority": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "enum",
+      "values": [
+       "low",
+       "normal",
+       "high",
+       "urgent"
+      ]
+     }
+    },
+    "value": null
+   },
+   "start_date": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   },
+   "end_date": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   },
+   "approval_needed": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "approval_due": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "date"
+     }
+    },
+    "value": null
+   },
+   "blocked_on": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "support_needed": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "accesses_needed": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "external_stakeholders": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str"
+     }
+    },
+    "value": null
+   },
+   "raise_at_huddle": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "bool"
+     }
+    },
+    "value": null
+   },
+   "recurring": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "enum",
+      "values": [
+       "none",
+       "weekly",
+       "monthly",
+       "quarterly"
+      ]
+     }
+    },
+    "value": null
+   },
+   "collaborator_ids": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "list",
+      "of": {
+       "t": "int"
+      }
+     }
+    },
+    "value": null
+   },
+   "tags": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "list",
+      "of": {
+       "t": "str"
+      }
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "TeamIn": {
+  "fields": {
+   "name": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 60
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "TeamPatch": {
+  "fields": {
+   "name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 60
+     }
+    },
+    "value": null
+   },
+   "leader_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "TemplateIn": {
+  "fields": {
+   "name": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 200
+   },
+   "network": {
+    "t": "str",
+    "max_length": 20
+   },
+   "asset_type": {
+    "t": "enum",
+    "values": [
+     "desktop",
+     "laptop",
+     "monitor",
+     "printer",
+     "storage",
+     "peripheral",
+     "other"
+    ]
+   },
+   "model": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 200
+    },
+    "value": ""
+   },
+   "os": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 100
+    },
+    "value": ""
+   },
+   "notes": {
+    "t": "default",
+    "of": {
+     "t": "str"
+    },
+    "value": ""
+   },
+   "is_project_template": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": false
+   },
+   "project_name": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 120
+    },
+    "value": ""
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "TicketRuleIn": {
+  "fields": {
+   "kind": {
+    "t": "str",
+    "pattern": "^(topic|app)$"
+   },
+   "pattern": {
+    "t": "after",
+    "check": "TicketRuleIn.valid_regex",
+    "of": {
+     "t": "str",
+     "min_length": 1,
+     "max_length": 400
+    }
+   },
+   "label": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 160
+   },
+   "priority": {
+    "t": "default",
+    "of": {
+     "t": "int",
+     "ge": 0,
+     "le": 10000
+    },
+    "value": 100
+   },
+   "enabled": {
+    "t": "default",
+    "of": {
+     "t": "bool"
+    },
+    "value": true
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "Turn": {
+  "fields": {
+   "role": {
+    "t": "literal",
+    "values": [
+     "user",
+     "assistant"
+    ]
+   },
+   "content": {
+    "t": "str",
+    "max_length": 4000
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "UploadKeyIn": {
+  "fields": {
+   "name": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 60,
+    "strip_whitespace": true
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "UserPatch": {
+  "fields": {
+   "full_name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 120
+     }
+    },
+    "value": null
+   },
+   "title": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "max_length": 120
+     }
+    },
+    "value": null
+   },
+   "job_title_id": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "int"
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "ViewAsEndIn": {
+  "fields": {
+   "target_id": {
+    "t": "int"
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "WarehouseIn": {
+  "fields": {
+   "name": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 120
+   },
+   "building": {
+    "t": "str",
+    "min_length": 1,
+    "max_length": 40
+   },
+   "room": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 60
+    },
+    "value": ""
+   },
+   "note": {
+    "t": "default",
+    "of": {
+     "t": "str",
+     "max_length": 300
+    },
+    "value": ""
+   }
+  },
+  "forbid": false,
+  "checks": []
+ },
+ "WarehousePatch": {
+  "fields": {
+   "name": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 120
+     }
+    },
+    "value": null
+   },
+   "building": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "min_length": 1,
+      "max_length": 40
+     }
+    },
+    "value": null
+   },
+   "room": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "max_length": 60
+     }
+    },
+    "value": null
+   },
+   "note": {
+    "t": "default",
+    "of": {
+     "t": "nullable",
+     "of": {
+      "t": "str",
+      "max_length": 300
+     }
+    },
+    "value": null
+   }
+  },
+  "forbid": false,
+  "checks": []
+ }
+}

@@ -1,0 +1,5 @@
+# test_name: why the test cannot say anything about the function
+test_mobile_summary_png_and_filters: the page draws the picture here, from this endpoint's figures (hosted/tests/test_ticket_report.py compares every shape)
+test_png_is_png_with_period_filename: the page draws the picture here, from this endpoint's figures (hosted/tests/test_ticket_report.py checks its name)
+test_incidents_only: changes the pack's wording in the process; the hosted edition has the starter wording only
+test_the_names_are_the_organisations_own: changes the pack's wording in the process (hosted/tests/test_ticket_report.py has a test of the names)

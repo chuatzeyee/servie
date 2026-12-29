@@ -1,0 +1,2 @@
+# test_name: why the test cannot say anything about the function
+*: the processes that read a spreadsheet on the self-hosted server; here the browser reads it and sends rows

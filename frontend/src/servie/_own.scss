@@ -1,0 +1,86 @@
+/* Newsreader, Instrument Sans and IBM Plex Mono (SIL Open Font License, public/fonts) */
+$latin: U+20-7E, U+A0-AC, U+AE-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+$latin-ext: U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+150-151, U+154-155, U+158-15B, U+15E-165, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+237, U+2C7, U+2C9, U+2DD, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20B9, U+2113;
+
+@mixin face($family, $file, $weights, $range) {
+  @font-face {
+    font-family: $family;
+    src: url('./public/fonts/#{$file}-normal.woff2') format('woff2');
+    font-weight: $weights;
+    font-display: swap;
+    unicode-range: $range;
+  }
+}
+@include face('Newsreader', 'newsreader-latin-ext-standard', 200 800, $latin-ext);
+@include face('Newsreader', 'newsreader-latin-standard', 200 800, $latin);
+@include face('Instrument Sans', 'instrument-sans-latin-ext-wght', 400 700, $latin-ext);
+@include face('Instrument Sans', 'instrument-sans-latin-wght', 400 700, $latin);
+@each $weight in (400, 500, 600) {
+  @include face('IBM Plex Mono', 'ibm-plex-mono-latin-#{$weight}', $weight, $latin);
+}
+
+/* Poppins (SIL Open Font License), for the picture of the weekly summary only: it is fetched when one is drawn */
+@each $weight in (400, 500, 600, 700) {
+  @font-face {
+    font-family: 'Poppins';
+    src: url('./public/fonts/poppins-latin-#{$weight}-normal.woff2') format('woff2');
+    font-weight: $weight;
+    font-display: swap;
+  }
+}
+
+/* titles and the large figures; the shared components give theirs a sans's weight */
+h1,
+h2 {
+  font-family: var(--font-display) !important;
+  font-weight: 430 !important;
+  letter-spacing: -0.015em !important;
+  font-size-adjust: 0.49; /* as large to the eye as the sans it stands beside */
+}
+:is(h1, h2) .fig {
+  font: inherit !important;
+  font-weight: 560 !important;
+}
+.p-count,
+.stage-n,
+.total-n,
+.counter-n,
+.counter-total {
+  font-family: var(--font-figure) !important;
+  font-weight: var(--w-figure) !important;
+  font-variant-numeric: lining-nums;
+}
+
+body {
+  font-feature-settings: normal;
+}
+
+/* first paint: the mark, until the app is there */
+.starting {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+}
+
+/* the presentation's own ground, which its component sets by itself */
+app-tickets-deck {
+  --void: #0b1016 !important;
+  --panel: #131a23 !important;
+  --card: #131a23 !important;
+  --popover: #1b2530 !important;
+  --raise: #202b38 !important;
+  --inset: #070b10 !important;
+}
+app-tickets-deck.light {
+  --void: #f3f6f8 !important;
+  --panel: #ffffff !important;
+  --card: #ffffff !important;
+  --popover: #ffffff !important;
+  --raise: #e6ebef !important;
+  --inset: #dce3e8 !important;
+  --duty: #7d520f !important;
+  --duty-hover: #5e3c08 !important;
+  --duty-tint: rgba(184, 125, 30, 0.13) !important;
+  --ok: #1f6771 !important;
+  --warn: #7d5a00 !important;
+}

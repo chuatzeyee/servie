@@ -1,0 +1,3 @@
+# test_name: why the test cannot say anything about the function
+test_it_is_added_once_and_whole: patches a Python function to fail halfway; hosted/tests/test_sample_rows.py has both halves of it
+test_an_organisation_with_its_own_data_is_never_offered_it: patches the starter values in the process; here every organisation is offered it

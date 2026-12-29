@@ -1,0 +1,31 @@
+/* ---------- touch and small screens ---------- */
+
+@media (max-width: 1000px) {
+  /* 16px stops iOS Safari zooming the page when a field takes focus */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --card-pad: 16px;
+  }
+  .page-title {
+    font-size: 26px;
+  }
+  .page-head {
+    margin-bottom: var(--s4);
+  }
+}
+
+@media (pointer: coarse) {
+  /* 44px tap targets: every control built on these tokens grows at once */
+  :root {
+    --ctl-h-sm: 44px;
+    --ctl-h: 44px;
+    --ta-ctl-h: 44px;
+  }
+}

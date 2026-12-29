@@ -1,0 +1,13 @@
+/* The hosted edition, Servie: `ng build --configuration servie`. */
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    /* hosted/ names its files with .ts, as Deno and Node want it. The build writes its files itself, so noEmit
+       changes nothing here; in tsconfig.servie.spec.json it would leave a run without any tests */
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "paths": { "@app/*": ["./src/app/*"], "@servie/*": ["./src/servie/*"] }
+  },
+  "files": ["src/servie/main.ts"]
+}

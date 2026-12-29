@@ -1,0 +1,147 @@
+/* ---------- buttons: one height ladder (--ctl-h*), never override padding/height locally ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--ctl-h);
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--raise);
+  box-shadow: var(--neu-key); /* a console key: raised, pressed in while held */
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+
+  ng-icon {
+    flex-shrink: 0;
+    transition: transform var(--dur-2) var(--ease-key);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+.btn-sm {
+  min-height: var(--ctl-h-sm);
+  padding: 4px 12px;
+  font-size: 13px;
+  gap: 6px;
+}
+.btn-lg {
+  min-height: var(--ctl-h-lg);
+  padding: 8px 22px;
+  font-size: 15px;
+}
+.btn-primary {
+  background: var(--duty-fill);
+  border-color: var(--duty-fill);
+  color: var(--duty-fill-ink);
+  font-weight: 600;
+  box-shadow: var(--neu-key), 0 2px 14px color-mix(in srgb, var(--duty-fill) 28%, transparent);
+}
+.btn-primary:disabled {
+  box-shadow: none;
+}
+.icon-btn:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.btn-danger {
+  color: var(--danger);
+  border-color: rgba(255, 90, 82, 0.4);
+}
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-2);
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--ctl-h);
+  height: var(--ctl-h);
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--neu-key);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+
+  ng-icon {
+    transition: transform var(--dur-2) var(--ease-key);
+  }
+}
+
+@media (hover: hover) {
+  /* hover: the key rises a pixel and its icon leans in */
+  .btn:hover:not(:disabled) {
+    background: var(--panel);
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+  }
+  .btn:hover:not(:disabled) ng-icon,
+  .icon-btn:hover:not(:disabled) ng-icon {
+    transform: scale(1.12);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--duty-fill-hover);
+    border-color: var(--duty-fill-hover);
+    box-shadow: var(--neu-key), 0 4px 22px color-mix(in srgb, var(--duty-fill) 45%, transparent);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger-tint);
+    border-color: var(--danger);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--raise);
+    border-color: transparent;
+    color: var(--ink);
+  }
+  .icon-btn:hover:not(:disabled) {
+    background: var(--raise);
+    border-color: var(--line-strong);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+}
+/* pressed wins over hover (declared later, higher specificity): the key goes in */
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: var(--neu-pressed);
+  transition-duration: 60ms;
+}
+.btn-primary:active:not(:disabled) {
+  box-shadow: var(--neu-pressed), 0 1px 8px color-mix(in srgb, var(--duty-fill) 35%, transparent);
+}
+.icon-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.94);
+  box-shadow: var(--neu-pressed);
+  transition-duration: 60ms;
+}

@@ -1,0 +1,12 @@
+{
+  "name": "servie-reader",
+  "private": true,
+  "type": "module",
+  "description": "Reads ticket exports in the browser and sends their rows in parts",
+  "scripts": {
+    "test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "fflate": "0.8.2"
+  }
+}

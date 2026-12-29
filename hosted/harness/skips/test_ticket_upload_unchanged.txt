@@ -1,0 +1,2 @@
+# test_name: why the test cannot say anything about the function
+test_an_upload_without_a_match_stores_what_it_always_stored: its fingerprint holds the rows' numbers, which come from one sequence for all organisations; hosted/tests/test_ticket_import.py stores the same files on both sides

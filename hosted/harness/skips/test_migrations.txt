@@ -1,0 +1,2 @@
+# test_name: why the test cannot say anything about the function
+*: the self-hosted server's own migrations; the hosted ones are tested in hosted/tests/test_isolation.py and test_generated.py

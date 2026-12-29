@@ -1,0 +1,2 @@
+# test_name: why the test cannot say anything about the function
+test_only_a_new_name_touches_the_rooms_and_keys: listens to the statements of the process's own database connection; hosted/tests/test_inventory_isolation.py looks at the rows instead

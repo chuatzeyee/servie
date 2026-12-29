@@ -1,0 +1,7 @@
+{
+  "imports": {
+    "pg": "npm:pg@8.23.1",
+    "jose": "npm:jose@6.3.1"
+  },
+  "compilerOptions": { "strict": true }
+}

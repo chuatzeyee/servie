@@ -1,0 +1,121 @@
+@if (store.loadFailed()) {
+  <div class="admin-error load" role="alert">Could not load the people. <button type="button" class="btn btn-sm" (click)="store.reload()">Try again</button></div>
+}
+
+<div class="stats">
+  <div><b [appCountUp]="store.loaded() ? figures().active : null"></b><span>{{ figures().active === 1 ? 'Person' : 'People' }}</span></div>
+  <div><b [appCountUp]="store.loaded() ? figures().administrators : null"></b><span>{{ figures().administrators === 1 ? 'Administrator' : 'Administrators' }}</span></div>
+  <div><b [appCountUp]="store.loaded() ? figures().untitled : null"></b><span>Without a job title</span></div>
+  <div><b [appCountUp]="store.loaded() ? figures().disabled : null"></b><span>Deactivated</span></div>
+</div>
+
+<div class="bar" role="search" aria-label="Find people">
+  <div class="find">
+    <ng-icon name="lucideSearch" size="16" aria-hidden="true" />
+    <input class="input" type="search" placeholder="Name or e-mail" aria-label="Search by name or e-mail" autocomplete="off" [ngModel]="filter().text" (ngModelChange)="narrow({ text: $event })" />
+  </div>
+  <button type="button" class="btn filters-btn" [attr.aria-expanded]="filtersShown()" aria-controls="people-filters" (click)="filtersShown.set(!filtersShown())">
+    <ng-icon name="lucideListFilter" size="16" aria-hidden="true" />Filters{{ filtersOn() ? ' (' + filtersOn() + ')' : '' }}
+  </button>
+  <div class="filters" id="people-filters" [class.shown]="filtersShown()">
+    <select class="input" aria-label="Filter by profile" [class.on]="filter().profile !== null" [ngModel]="filter().profile" (ngModelChange)="narrow({ profile: $event })">
+      <option [ngValue]="null">All profiles</option>
+      @for (p of store.profiles(); track p.id) {<option [ngValue]="p.id">{{ p.name }}</option>}
+      <option ngValue="none">No profile</option>
+    </select>
+    <select class="input" aria-label="Filter by job title" [class.on]="filter().title !== null" [ngModel]="filter().title" (ngModelChange)="narrow({ title: $event })">
+      <option [ngValue]="null">All job titles</option>
+      @for (t of store.titles(); track t.id) {<option [ngValue]="t.id">{{ t.name }}</option>}
+      <option ngValue="none">No job title</option>
+    </select>
+    <select class="input" aria-label="Filter by state" [class.on]="filter().state !== 'all'" [ngModel]="filter().state" (ngModelChange)="narrow({ state: $event })">
+      <option ngValue="all">All states</option>
+      <option ngValue="active">Active</option>
+      <option ngValue="disabled">Deactivated</option>
+      <option ngValue="exceptions">Own access rules</option>
+    </select>
+  </div>
+  @if (canAdd()) {
+    <button type="button" class="btn btn-primary add" (click)="add.emit()"><ng-icon name="lucideUserPlus" size="16" aria-hidden="true" />Add people</button>
+  }
+</div>
+
+@if (store.bulk(); as result) {
+  <div class="result" role="status" [class.bad]="result.failed.length">
+    <div>
+      @if (result.done) {<p>{{ result.done === 1 ? 'One person was' : result.done + ' people were' }} {{ result.what }}.</p>}
+      @for (f of result.failed; track f.id) {<p><strong>{{ f.name }}</strong> was not changed. {{ f.why }}</p>}
+    </div>
+    <button type="button" class="icon-btn" aria-label="Dismiss" (click)="store.bulk.set(null)"><ng-icon name="lucideX" size="16" aria-hidden="true" /></button>
+  </div>
+}
+
+<div class="people" [class.choosing]="chosen().length">
+  @if (people().length) {
+    <div class="head">
+      <input type="checkbox" aria-label="Select everybody in the list" [checked]="allChosen()" [indeterminate]="chosen().length > 0 && !allChosen()" (change)="toggleAll()" />
+      <span class="count" role="status">{{ filtered() ? people().length + ' of ' + total() : total() }} {{ total() === 1 ? 'person' : 'people' }}
+        @if (filtered()) {<button type="button" class="clear" (click)="clearFilter()">Clear</button>}
+      </span>
+      <span class="wide">Job title and team</span>
+      <span class="wide">Profile</span>
+    </div>
+  }
+  <ul class="rows">
+    @for (u of people(); track u.id) {
+      <li class="row" [class.off]="u.status !== 'active'" [class.picked]="isChosen(u)">
+        <label class="tick">@if (canSelect(u)) {<input type="checkbox" [attr.aria-label]="'Select ' + u.full_name" [checked]="isChosen(u)" (change)="toggle(u)" />}</label>
+        <span class="row-lead" aria-hidden="true">{{ initials(u.full_name) }}</span>
+        <div class="row-main">
+          <div class="row-name">
+            <button type="button" class="who" [attr.aria-label]="'Edit ' + u.full_name" (click)="edit.emit(u)">{{ u.full_name }}</button>
+            @if (store.isMe(u)) {<span class="tag">You</span>}
+            @if (u.has_overrides) {<span class="tag own" title="Some modules are set for this person alone, in Access">Own access rules</span>}
+            @if (u.status !== 'active') {<span class="tag">Deactivated</span>} @else {<span class="tag narrow">{{ store.profileName(store.profileOf(u)) }}</span>}
+          </div>
+          <div class="row-sub mail">{{ u.email }}</div>
+        </div>
+        <div class="job wide">
+          <select class="input quiet" [attr.aria-label]="'Job title of ' + u.full_name" [class.none]="store.titleOf(u) === null" [ngModel]="store.titleOf(u)" (ngModelChange)="store.setJobTitle(u, $event)">
+            <option [ngValue]="null">No job title</option>
+            @for (t of store.titles(); track t.id) {<option [ngValue]="t.id">{{ t.name }}</option>}
+          </select>
+          @if (place(u); as where) {<span class="row-sub" [title]="where">{{ where }}</span>}
+        </div>
+        <div class="wide">
+          @if (u.status === 'active' && !store.isMe(u)) {
+            <select class="input quiet profile-sel" [attr.aria-label]="'Profile of ' + u.full_name" [ngModel]="store.profileOf(u)" (ngModelChange)="store.setProfile(u, $event)">
+              @if (store.profileOf(u) === null) {<option [ngValue]="null">No profile</option>}
+              @for (p of store.profiles(); track p.id) {<option [ngValue]="p.id">{{ p.name }}</option>}
+            </select>
+          } @else {
+            <span class="fixed">{{ store.profileName(store.profileOf(u)) }}</span>
+          }
+        </div>
+        <app-row-menu [label]="'More for ' + u.full_name" [items]="menuFor(u)" (picked)="act(u, $event)" />
+      </li>
+    } @empty {
+      @if (store.loaded()) {
+        <li class="empty">
+          <ng-icon name="lucideSearch" size="22" aria-hidden="true" />
+          <strong>Nobody fits</strong>
+          <p>No person has this name or address with the filters you chose.</p>
+          <button type="button" class="btn" (click)="clearFilter()">Clear the search and filters</button>
+        </li>
+      } @else if (!store.loadFailed()) {
+        @for (n of [1, 2, 3, 4]; track n) {<li class="row" aria-hidden="true"><span class="skeleton"></span></li>}
+      }
+    }
+  </ul>
+</div>
+
+@if (chosen().length) {
+  <div class="savebar" role="group" aria-label="Change the people you selected">
+    <span role="status" [attr.aria-label]="chosen().length + ' selected'">{{ chosen().length }}<span class="word"> selected</span></span>
+    <div class="row-acts">
+      <app-row-menu text="Change profile" label="Profile for the people you selected" [items]="profileItems()" [disabled]="store.working()" (picked)="giveProfile($event)" />
+      <button type="button" class="btn" [disabled]="store.working()" (click)="deactivateChosen()">{{ store.working() ? 'Working' : 'Deactivate' }}</button>
+      <button type="button" class="icon-btn" aria-label="Select nobody" (click)="clearChosen()"><ng-icon name="lucideX" size="16" aria-hidden="true" /></button>
+    </div>
+  </div>
+}

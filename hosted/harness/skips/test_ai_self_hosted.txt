@@ -1,0 +1,17 @@
+# test_name: why the test cannot say anything about the function
+test_the_app_starts_says_what_is_missing_and_uses_the_built_in_version: the self-hosted server's start and environment
+test_the_answer_streams_from_a_plain_address: its AI service is set in the Python process only; hosted/tests/test_chatbot_ai.py has the same with a stand-in for Groq
+test_the_chatbot_quotes_its_best_source_and_says_the_ai_did_not_answer: its AI service is set in the Python process only; hosted/tests/test_chatbot_ai.py has the same with a stand-in for Groq
+test_an_answer_cut_off_part_way_is_not_passed_off_as_whole: its AI service is set in the Python process only; hosted/tests/test_chatbot_ai.py has the same with a stand-in for Groq
+test_the_fallback_never_quotes_a_past_case_to_staff: its AI service is set in the Python process only; hosted/tests/test_chatbot_ai.py has the same with a stand-in for Groq
+test_the_fallback_never_quotes_a_staff_only_article: its AI service is set in the Python process only; hosted/tests/test_chatbot_ai.py has the same with a stand-in for Groq
+test_a_wrong_address_or_model_is_not_a_missing_article: its AI service is set in the Python process only; hosted/tests/test_chatbot_ai.py has the same with a stand-in for Groq
+test_without_a_model_a_staff_only_article_is_only_for_support_staff: expects a pack that names a knowledge base for support staff; hosted/tests/test_chatbot_ai.py has the same with an article imported for them
+test_the_call_after_a_tools_refusal_shares_the_time_limit: the hosted edition uses one model, which can use tools, so there is no second way for one that cannot; hosted/tests/test_chatbot_ai.py has what happens when it does not answer
+test_a_model_without_tools_still_answers_managers: the hosted edition uses one model, which can use tools, so there is no second way for one that cannot; hosted/tests/test_chatbot_ai.py has what happens when it does not answer
+test_refused_figures_are_not_a_missing_article: the hosted edition uses one model, which can use tools, so there is no second way for one that cannot; hosted/tests/test_chatbot_ai.py has what happens when it does not answer
+test_the_azure_chatbot_fails_as_it_did: Azure's addresses are for the self-hosted server; here there is Groq only
+test_minutes_come_from_the_ai_and_a_meeting_may_have_no_actions: its AI service is set in the Python process only, and it expects the name openai from two calls where Groq is asked once; hosted/tests/test_ai_provider.py has the same through the endpoint
+test_the_summary_falls_back_and_names_the_built_in_analyser: its AI service is set in the Python process only; hosted/tests/test_ticket_analysis.py has the same with a stand-in for Groq
+test_the_summary_names_the_ai_when_it_wrote_it: its AI service is set in the Python process only; hosted/tests/test_ticket_analysis.py has the same with a stand-in for Groq
+test_ai_labels_say_when_the_service_did_not_answer: its AI service is set in the Python process only; hosted/tests/test_ticket_ai.py has the same with a stand-in for Groq

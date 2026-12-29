@@ -1,0 +1,98 @@
+<servie-frame [signedIn]="true" (signOut)="signOut()">
+  @if (made(); as org) {
+    <section class="card stack" role="status">
+      <h1>{{ org.name }} is registered</h1>
+      <p>You are its administrator. This is its address, for you and everybody you add:</p>
+      <p class="mono strong">{{ before }}{{ org.address }}</p>
+    </section>
+    <h2>What next</h2>
+    <ul class="card next">
+      <li><a class="row" [href]="hash('/admin?tab=people', org.address)"><span class="strong">Add your people</span><span class="quiet">By e-mail address, up to 50 at a time</span></a></li>
+      <li><a class="row" [href]="hash('/admin?tab=settings', org.address)"><span class="strong">Try it with sample data</span><span class="quiet">At the foot of Settings, where it can be removed again</span></a></li>
+      <li><a class="row" [href]="hash('/', org.address)"><span class="strong">Open Home</span><span class="quiet">It fills once there are tickets and tasks</span></a></li>
+    </ul>
+  } @else if (store.account()) {
+    @if (store.account()!.may_register) {
+      <h1>Register an organisation</h1>
+      <form class="card" (ngSubmit)="register()" novalidate>
+        <div class="part">
+          <div class="fg">
+            <label for="name">Name of the organisation</label>
+            <input id="name" name="name" class="input" [ngModel]="form().name" (ngModelChange)="setName($event)" [attr.maxlength]="max.name" autocomplete="organization" required />
+          </div>
+          <div class="fg">
+            <label for="address">Address</label>
+            <span class="address">
+              <span class="before mono" aria-hidden="true">{{ before }}</span>
+              <input id="address" name="address" class="input mono" [ngModel]="form().address" (ngModelChange)="setAddress($event)" [attr.maxlength]="max.address"
+                autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="address-state" [attr.aria-invalid]="address().kind === 'refused'" required />
+            </span>
+            <span id="address-state" class="state" [class.bad]="address().kind === 'refused'" [class.good]="address().kind === 'free'" role="status">
+              @switch (address().kind) {
+                @case ('checking') { Checking }
+                @case ('free') { This address is free. It cannot be changed later. }
+                @case ('unknown') { It could not be checked. Registering checks it again. }
+                @case ('refused') { {{ $any(address()).why }} }
+                @default { It cannot be changed later. }
+              }
+            </span>
+          </div>
+          <div class="fg">
+            <label for="zone">Time zone</label>
+            <select id="zone" name="zone" class="input" [ngModel]="form().timezone" (ngModelChange)="set({ timezone: $event })">
+              @for (zone of zones; track zone) {<option [value]="zone">{{ zone }}</option>}
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="part">
+          <legend>Data protection officer</legend>
+          <p class="quiet">Every organisation in Singapore names one. This is whom Servie tells of a breach.</p>
+          <div class="fg">
+            <label for="officer">Name</label>
+            <input id="officer" name="officer" class="input" [ngModel]="form().officerName" (ngModelChange)="set({ officerName: $event })" maxlength="100" autocomplete="off" required />
+          </div>
+          <div class="fg">
+            <label for="officer-email">E-mail address</label>
+            <input id="officer-email" name="officer-email" type="email" class="input" [ngModel]="form().officerEmail" (ngModelChange)="set({ officerEmail: $event })" maxlength="254" autocomplete="off" autocapitalize="off" spellcheck="false" required />
+          </div>
+          <div class="fg">
+            <label for="officer-phone">Phone (optional)</label>
+            <input id="officer-phone" name="officer-phone" type="tel" class="input" [ngModel]="form().officerPhone" (ngModelChange)="set({ officerPhone: $event })" maxlength="30" autocomplete="off" />
+          </div>
+        </fieldset>
+
+        <fieldset class="part">
+          <legend>Declaration</legend>
+          <label class="check"><input type="checkbox" name="singapore" [ngModel]="form().inSingapore" (ngModelChange)="set({ inSingapore: $event })" /><span>The organisation is in Singapore.</span></label>
+          <label class="check"><input type="checkbox" name="accepts" [ngModel]="form().accepts" (ngModelChange)="set({ accepts: $event })" />
+            <span>I may act for the organisation, and accept the <a href="#/terms" target="_blank">terms</a> and the
+              <a href="#/agreement" target="_blank">data processing agreement</a> for it.</span></label>
+          <p class="quiet">Servie is an early preview. Data that is lost cannot be restored.</p>
+        </fieldset>
+
+        <div class="part send">
+          @if (error()) {<p class="problem" role="alert">{{ error() }}</p>}
+          <button type="submit" class="btn btn-lg btn-primary" [disabled]="busy()">{{ busy() ? 'Registering' : 'Register' }}</button>
+        </div>
+      </form>
+    } @else {
+      <section class="card stack">
+        @if (byInvitation()) {
+          <h1>Registration is by invitation for now</h1>
+          <p>Servie is an early preview and takes a few organisations at a time. <span class="strong">{{ store.account()!.email }}</span> is not on the list yet.</p>
+          <p>To ask for a place, write to <a [href]="'mailto:' + operator.email">{{ operator.email }}</a> with the name of your organisation and this address.
+            Or <a [href]="code" rel="noopener">host the code yourself</a>, which needs no invitation.</p>
+        } @else {
+          <h1>You cannot register one now</h1>
+          <p>{{ store.account()!.why_not }}.</p>
+        }
+        <a class="btn btn-lg" href="#/organisations">Your organisations</a>
+      </section>
+    }
+  } @else if (store.refusal()) {
+    <servie-refusal [refusal]="store.refusal()!" [inside]="false" (again)="load()" />
+  } @else {
+    <p role="status">One moment</p>
+  }
+</servie-frame>

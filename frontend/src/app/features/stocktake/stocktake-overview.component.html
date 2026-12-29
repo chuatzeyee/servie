@@ -1,0 +1,164 @@
+<div class="page-head">
+  <h1>Stocktake</h1>
+  <div class="page-actions">
+    <label class="quarter">
+      <span>Quarter</span>
+      <select class="input tool" [ngModel]="quarter()" (ngModelChange)="pickQuarter($event)">
+        @for (q of quarters(); track q) {
+          <option [value]="q">{{ quarterLabel(q) }}</option>
+        }
+      </select>
+    </label>
+  </div>
+</div>
+
+@if (failed()) {
+  <section class="card panel">
+    <div class="empty first" role="alert">
+      <strong>The counts did not load</strong>
+      <p>Check the connection, then try again.</p>
+      <button type="button" class="btn" (click)="load()">Try again</button>
+    </div>
+  </section>
+} @else if (!ready()) {
+  <app-skeleton [count]="3" [height]="96" />
+} @else {
+  <section class="card panel" aria-labelledby="st-now">
+    <header class="panel-head">
+      <div>
+        <h2 id="st-now">{{ quarterLabel(quarter()) }}</h2>
+        @if (rows().length) {
+          <p class="sub">
+            @if (tally().done === tally().rooms) {
+              Every warehouse is counted.
+            } @else {
+              {{ tally().done }} of {{ tally().rooms }} {{ tally().rooms === 1 ? 'warehouse' : 'warehouses' }} counted.
+            }
+          </p>
+        }
+      </div>
+      @if (rows().length >= searchFrom) {
+        <input class="input tool find" type="search" aria-label="Find a warehouse" placeholder="Find a warehouse" [ngModel]="search()" (ngModelChange)="search.set($event)" />
+      }
+    </header>
+
+    @if (rows().length) {
+      <div class="stats">
+        <div><b [appCountUp]="tally().done"></b><span>Counted</span></div>
+        <div><b [appCountUp]="tally().open"></b><span>Under way</span></div>
+        <div><b [appCountUp]="tally().todo"></b><span>Not begun</span></div>
+        <div>
+          @if (sighted(); as s) {
+            <b>{{ s.seen }}<small> of {{ s.held }}</small></b>
+          } @else {
+            <b class="unknown" aria-label="Not known">&nbsp;</b>
+          }
+          <span>Assets sighted</span>
+        </div>
+      </div>
+    }
+    @if (error()) {<p class="admin-error start-error" role="alert">{{ error() }}</p>}
+
+    @if (!rows().length) {
+      <div class="empty">
+        <ng-icon name="lucideWarehouse" size="26" aria-hidden="true" />
+        <strong>No warehouse to count yet</strong>
+        @if (seesInventory) {
+          <p>Add the places where assets are kept, then count them here.</p>
+          <a class="btn" routerLink="/inventory">Go to Inventory</a>
+        } @else {
+          <p>A warehouse appears here once its first count has begun.</p>
+        }
+      </div>
+    } @else {
+      <ul class="rows bare">
+        @for (row of shownRows(); track row.warehouse.id) {
+          <li class="row room" [attr.data-state]="row.state">
+            <span class="row-lead" aria-hidden="true"><ng-icon [name]="stateIcon[row.state]" size="18" /></span>
+            <div class="row-main">
+              <div class="row-name">{{ row.warehouse.name }}</div>
+              @if (row.place) {<div class="row-sub">{{ row.place }}</div>}
+            </div>
+            <div class="how">
+              <span class="state">{{ stateLabel[row.state] }}@if (row.state === 'open' && row.session!.quarter !== quarter()) { for {{ quarterLabel(row.session!.quarter) }}}</span>
+              @if (row.session; as s) {
+                @if (results().get(s.id); as v) {
+                  <span class="figures">{{ v.total_sighted }} of {{ v.total_expected }} sighted</span>
+                  <span class="meter" aria-hidden="true"><span [style.width.%]="percent(v.total_sighted, v.total_expected)"></span></span>
+                }
+              } @else {
+                @if (holds(row) !== null) {<span class="figures">{{ holds(row) }} {{ holds(row) === 1 ? 'asset' : 'assets' }}</span>}
+                <span class="before">
+                  @if (row.before; as b) {Last counted {{ b.closed_at | date: 'd MMM y' }}} @else {Never counted}
+                </span>
+              }
+            </div>
+            <div class="row-acts">
+              @if (row.state === 'done') {
+                <button type="button" class="btn" (click)="result.emit(row.session!)" [attr.aria-label]="'See the result of ' + row.warehouse.name">See the result</button>
+              } @else if (!mayCount) {
+                @if (row.session; as s) {
+                  <button type="button" class="btn" (click)="result.emit(s)" [attr.aria-label]="'See how far ' + row.warehouse.name + ' is'">See how far</button>
+                }
+              } @else if (row.state === 'open') {
+                <button type="button" class="btn" [class.btn-primary]="nextId() === row.warehouse.id" (click)="begin.emit(row.session!)" [attr.aria-label]="'Continue ' + row.warehouse.name">Continue</button>
+              } @else {
+                <button type="button" class="btn" [class.btn-primary]="nextId() === row.warehouse.id" [disabled]="busy() !== null" (click)="start(row)" [attr.aria-label]="'Begin ' + row.warehouse.name">
+                  {{ busy() === row.warehouse.id ? 'Starting' : 'Begin' }}
+                </button>
+              }
+            </div>
+          </li>
+        } @empty {
+          <li class="none">No warehouse matches "{{ search() }}".</li>
+        }
+      </ul>
+    }
+  </section>
+
+  @if (past().length) {
+    <section class="card panel" aria-labelledby="st-past">
+      <header class="panel-head">
+        <div>
+          <h2 id="st-past">Past counts</h2>
+          <p class="sub">Each is measured against what its warehouse holds today.</p>
+        </div>
+      </header>
+      <ul class="rows">
+        @for (s of past().slice(0, pastShown()); track s.id) {
+          <li>
+            <button type="button" class="row past" (click)="result.emit(s)">
+              <span class="row-main">
+                <span class="row-name">{{ s.warehouse.name }}</span>
+                <span class="row-sub">{{ quarterLabel(s.quarter) }}, finished {{ s.closed_at | date: 'd MMM' }}</span>
+              </span>
+              @if (results().get(s.id); as v) {
+                <span class="outcome">
+                  <span>{{ v.total_sighted }} of {{ v.total_expected }} sighted</span>
+                  @if (v.missing.length) {
+                    <span class="short">{{ v.missing.length }} missing</span>
+                  } @else {
+                    <span class="whole">None missing</span>
+                  }
+                </span>
+              }
+              <ng-icon class="chev" name="lucideChevronRight" size="16" aria-hidden="true" />
+            </button>
+          </li>
+        }
+      </ul>
+      @if (past().length > pastShown()) {
+        <button type="button" class="more" (click)="showMorePast()">Show all {{ past().length }}</button>
+      }
+    </section>
+  } @else if (rows().length && !tally().open) {
+    <section class="card panel" aria-labelledby="st-how">
+      <header class="panel-head"><h2 id="st-how">How a count works</h2></header>
+      <ol class="how-it">
+        <li><b>Begin a warehouse</b><span>The list of what it should hold is ready for you.</span></li>
+        <li><b>Scan or type each number</b><span>{{ voice ? 'Or say it aloud, with your hands free.' : 'A scanner that types works too.' }}</span></li>
+        <li><b>Finish the count</b><span>See what is missing, and download the list.</span></li>
+      </ol>
+    </section>
+  }
+}

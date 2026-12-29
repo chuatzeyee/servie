@@ -1,0 +1,4 @@
+# test_name: why the test cannot say anything about the function
+test_staleness_moves_with_the_day_without_rescanning_the_tickets: counts calls of a Python function; hosted/tests/test_ticket_pages.py has the staleness day by day
+test_upload_reads_resolved_closed_priority_and_team: patches the starter GROUP_RULES in the process, which are empty in the published values; hosted/tests/test_ticket_import.py compares every column
+test_rows_filters_sort_and_fields: patches the starter GROUP_RULES in the process, which are empty in the published values; hosted/tests/test_ticket_pages.py has the same filters

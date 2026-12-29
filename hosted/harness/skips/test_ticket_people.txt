@@ -1,0 +1,4 @@
+# test_name: why the test cannot say anything about the function
+test_an_upload_stores_no_name_anywhere: reads every table, and some are closed to the function; hosted/tests/test_ticket_import.py asks the same of all of them
+test_no_name_is_kept_from_any_systems_file: reads every table, and some are closed to the function; hosted/tests/test_ticket_import.py asks the same of all of them
+test_no_name_is_kept_from_a_survey: reads every table, and some are closed to the function; hosted/tests/test_ticket_import.py asks the same of all of them

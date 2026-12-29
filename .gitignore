@@ -1,0 +1,11 @@
+.env
+*.dump
+*.dump.part
+node_modules/
+dist/
+.angular/
+__pycache__/
+.venv/
+*.pyc
+*.db
+*.db-*

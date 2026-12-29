@@ -1,0 +1,2 @@
+# test_name: why the test cannot say anything about the function
+test_a_seeding_that_fails_leaves_no_mark: in-process seeding, and it counts the self-hosted schema's number

@@ -1,0 +1,172 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "frontend": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/frontend",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.scss"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8kb",
+                  "maximumError": "16kb"
+                }
+              ],
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "styles": { "minify": true, "inlineCritical": false },
+                "fonts": true
+              }
+            },
+            "servie": {
+              "browser": "src/servie/main.ts",
+              "index": "src/servie/index.html",
+              "tsConfig": "tsconfig.servie.json",
+              "baseHref": "/servie/",
+              "outputPath": "dist/servie",
+              "outputHashing": "all",
+              "styles": ["src/servie/styles.scss"],
+              "assets": [
+                { "glob": "**/*", "input": "src/servie/public", "ignore": ["fonts/*.woff2"] },
+                { "glob": "*", "input": "public/systems", "output": "systems" }
+              ],
+              "fileReplacements": [
+                { "replace": "src/app/core/edition.ts", "with": "src/servie/edition/edition.ts" },
+                { "replace": "src/app/core/file-work.ts", "with": "src/servie/edition/file-work.ts" },
+                { "replace": "src/app/core/auth.service.ts", "with": "src/servie/edition/auth.service.ts" },
+                { "replace": "src/app/core/auth.interceptor.ts", "with": "src/servie/edition/auth.interceptor.ts" },
+                { "replace": "src/app/entry.routes.ts", "with": "src/servie/edition/entry.routes.ts" },
+                { "replace": "src/app/optional.routes.ts", "with": "src/servie/edition/optional.routes.ts" },
+                { "replace": "src/app/layout/optional.nav.ts", "with": "src/servie/edition/optional.nav.ts" },
+                { "replace": "src/app/layout/wordmark.component.ts", "with": "src/servie/edition/wordmark.component.ts" },
+                { "replace": "src/app/layout/password-dialog.component.ts", "with": "src/servie/edition/password-dialog.component.ts" },
+                { "replace": "src/app/features/admin/optional.cards.ts", "with": "src/servie/edition/optional.cards.ts" },
+                { "replace": "src/app/features/auth/gate-mark.component.ts", "with": "src/servie/edition/gate-mark.component.ts" },
+                { "replace": "src/app/features/tickets/settings/upload-keys.component.ts", "with": "src/servie/edition/left-out.component.ts" },
+                { "replace": "src/app/features/tickets/settings/servicenow-button.component.ts", "with": "src/servie/edition/left-out.component.ts" }
+              ],
+              "budgets": [
+                { "type": "initial", "maximumWarning": "1mb", "maximumError": "2mb" },
+                { "type": "anyComponentStyle", "maximumWarning": "8kb", "maximumError": "16kb" }
+              ],
+              "optimization": {
+                "scripts": true,
+                "styles": { "minify": true, "inlineCritical": false },
+                "fonts": true
+              }
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "frontend:build:production"
+            },
+            "development": {
+              "buildTarget": "frontend:build:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "src/proxy.conf.json"
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "tsconfig.spec.json",
+            "exclude": ["src/servie/**"],
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.scss"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "servie": {
+              "tsConfig": "tsconfig.servie.spec.json",
+              "include": ["src/servie/**/*.spec.ts"],
+              "exclude": [],
+              "fileReplacements": [
+                { "replace": "src/servie/files/workers.ts", "with": "src/servie/files/testing.ts" },
+                { "replace": "src/servie/files/picture.ts", "with": "src/servie/files/testing.ts" },
+                { "replace": "src/app/core/edition.ts", "with": "src/servie/edition/edition.ts" },
+                { "replace": "src/app/core/file-work.ts", "with": "src/servie/edition/file-work.ts" },
+                { "replace": "src/app/core/auth.service.ts", "with": "src/servie/edition/auth.service.ts" },
+                { "replace": "src/app/core/auth.interceptor.ts", "with": "src/servie/edition/auth.interceptor.ts" },
+                { "replace": "src/app/entry.routes.ts", "with": "src/servie/edition/entry.routes.ts" },
+                { "replace": "src/app/optional.routes.ts", "with": "src/servie/edition/optional.routes.ts" },
+                { "replace": "src/app/layout/optional.nav.ts", "with": "src/servie/edition/optional.nav.ts" },
+                { "replace": "src/app/layout/wordmark.component.ts", "with": "src/servie/edition/wordmark.component.ts" },
+                { "replace": "src/app/layout/password-dialog.component.ts", "with": "src/servie/edition/password-dialog.component.ts" },
+                { "replace": "src/app/features/admin/optional.cards.ts", "with": "src/servie/edition/optional.cards.ts" },
+                { "replace": "src/app/features/auth/gate-mark.component.ts", "with": "src/servie/edition/gate-mark.component.ts" },
+                { "replace": "src/app/features/tickets/settings/upload-keys.component.ts", "with": "src/servie/edition/left-out.component.ts" },
+                { "replace": "src/app/features/tickets/settings/servicenow-button.component.ts", "with": "src/servie/edition/left-out.component.ts" }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
