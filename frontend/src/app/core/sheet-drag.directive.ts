@@ -1,4 +1,5 @@
 import { Directive, ElementRef, NgZone, OnDestroy, OnInit, inject, output } from '@angular/core';
+import { Move, follow, lastSpeed } from '../features/shared/gestures';
 
 const DISMISS_FRACTION = 0.25; // dragged past a quarter of the sheet height
 const FLICK_SPEED = 0.6; // px per ms, a fast downward flick closes too
@@ -8,8 +9,8 @@ const EDGE_SLACK = 2; // px of rounding allowed when testing whether the host me
  * Drag-to-dismiss for bottom sheets. Put it on the .sheet element; dragging starts only on
  * descendants marked [data-drag-handle] (the grab bar and header), so lists inside the sheet
  * keep scrolling normally. Emits (dismiss) when released far or fast enough, otherwise the
- * sheet springs back. The current offset is exposed as --drag-y so the closing animation
- * continues from where the finger let go.
+ * sheet springs back. The offset stays on the host, so the closing animation continues from
+ * where the finger let go.
  *
  * The same markup is a centred dialog, a dropdown or a right-hand drawer on wider screens,
  * so a drag only starts while the host really is laid out as a bottom sheet (see isBottomSheet).
@@ -20,8 +21,7 @@ export class SheetDragDirective implements OnInit, OnDestroy {
 
   private readonly el: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly zone = inject(NgZone);
-  private startY = 0;
-  private startT = 0;
+  private moves: Move[] = [];
   private dy = 0;
   private pointerId: number | null = null;
 
@@ -35,8 +35,7 @@ export class SheetDragDirective implements OnInit, OnDestroy {
       return;
     }
     this.pointerId = e.pointerId;
-    this.startY = e.clientY;
-    this.startT = performance.now();
+    this.moves = [{ y: e.clientY, t: e.timeStamp }];
     this.dy = 0;
     this.el.nativeElement.setPointerCapture(e.pointerId);
     this.el.nativeElement.style.transition = 'none';
@@ -46,7 +45,8 @@ export class SheetDragDirective implements OnInit, OnDestroy {
     if (e.pointerId !== this.pointerId) {
       return;
     }
-    this.dy = Math.max(0, e.clientY - this.startY);
+    this.moves.push({ y: e.clientY, t: e.timeStamp });
+    this.dy = follow(e.clientY - this.moves[0].y);
     this.apply(this.dy);
   };
 
@@ -56,10 +56,11 @@ export class SheetDragDirective implements OnInit, OnDestroy {
     }
     this.pointerId = null;
     const host = this.el.nativeElement;
-    const speed = this.dy / Math.max(1, performance.now() - this.startT);
+    const speed = lastSpeed([...this.moves, { y: this.moves[this.moves.length - 1].y, t: e.timeStamp }]);
     const far = this.dy > host.getBoundingClientRect().height * DISMISS_FRACTION;
     host.style.transition = '';
-    if (this.dy > 8 && (far || speed > FLICK_SPEED)) {
+    // a cancelled touch was taken away, not let go: it never closes
+    if (e.type !== 'pointercancel' && this.dy > 8 && (far || speed > FLICK_SPEED)) {
       this.zone.run(() => this.dismiss.emit());
       return;
     }
@@ -111,7 +112,6 @@ export class SheetDragDirective implements OnInit, OnDestroy {
 
   private apply(dy: number): void {
     const host = this.el.nativeElement;
-    host.style.setProperty('--drag-y', `${dy}px`);
     host.style.transform = dy ? `translateY(${dy}px)` : '';
   }
 }

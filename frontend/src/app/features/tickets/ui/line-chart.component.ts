@@ -155,8 +155,8 @@ let nextId = 0;
     .tl b { color: var(--ink); font-family: var(--font-mono); font-weight: 600; }
     .muted { color: var(--ink-3); }
     @media (prefers-reduced-motion: no-preference) {
-      .reveal { transform-box: fill-box; transform-origin: left center; animation: reveal var(--dur-4) var(--ease-out) backwards; }
-      .end-g { animation: end-in var(--dur-2) var(--ease-out) calc(var(--dur-4) - var(--dur-1)) backwards; }
+      .reveal { transform-box: fill-box; transform-origin: left center; animation: reveal var(--dur-3) var(--ease-out) backwards; }
+      .end-g { animation: end-in var(--dur-2) var(--ease-out) calc(var(--dur-3) - var(--dur-1)) backwards; }
     }
     @media (prefers-reduced-motion: reduce) { .tip, .cross, .cdot { transition: none; } }
     @keyframes reveal { from { transform: scaleX(0); } }

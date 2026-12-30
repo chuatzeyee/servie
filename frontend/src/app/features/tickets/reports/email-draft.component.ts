@@ -38,7 +38,7 @@ const LABEL: Record<Part, string> = { subject: 'Subject', body: 'Body' };
     <section class="email" aria-labelledby="email-title">
       <header>
         <h2 id="email-title">{{ org.words().weekly_heading }}</h2>
-        <p class="sub">Prefilled from the report. Edits last until the period or teams change.</p>
+        <p class="sub">Filled in from the report. Your edits stay until you change the period or teams.</p>
       </header>
 
       <div class="field">
@@ -79,7 +79,7 @@ const LABEL: Record<Part, string> = { subject: 'Subject', body: 'Body' };
         <p class="hint">
           <ng-icon name="lucidePaperclip" size="14" aria-hidden="true" />
           <span>Opens a new message with this subject and body. Attach <span class="file">@for (part of attachmentParts(); track $index) {@if (!$first) {_<wbr />}{{ part }}}</span>
-            yourself: download it, or paste it after Copy image.{{ tooLong() ? ' This body is long: if Outlook cuts it short, use Copy body.' : '' }}</span>
+            yourself: download it, or choose Copy image and paste it in.{{ tooLong() ? ' This body is long: if Outlook cuts it short, use Copy body.' : '' }}</span>
         </p>
         @if (message()) {<p class="status" aria-hidden="true" [class.fail]="failed()">{{ message() }}</p>}
       </div>

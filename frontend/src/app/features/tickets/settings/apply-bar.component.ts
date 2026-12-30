@@ -43,7 +43,7 @@ const SHOWN_MOVES = 6;
 
     <app-settings-confirm [open]="confirming()" title="Apply the rules to all tickets?" confirmLabel="Apply to all tickets"
       busyLabel="Applying..." [busy]="busy()" [error]="error()" (confirmed)="apply()" (cancelled)="cancel()">
-      <p>Every ticket is re-classified with the enabled rules. AI and manually set labels are kept. This can take a few seconds.</p>
+      <p>Every ticket is classified again with the rules that are on. Labels set by AI or by hand stay. This can take a few seconds.</p>
     </app-settings-confirm>
   `,
   styles: `

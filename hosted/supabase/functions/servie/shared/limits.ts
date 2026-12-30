@@ -32,5 +32,5 @@ function take(limit: string, key: string, now: number): void {
   const current = held && held.until > now ? held : { until: now + WINDOWS[window], count: 0 };
   if (seen.size > KEPT) seen.clear();
   seen.set(key, { ...current, count: current.count + 1 });
-  if (current.count >= Number(most)) refuse(429, "Too many requests, slow down");
+  if (current.count >= Number(most)) refuse(429, "Too many requests. Wait a while and try again");
 }

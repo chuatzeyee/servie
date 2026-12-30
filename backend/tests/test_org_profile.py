@@ -508,7 +508,7 @@ def test_other_files_are_refused(client, admin_headers, data, code):
 ], ids=lambda data: f"{data[:4].hex()}-{len(data)}")
 def test_a_damaged_image_is_refused(client, admin_headers, data):
     resp = client.put(LOGO, content=data, headers=admin_headers)
-    assert (resp.status_code, resp.json()["detail"]) == (422, "The image is damaged or incomplete")
+    assert (resp.status_code, resp.json()["detail"]) == (422, "This image is damaged or incomplete. Choose another")
     assert client.get(LOGO).status_code == 404
 
 

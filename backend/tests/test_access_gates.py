@@ -208,7 +208,7 @@ def test_hidden_module_api_403(client, db_session, engineer_headers):
     db_session.commit()
     resp = client.get("/api/workload", headers=engineer_headers)
     assert resp.status_code == 403
-    assert resp.json()["detail"] == "Insufficient permissions"
+    assert resp.json()["detail"] == "You don't have access to this. Ask an administrator"
 
 
 def test_tickets_upload_user_token_403_when_tickets_hidden(client, db_session, engineer_headers):
@@ -220,7 +220,7 @@ def test_tickets_upload_user_token_403_when_tickets_hidden(client, db_session, e
     db_session.commit()
     resp = client.post("/api/tickets/upload", headers=engineer_headers)
     assert resp.status_code == 403
-    assert resp.json()["detail"] == "Insufficient permissions"
+    assert resp.json()["detail"] == "You don't have access to this. Ask an administrator"
 
 
 # --- upload_actor, wall_viewer and report_actor all resolve
@@ -243,7 +243,7 @@ def test_view_as_token_403_on_tickets_upload(client, db_session, admin_headers):
     headers = _start_view_as(client, admin_headers, target.id)
     resp = client.post("/api/tickets/upload", headers=headers)
     assert resp.status_code == 403
-    assert resp.json()["detail"] == "View-as is read-only."
+    assert resp.json()["detail"] == "You can't change anything while viewing as someone else."
 
 
 def test_profile_reassignment_changes_access(client, db_session, admin_headers):

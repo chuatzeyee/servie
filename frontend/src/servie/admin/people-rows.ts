@@ -34,11 +34,11 @@ export const isFilled = (row: Row): boolean => !!(row.email.trim() || row.full_n
 /** The first thing that is wrong with the list, or null. */
 export function wrongWith(rows: readonly Row[]): string | null {
   const filled = rows.filter(isFilled);
-  if (!filled.length) return 'Give at least one e-mail address.';
+  if (!filled.length) return 'Add at least one email address.';
   if (filled.length > MOST) return `Add up to ${MOST} people at a time.`;
   for (const { email, full_name } of filled) {
-    if (!EMAIL.test(email.trim())) return `${email.trim() || full_name} needs a whole e-mail address.`;
-    if (!full_name.trim()) return `Give a name for ${email.trim()}.`;
+    if (!EMAIL.test(email.trim())) return `${email.trim() || full_name} needs a full email address.`;
+    if (!full_name.trim()) return `Add a name for ${email.trim()}.`;
   }
   return null;
 }

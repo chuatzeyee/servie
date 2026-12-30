@@ -9,6 +9,7 @@ import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { StocktakeSession, Variance } from '../../core/models';
 import { SheetDragDirective } from '../../core/sheet-drag.directive';
+import { SHEET_LEAVE } from '../shared/sheet-leave';
 import { SHEET_STYLES } from '../shared/sheet';
 import { SkeletonComponent } from '../shared/skeleton.component';
 import { StocktakeItemsComponent } from './stocktake-items.component';
@@ -18,10 +19,11 @@ import { quarterLabel, quarterOf, resultCsv } from './stocktake-model';
 @Component({
   selector: 'app-stocktake-result',
   standalone: true,
+  animations: [SHEET_LEAVE],
   imports: [A11yModule, DatePipe, NgIcon, SheetDragDirective, SkeletonComponent, StocktakeItemsComponent],
   providers: [provideIcons({ lucideDownload, lucideX })],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '(document:keydown.escape)': 'close.emit()' },
+  host: { '[@sheet]': '', '(document:keydown.escape)': 'close.emit()' },
   template: `
     <div class="scrim" (click)="close.emit()"></div>
     <div class="sheet side" role="dialog" aria-modal="true" aria-labelledby="str-title" cdkTrapFocus cdkTrapFocusAutoCapture appSheetDrag (dismiss)="close.emit()">
@@ -30,14 +32,14 @@ import { quarterLabel, quarterOf, resultCsv } from './stocktake-model';
         <div>
           <h2 id="str-title">{{ session().warehouse.name }}</h2>
           <p class="when">{{ label(session().quarter) }},
-            @if (session().closed_at) {finished {{ session().closed_at | date: 'd MMM y, HH:mm' }}} @else {under way since {{ session().started_at | date: 'd MMM y' }}}</p>
+            @if (session().closed_at) {finished {{ session().closed_at | date: 'd MMM y, HH:mm' }}} @else {in progress since {{ session().started_at | date: 'd MMM y' }}}</p>
         </div>
         <button type="button" class="sheet-x" (click)="close.emit()" aria-label="Close"><ng-icon name="lucideX" size="18" aria-hidden="true" /></button>
       </div>
       @if (variance(); as v) {
         <div class="sum">
           <p class="big"><b>{{ v.total_sighted }}</b> of {{ v.total_expected }} sighted</p>
-          <p class="note">Measured against what the warehouse holds today. An asset that came or left since the count changes this.</p>
+          <p class="note">This compares the count with what's in the warehouse today, so assets that came or left since then change the result.</p>
         </div>
         <app-stocktake-items class="items" [variance]="v" />
         @if (error()) {<p class="err" role="alert">{{ error() }}</p>}

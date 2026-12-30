@@ -70,7 +70,7 @@ export const routes: Routes = {
 
   "DELETE /api/keys/{key_id}": async ({ db, user, path }) => {
     const { id, label } = await lockedKey(db, path.key_id);
-    if (await openIssues(db, id)) refuse(409, "Key is currently issued out");
+    if (await openIssues(db, id)) refuse(409, "This key is still issued. Return it first");
     await logAction(db, user.id, "delete_key", "key", id, { label });
     await db.run(sql`delete from warehouse_keys where id = ${id}`);
     return ok();
@@ -78,7 +78,7 @@ export const routes: Routes = {
 
   "POST /api/keys/{key_id}/issue": async ({ db, user, path, body }) => {
     const key = await lockedKey(db, path.key_id);
-    if (await openIssues(db, key.id) >= key.copies) refuse(409, "All copies of this key are already issued out");
+    if (await openIssues(db, key.id) >= key.copies) refuse(409, "Every copy of this key is issued. Return one first");
     await db.insert("key_issues", { key_id: key.id, holder: body.holder, issued_by_id: user.id, due_back: body.due_back });
     await logAction(db, user.id, "issue_key", "key", key.id, { holder: body.holder });
     return ok(await keyOut(db, key.id));

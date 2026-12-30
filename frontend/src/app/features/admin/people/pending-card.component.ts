@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { provideIcons } from '@ng-icons/core';
 import { lucideTrash2 } from '@ng-icons/lucide';
 import { User } from '../../../core/models';
+import { RowsDirective } from '../../../core/rows.directive';
 import { ADMIN_STYLES } from '../admin-ui';
 import { initialsOf } from './people-list';
 import { PeopleStore } from './people.store';
@@ -12,7 +13,7 @@ import { MenuItem, RowMenuComponent } from './row-menu.component';
 @Component({
   selector: 'app-pending-card',
   standalone: true,
-  imports: [FormsModule, RowMenuComponent],
+  imports: [FormsModule, RowMenuComponent, RowsDirective],
   providers: [provideIcons({ lucideTrash2 })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -21,7 +22,7 @@ import { MenuItem, RowMenuComponent } from './row-menu.component';
         <h2>Waiting for approval</h2>
         <p class="sub">{{ store.pending().length === 1 ? 'One person has' : store.pending().length + ' people have' }} asked for an account. Choose a profile, then approve.</p>
       </div></header>
-      <ul class="rows">
+      <ul class="rows" appRows>
         @for (u of store.pending(); track u.id) {
           <li class="row">
             <span class="row-lead" aria-hidden="true">{{ initials(u.full_name) }}</span>

@@ -49,7 +49,7 @@ export async function download(db: Db, asked: Period & Filters & { q: string; so
   const order = orderBy(asked.sort), rows = await explore(db, asked), hidden = await hiddenTopics(db);
   // the order once, so that a page does not sort them all again
   const ids = await db.values<number>(sql`select r.id ${rows} order by ${order}`);
-  if (!ids.length) refuse(404, "No rows match the filters");
+  if (!ids.length) refuse(404, "No tickets match these filters. Clear one and try again");
   const topics = await db.values<string>(sql`select distinct topic from ticket_rows`);
   const families = topics.map((topic) => familyOf(topic, hidden));
   const sheet = new Packer();

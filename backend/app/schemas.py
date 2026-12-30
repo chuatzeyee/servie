@@ -707,7 +707,7 @@ class TicketRuleIn(BaseModel):
             _re.compile(v, _re.I)
             regex.compile(v, regex.I | regex.V0)  # what runs it (app.tickets.WrittenPattern)
         except (_re.error, regex.error) as exc:
-            raise ValueError(f"Invalid regex: {exc}") from exc
+            raise ValueError(f"This pattern can't be used: {exc}") from exc
         return v
 
 

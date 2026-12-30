@@ -84,7 +84,7 @@ async def _read_capped(request: Request) -> bytes:
         data += chunk
         if len(data) > MAX_LOGO_BYTES:
             raise HTTPException(
-                status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "The logo can be at most 1 MB"
+                status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "The logo can be at most 1 MB. Choose a smaller one"
             )
     return bytes(data)
 
@@ -108,7 +108,7 @@ def _store_logo(db: Session, admin: User, data: bytes) -> None:
         )
     if not is_whole_image(data, mime):
         raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_ENTITY, "The image is damaged or incomplete"
+            status.HTTP_422_UNPROCESSABLE_ENTITY, "This image is damaged or incomplete. Choose another"
         )
     db.merge(OrgLogo(id=LOGO_ID, mime=mime, data=data))
     log_action(db, admin.id, "setting_update", "setting", None,

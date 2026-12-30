@@ -15,9 +15,9 @@ import { HomeLinks } from './pulse-model';
   providers: [provideIcons({ lucideFileText, lucideMail, lucidePlay })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nav class="acts" aria-label="This week">
-      <a class="act primary press" routerLink="/tickets/present" [queryParams]="links().present" aria-label="Present this week">
-        <ng-icon name="lucidePlay" size="16" aria-hidden="true" /><span class="long">Present this week</span><span class="short">Present</span>
+    <nav class="acts" aria-label="The week">
+      <a class="act primary press" routerLink="/tickets/present" [queryParams]="links().present" aria-label="Present the week">
+        <ng-icon name="lucidePlay" size="16" aria-hidden="true" /><span class="long">Present the week</span><span class="short">Present</span>
       </a>
       <a class="act press" routerLink="/tickets/brief" [queryParams]="links().brief" aria-label="Open Brief">
         <ng-icon name="lucideFileText" size="16" aria-hidden="true" /><span class="long">Open Brief</span><span class="short">Brief</span>

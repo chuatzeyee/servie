@@ -29,5 +29,5 @@ export async function taskToChange(asking: Asking, id: number): Promise<Task> {
   const task = await find(asking, id, sql`for no key update of t`);
   if (task.owner_id === user.id || atLeast(access.tasks, "manage")) return task;
   const shared = await db.value(sql`select 1 from task_collaborators where task_id = ${id} and user_id = ${user.id}`);
-  return shared ? task : refuse(403, "Not allowed to edit this task");
+  return shared ? task : refuse(403, "You can't edit this task. Ask its owner to share it with you");
 }

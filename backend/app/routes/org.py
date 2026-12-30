@@ -163,7 +163,7 @@ def delete_title(
 ):
     title = _get_title(db, title_id)
     if db.scalar(select(User.id).where(User.job_title_id == title_id)):
-        raise HTTPException(status.HTTP_409_CONFLICT, "A user still holds this job title")
+        raise HTTPException(status.HTTP_409_CONFLICT, "Someone still has this job title. Give them another one first")
     log_action(
         db, admin.id, "org_delete_title", "title", title.id,
         {"before": {"name": title.name, "sort": title.sort}, "after": None},

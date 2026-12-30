@@ -23,9 +23,9 @@ import { RefusalComponent } from './refusal.component';
         @if (refusal.kind === 'signed-out') {
           <section class="card stack">
             <h1>Sign in to {{ name() }}</h1>
-            @if (notice === 'not-finished') {<p class="problem" role="alert">The sign-in with Google was not finished. Try again.</p>}
-            @if (notice === 'unreachable') {<p class="problem" role="alert">The sign-in service did not answer. Try again in a moment.</p>}
-            <p>Use the Google account of the address that was added for you.</p>
+            @if (notice === 'not-finished') {<p class="problem" role="alert">Signing in with Google didn't finish. Try again.</p>}
+            @if (notice === 'unreachable') {<p class="problem" role="alert">The sign-in service didn't answer. Try again in a moment.</p>}
+            <p>Use the Google account with the email address your organisation added.</p>
             <button servieGoogle [disabled]="leaving()" (click)="signIn()">Continue with Google</button>
             @if (known()) {
               <p class="quiet">Only here to ask for help? <a routerLink="/request">Send a request</a> without an account.</p>

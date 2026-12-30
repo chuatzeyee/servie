@@ -10,7 +10,7 @@ import { MAX_FILE, partsOf, readKnowledge } from "./reader.ts";
 const here = self as unknown as { onmessage: (event: MessageEvent<{ file: File; today: string }>) => void; postMessage(answer: unknown): void };
 
 here.onmessage = async ({ data: { file, today } }) => {
-  if (!file.name.toLowerCase().endsWith(".xml")) return here.postMessage({ problem: "Please upload the knowledge base's XML export" });
-  if (file.size > MAX_FILE) return here.postMessage({ problem: "File too large (30 MB max)" });
+  if (!file.name.toLowerCase().endsWith(".xml")) return here.postMessage({ problem: "Choose the XML export of your knowledge base" });
+  if (file.size > MAX_FILE) return here.postMessage({ problem: "This file is over 30 MB. Export fewer articles and try again" });
   here.postMessage({ parts: partsOf(readKnowledge(await file.text(), today)) });
 };

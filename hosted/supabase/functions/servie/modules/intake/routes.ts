@@ -29,7 +29,7 @@ const MOST_AN_HOUR = 100;
 async function checkFlood(db: Db): Promise<void> {
   await db.run(sql`select servie.check_room()`);
   const lately = await db.value<number>(sql`select count(*) from intake_requests where created_at > clock_timestamp() - interval '1 hour'`);
-  if (lately! >= MOST_AN_HOUR) refuse(429, "Too many requests, slow down");
+  if (lately! >= MOST_AN_HOUR) refuse(429, "Too many requests. Wait a while and try again");
 }
 
 const firstChars = (text: string, most: number) => [...text].slice(0, most).join("");

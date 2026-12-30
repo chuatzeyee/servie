@@ -13,7 +13,7 @@ describe('why nobody is let in', () => {
   });
 
   it('is left to the page when it is about something else', () => {
-    expect(said(403, 'Insufficient permissions')).toBeNull();
+    expect(said(403, 'You don\'t have access to this. Ask an administrator')).toBeNull();
     expect(said(503, 'Servie is paused until <b>soon</b>')).toBeNull();
     expect(said(500, null)).toBeNull();
     expect(refusalOf(new HttpErrorResponse({ status: 0, error: new ProgressEvent('error') }))).toBeNull();

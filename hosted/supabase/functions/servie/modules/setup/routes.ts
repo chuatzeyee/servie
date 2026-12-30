@@ -41,7 +41,7 @@ export const routes: Routes = {
 
   "POST /api/setup/sample": async ({ db, user }) => {
     await claim(db);
-    if ((await db.value<number>(sql`select servie.people_left()`))! < PEOPLE_ADDED) refuse(409, "This organisation has as many people as it may have");
+    if ((await db.value<number>(sql`select servie.people_left()`))! < PEOPLE_ADDED) refuse(409, "Your organisation has reached its limit of people. Delete an account you no longer need first");
     const off = (await settings(db)).modules_off as string[];
     const sample = new Sample(db, new Set(MODULES.filter((module) => !off.includes(module))), (await clock(db)).today);
     try {

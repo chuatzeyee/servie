@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, inject, input, output, signal, viewChild } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideChevronDown, lucideEllipsisVertical } from '@ng-icons/lucide';
+import { MENU_MOTION } from '../../shared/open-motion';
 
 export interface MenuItem {
   readonly key: string;
@@ -26,8 +27,9 @@ const EDGE = 8;
       (pointerdown)="wasOpen = open()" (click)="press()" (keydown.arrowdown)="$event.preventDefault(); show()">
       {{ text() }}<ng-icon [name]="text() ? 'lucideChevronDown' : 'lucideEllipsisVertical'" [size]="text() ? '15' : '18'" aria-hidden="true" />
     </button>
-    <div #menu popover="auto" class="menu" role="menu" [attr.aria-label]="label()" (toggle)="toggled($event)" (keydown)="keys($event)">
-      @if (open()) {
+    <div #menu popover="auto" class="menu" role="menu" [attr.aria-label]="label()" (toggle)="toggled($event)" (keydown)="keys($event)"
+      (transitionend)="drawn.set(open())">
+      @if (drawn()) {
         @for (item of items(); track item.key) {
           <button type="button" role="menuitem" tabindex="-1" [class.danger]="item.danger" (click)="pick(item)">
             @if (item.icon) {<ng-icon [name]="item.icon" size="16" aria-hidden="true" />}{{ item.label }}
@@ -36,7 +38,7 @@ const EDGE = 8;
       }
     </div>
   `,
-  styles: `
+  styles: [MENU_MOTION, `
     :host { display: inline-flex; }
     .dots { border-color: transparent; background: transparent; box-shadow: none; }
     .dots[aria-expanded='true'] { background: var(--raise); color: var(--ink); }
@@ -55,7 +57,7 @@ const EDGE = 8;
     .menu button:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
     @media (hover: hover) { .menu button:hover { background: var(--line); } }
     @media (pointer: coarse) { .menu button { min-height: 46px; font-size: 16px; } }
-  `,
+  `],
 })
 export class RowMenuComponent implements OnDestroy {
   readonly label = input.required<string>();
@@ -65,6 +67,8 @@ export class RowMenuComponent implements OnDestroy {
   readonly picked = output<string>();
 
   protected readonly open = signal(false);
+  /** The entries stay until the menu has faded out. */
+  protected readonly drawn = signal(false);
   /** A press on the button of an open menu has already closed it when the click comes. */
   protected wasOpen = false;
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
@@ -87,6 +91,7 @@ export class RowMenuComponent implements OnDestroy {
   protected show(): void {
     if (this.open()) return;
     this.open.set(true);
+    this.drawn.set(true);
     this.changes.detectChanges(); // the items have to be there to be measured
     const menu = this.menu().nativeElement;
     menu.showPopover();
@@ -138,8 +143,11 @@ export class RowMenuComponent implements OnDestroy {
     const { offsetWidth: width, offsetHeight: height } = menu;
     const left = Math.min(Math.max(EDGE, at.right - width), innerWidth - width - EDGE);
     const under = at.bottom + GAP;
-    const top = under + height + EDGE <= innerHeight ? under : Math.max(EDGE, at.top - GAP - height);
+    const fits = under + height + EDGE <= innerHeight;
+    const top = fits ? under : Math.max(EDGE, at.top - GAP - height);
     menu.style.left = `${left}px`;
     menu.style.top = `${top}px`;
+    menu.style.transformOrigin = `${fits ? 'top' : 'bottom'} right`;
+    menu.style.setProperty('--pop-dy', fits ? '-4px' : '4px');
   }
 }

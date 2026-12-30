@@ -69,7 +69,7 @@ const MORE_SLOT = BAR_PATHS.length;
         [class.closing]="state() === 'closing'"
         role="dialog"
         aria-modal="true"
-        aria-label="More destinations and account"
+        aria-label="More pages and your account"
         appSheetDrag
         (dismiss)="closeMore()"
       >
@@ -85,10 +85,9 @@ const MORE_SLOT = BAR_PATHS.length;
           </button>
         </div>
         <div class="grid">
-          @for (item of moreItems(); track item.path; let i = $index) {
+          @for (item of moreItems(); track item.path) {
             <a
-              class="tile enter"
-              [style.--i]="i"
+              class="tile"
               [class.on]="on(item)"
               [routerLink]="item.path"
               [attr.aria-current]="on(item) ? 'page' : null"

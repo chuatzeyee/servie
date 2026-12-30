@@ -9,7 +9,7 @@ import { DateRange, rangeDays, resolvePreset } from './state/period';
 import { TicketsStore, TicketsView, sharedView, toQueryParams } from './state/tickets-store';
 import { FilterBarComponent } from './ui/filter-bar.component';
 import { FreshnessChipComponent } from './ui/freshness-chip.component';
-import { COMPACT_QUERY, DUR, EASE_OUT, mediaSignal, prefersReducedMotion } from './ui/motion';
+import { COMPACT_QUERY, mediaSignal } from './ui/motion';
 
 type TabView = Extract<TicketsView, 'brief' | 'explore' | 'trends' | 'reports'>;
 
@@ -50,7 +50,7 @@ interface Pill {
   providers: [provideIcons({ lucidePlay, lucideSettings })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="ta" [class.stacked]="stacked()">
+    <div class="ta" [class.stacked]="stacked()" [class.calm]="calm()">
       <header #chrome class="chrome">
         <div class="top">
           <h1 #titleRow class="title">Ticket Analyser</h1>
@@ -100,8 +100,8 @@ interface Pill {
         }
         <span class="progress" [class.on]="busy()" aria-hidden="true"></span>
       </header>
-      <div #content class="content">
-        <router-outlet (activate)="onActivate()" />
+      <div class="content">
+        <router-outlet (activate)="onActivate($event)" />
       </div>
     </div>
   `,
@@ -232,7 +232,6 @@ export class TicketsShellComponent {
   private readonly chrome = viewChild.required<ElementRef<HTMLElement>>('chrome');
   private readonly titleEl = viewChild.required<ElementRef<HTMLElement>>('titleRow');
   private readonly tabsEl = viewChild.required<ElementRef<HTMLElement>>('tabList');
-  private readonly content = viewChild.required<ElementRef<HTMLElement>>('content');
 
   protected readonly pill = signal<Pill | null>(null);
   protected readonly glide = signal(false);
@@ -241,7 +240,9 @@ export class TicketsShellComponent {
   private readonly small = mediaSignal(COMPACT_QUERY);
   protected readonly stacked = computed(() => this.small() || (this.width() > 0 && this.width() < GRID_MIN));
   protected readonly snug = computed(() => this.width() > 0 && this.width() < STATUS_MIN);
-  private activations = 0;
+  /** The view on screen was seen before: it is there at once (.ta.calm in styles/_motion.scss). */
+  protected readonly calm = signal(false);
+  private readonly seen = new Set<unknown>();
 
   /** Something already on screen is being refreshed (the 2px sweep under the chrome). */
   protected readonly busy = computed(
@@ -274,13 +275,9 @@ export class TicketsShellComponent {
     this.router.navigateByUrl(this.store.presentUrl());
   }
 
-  /** Tab or module switch: the routed view rises in (never on data refresh: the host is created once). */
-  protected onActivate(): void {
-    if (this.activations++ === 0 || prefersReducedMotion()) return;
-    this.content().nativeElement.animate(
-      [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-      { duration: DUR[2], easing: EASE_OUT },
-    );
+  protected onActivate(view: object): void {
+    this.calm.set(this.seen.has(view.constructor));
+    this.seen.add(view.constructor);
   }
 
   /** Measure the scroll container's padding and the chrome, and keep focus targets clear of the band. */

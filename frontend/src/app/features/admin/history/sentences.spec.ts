@@ -23,14 +23,14 @@ describe('the sentences of the history', () => {
   const cases: [string, string, unknown, Partial<HistoryRow>?][] = [
     ['made an account', 'register', {}],
     ['let Kim Lee in as Engineer', 'approve_user', { before: { status: 'pending', profile_id: null }, after: { status: 'active', profile_id: 1 } }],
-    ["switched Kim Lee's account on again as Head", 'approve_user', { before: { status: 'disabled', profile_id: 2 }, after: { status: 'active', profile_id: 2 } }],
+    ["reactivated Kim Lee's account as Head", 'approve_user', { before: { status: 'disabled', profile_id: 2 }, after: { status: 'active', profile_id: 2 } }],
     ["changed Kim Lee's job title and name", 'update_user', { fields: ['job_title_id', 'full_name'] }],
-    ["switched off Kim Lee's account", 'disable_user', {}],
+    ["deactivated Kim Lee's account", 'disable_user', {}],
     ["deleted Lou Ng's account", 'delete_user', { name: 'Lou Ng' }, { entity_id: 99 }],
     ["changed Kim Lee's profile from Engineer to Head", 'user_set_profile', { before: { profile_id: 1 }, after: { profile_id: 2 } }],
-    ['began looking at the app as Kim Lee', 'view_as_start', { before: null, after: { target_id: 2, target_name: 'Kim Lee' } }],
+    ['started viewing the app as Kim Lee', 'view_as_start', { before: null, after: { target_id: 2, target_name: 'Kim Lee' } }],
     ['made an exception for Kim Lee in Leave', 'override_set', { before: {}, after: { leave: { level: 'edit', scope: 'own' } } }],
-    ["took away Kim Lee's exception for Leave", 'override_set', { before: { leave: { level: 'edit', scope: null } }, after: {} }],
+    ["removed Kim Lee's exception for Leave", 'override_set', { before: { leave: { level: 'edit', scope: null } }, after: {} }],
     ['made the profile Guest', 'profile_create', { before: null, after: { id: 9, name: 'Guest', grants: {} } }],
     ['renamed the profile Guest to Visitor', 'profile_update', { before: { name: 'Guest', user_count: 0, grants: {} }, after: { name: 'Visitor', user_count: 1, grants: {} } }],
     ['added the role On call in Networks', 'org_create_role', { before: null, after: { team_id: 5, name: 'On call', lead_id: null } }, role],
@@ -65,8 +65,8 @@ describe('the sentences of the history', () => {
   it('finds the name of what has been deleted in the row that says so', () => {
     const gone = line('delete_user', { name: 'Lou Ng' }, { id: 9, entity_id: 99 });
     const earlier = line('disable_user', {}, { id: 8, entity_id: 99 });
-    expect(told(earlier, [gone, earlier]).what).toBe("switched off Lou Ng's account");
-    expect(told(earlier).what).toBe("switched off a deleted person's account");
+    expect(told(earlier, [gone, earlier]).what).toBe("deactivated Lou Ng's account");
+    expect(told(earlier).what).toBe("deactivated a deleted person's account");
   });
 
   it('shows an action that it does not know by its name and its values, and survives any detail', () => {

@@ -10,7 +10,7 @@ export type Talker = Pick<Worker, 'postMessage' | 'terminate' | 'onmessage' | 'o
 /** A refusal in the form that the pages know from the server. */
 export const refusal = (status: number, body: unknown): HttpErrorResponse => new HttpErrorResponse({ status, error: body });
 
-const NOT_READ = 'This file could not be read here. Reload the page and try again.';
+const NOT_READ = 'Servie couldn\'t read this file. Reload the page and try again.';
 
 /** Sends `asked`, hands every message to `heard` until it gives the result, and ends the worker. */
 function converse<T>(worker: Talker, asked: unknown, heard: (message: Record<string, unknown>, done: (result: T) => void, failed: (error: unknown) => void) => void): Promise<T> {

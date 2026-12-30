@@ -107,11 +107,11 @@ export class AdminComponent {
   private readonly buttons = viewChildren<ElementRef<HTMLButtonElement>>('tabButton');
 
   readonly tabs: TabDef[] = [
-    { key: 'people', label: 'People', icon: 'lucideUsers', about: 'Who is in the team, what they do and what they may see.' },
-    { key: 'teams', label: 'Teams & Roles', icon: 'lucideNetwork', about: 'How the team is arranged, and the job titles in it.' },
-    { key: 'access', label: 'Access', icon: 'lucideShieldCheck', about: 'What each profile may open and change.' },
-    { key: 'lists', label: 'Lists', icon: 'lucideListChecks', about: 'The choices people pick from, such as categories and warehouses.' },
-    { key: 'settings', label: 'Settings', icon: 'lucideSettings2', about: 'The organisation, its modules and its data.' },
+    { key: 'people', label: 'People', icon: 'lucideUsers', about: 'Who is in your team, what they do and what they can see.' },
+    { key: 'teams', label: 'Teams & Roles', icon: 'lucideNetwork', about: 'How your team is organised, and the job titles in it.' },
+    { key: 'access', label: 'Access', icon: 'lucideShieldCheck', about: 'What each profile lets people open and change.' },
+    { key: 'lists', label: 'Lists', icon: 'lucideListChecks', about: 'The choices people pick from, such as task categories and sites.' },
+    { key: 'settings', label: 'Settings', icon: 'lucideSettings2', about: 'Your organisation, its modules and its data.' },
     { key: 'history', label: 'History', icon: 'lucideHistory', about: 'Every change to people, access and settings, newest first.' },
   ];
 

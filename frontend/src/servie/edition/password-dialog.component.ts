@@ -33,7 +33,7 @@ const EXIT_MS = 240;
       <p class="hint">You sign in with Google. Closing this tab signs you out.</p>
       <div class="row"><span>Go to another organisation, or register one</span><a class="btn" href="#/organisations">Organisations</a></div>
       <div class="row">
-        <span>Leave {{ org.profile().name }}. What you did in it stays.</span>
+        <span>Leave {{ org.profile().name }}. Everything you did there stays.</span>
         <button type="button" class="btn btn-danger" [disabled]="busy() || auth.viewingAs()" (click)="leave()">{{ busy() ? 'Leaving' : 'Leave' }}</button>
       </div>
       @if (error()) {<p class="bad" role="alert">{{ error() }}</p>}
@@ -90,7 +90,7 @@ export class PasswordDialogComponent implements AfterViewInit {
       await this.hosted.leave();
       moveTo({ address: null, path: '/organisations' });
     } catch (error) {
-      this.error.set(parseErrorDetail(error) ?? 'You are still in. Try again.');
+      this.error.set(parseErrorDetail(error) ?? 'You are still in this organisation. Try again.');
       this.busy.set(false);
     }
   }

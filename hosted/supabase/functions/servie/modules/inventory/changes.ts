@@ -11,7 +11,7 @@ import { type Asset, assetOut, assetsOut, lockedAsset, recordMovement, warehouse
 const TAGS = ["barcode", "rfid_tag"] as const;
 
 async function checkNumber(db: Db, number: string): Promise<void> {
-  if (await db.value(sql`select 1 from assets where inventory_number = ${number}`)) refuse(409, "Inventory number already exists");
+  if (await db.value(sql`select 1 from assets where inventory_number = ${number}`)) refuse(409, "This inventory number is already used");
 }
 
 /** A tag is on one asset only. The database has no key for it, so tagging goes one after the other. */
@@ -43,10 +43,10 @@ export async function createFromTemplate(db: Db, actor: number, templateId: numb
     ?? refuse(404, "Template not found");
   await warehouseName(db, body.warehouse_id);
   const numbers = body.inventory_numbers.map(strip).filter(Boolean);
-  if (!numbers.length) refuse(400, "No valid inventory numbers in batch");
-  if (new Set(numbers).size !== numbers.length) refuse(400, "Duplicate inventory numbers in batch");
+  if (!numbers.length) refuse(400, "Enter at least one inventory number");
+  if (new Set(numbers).size !== numbers.length) refuse(400, "An inventory number is in the list twice. Remove one and try again");
   const existing = await db.values<string>(sql`select inventory_number from assets where inventory_number = any(${numbers}::text[])`);
-  if (existing.length) refuse(409, `Inventory numbers already exist: ${existing.join(", ")}`);
+  if (existing.length) refuse(409, `These inventory numbers are already used: ${existing.join(", ")}`);
   const ids = await db.values<number>(sql`
     insert into assets (inventory_number, asset_type, model, os, network, warehouse_id, template_id)
     select n.number, t.asset_type, t.model, t.os, t.network, ${body.warehouse_id}::int, t.id

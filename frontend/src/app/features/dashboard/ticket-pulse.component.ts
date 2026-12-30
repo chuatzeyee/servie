@@ -36,7 +36,7 @@ const SKELETON_BARS = [48, 52, 61, 66, 55, 82, 60, 62];
           @if (store.insight(); as d) {
             <div class="lede enter" style="--i: 1" [class.busy]="store.refreshing()">
               <h1 id="ed-week-h" class="headline">
-                @if (animate()) {<span class="hero" aria-hidden="true" [appCountUp]="d.totals.total"></span>}
+                @if (animate()) {<span class="hero" aria-hidden="true" [appCountUp]="d.totals.total" [countUpFrom]="0"></span>}
                 @else {<span class="hero" aria-hidden="true">{{ fmt(d.totals.total) }}</span>}
                 <span class="visually-hidden">{{ fmt(d.totals.total) }} </span>
                 <span class="sent">@for (c of clauses(); track $index) {<span class="cl" [class.warn]="c.tone === 'warn'"><app-fig-text [text]="c.text" /></span>{{ $last ? '' : ' ' }}}</span>
@@ -78,8 +78,8 @@ const SKELETON_BARS = [48, 52, 61, 66, 55, 82, 60, 62];
         }
         @case ('nodata') {
           <div class="lede" role="status">
-            <h1 id="ed-week-h" class="headline">No ticket data yet</h1>
-            <p class="why">{{ ticketSystem.directUpload() ? 'Upload a ServiceNow incident or walk-up export (.xlsx)' : 'Upload a ticket export' }} to see last week here.</p>
+            <h1 id="ed-week-h" class="headline">No tickets yet</h1>
+            <p class="why">{{ ticketSystem.directUpload() ? 'Upload a ServiceNow incident or walk-up export (.xlsx)' : 'Upload an export from your ticket system' }} to see last week here.</p>
             <a class="btn btn-primary press upload" routerLink="/tickets/settings" [queryParams]="uploadParams">
               <ng-icon name="lucideUpload" size="16" aria-hidden="true" />Upload export
             </a>
@@ -96,7 +96,7 @@ const SKELETON_BARS = [48, 52, 61, 66, 55, 82, 60, 62];
         @if (d.spark.length) {
           <app-week-bars class="plot enter" style="--i: 2" [class.busy]="store.refreshing()" [spark]="d.spark" [normal]="d.totals.normal"
             [current]="week()!.from" [currentLabel]="currentLabel()" [animate]="animate()" (pick)="openWeek($event)" />
-          <p class="cap enter" style="--i: 2"><span>Weekly tickets, alerts and facilities left out.</span>
+          <p class="cap enter" style="--i: 2"><span>Tickets per week, without alerts and facilities.</span>
             @if (band().length) {<span><app-fig-text [text]="band()" /></span>}</p>
         }
       }

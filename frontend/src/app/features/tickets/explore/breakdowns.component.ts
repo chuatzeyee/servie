@@ -159,10 +159,6 @@ function mediaSignal(query: string): Signal<boolean> {
     }
     .dot.on::after { background: var(--duty-hover); transform: scale(1.35); }
     .dot:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: 999px; }
-    @media (prefers-reduced-motion: no-preference) {
-      .enter { animation: bd-rise var(--dur-3, 420ms) var(--ease-out, ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
-    }
-    @keyframes bd-rise { from { opacity: 0; transform: translateY(8px); } }
     /* phones: one swipeable row, the next card peeking in */
     @media (max-width: 600px) {
       .grid {

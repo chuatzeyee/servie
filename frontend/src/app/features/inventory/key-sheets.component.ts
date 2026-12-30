@@ -8,6 +8,7 @@ import { OrgProfileService } from '../../core/org-profile.service';
 import { Warehouse } from '../../core/models';
 import { SHEET_STYLES } from '../shared/sheet';
 import { SheetDragDirective } from '../../core/sheet-drag.directive';
+import { SHEET_LEAVE } from '../shared/sheet-leave';
 import { KeyDraft, WarehouseKey, apiError, draftFromKey } from './key-model';
 import { ListFieldComponent } from './list-field.component';
 
@@ -28,6 +29,8 @@ const FORM_STYLES = `
 @Component({
   selector: 'app-key-edit-sheet',
   standalone: true,
+  animations: [SHEET_LEAVE],
+  host: { '[@sheet]': '' },
   imports: [FormsModule, ListFieldComponent, NgIcon, SheetDragDirective],
   providers: [provideIcons({ lucideMinus, lucidePlus, lucideX })],
   template: `
@@ -51,7 +54,7 @@ const FORM_STYLES = `
         <div class="span2">
           <label class="field" for="k-wh">Warehouse</label>
           <select id="k-wh" class="input" [(ngModel)]="draft.warehouse_id">
-            <option [ngValue]="null">Not warehouse-bound</option>
+            <option [ngValue]="null">No warehouse</option>
             @for (w of warehouses(); track w.id) {
               <option [ngValue]="w.id">{{ w.name }}</option>
             }
@@ -126,7 +129,7 @@ export class KeyEditSheetComponent implements OnInit {
 
   async remove(): Promise<void> {
     const id = this.key()?.id;
-    if (!id || !confirm('Delete this key?')) {
+    if (!id || !confirm('Delete this key and its record of who held it? This cannot be undone.')) {
       return;
     }
     try {
@@ -142,6 +145,8 @@ export class KeyEditSheetComponent implements OnInit {
 @Component({
   selector: 'app-key-issue-sheet',
   standalone: true,
+  animations: [SHEET_LEAVE],
+  host: { '[@sheet]': '' },
   imports: [FormsModule, NgIcon, SheetDragDirective],
   providers: [provideIcons({ lucideX })],
   template: `

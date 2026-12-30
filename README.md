@@ -1,6 +1,6 @@
 # Servie
 
-Servie is a web application for IT service teams, at <https://chuatzeyee.github.io/servie/>. An organisation signs in with Google and gets:
+Servie is a web application for IT service teams, at <https://chuatzeyee.github.io/servie/>. You and your teammates sign in with Google, and you get:
 
 - **Tickets**: import an export from the ticket system you already have, then explore it, see trends and make reports
 - **Tasks**: a board, a timeline, a table and each person's workload
@@ -8,13 +8,13 @@ Servie is a web application for IT service teams, at <https://chuatzeyee.github.
 - **Huddles, leave and requests**
 - **IT help**: a chatbot that answers from your knowledge articles
 
-Servie does not create or change tickets in your ticket system. It works on what you import.
+Servie does not create or change tickets in your ticket system. It works with what you import.
 
 ## Who can use it
 
-Servie is offered to organisations in Singapore. For now only listed addresses can register one. It is free, it is run by one person, and it has [limits](hosted/README.md#limits). The terms, the privacy notice and the data processing agreement are on the site.
+Servie is for organisations in Singapore. For now, you need an invitation to register yours. It is free, it is run by one person, and it has [limits](hosted/README.md#limits). You can read the terms, the privacy notice and the data processing agreement on the site.
 
-If you need a promise of availability, or want your data on your own server, use [SVCLand](https://github.com/chuatzeyee/svcland): the same application, to run yourself with Docker.
+If you need a promise of availability, or want your data on your own server, use [SVCLand](https://github.com/chuatzeyee/svcland). It is the same application, and you run it yourself with Docker.
 
 ## How it is made
 
@@ -25,11 +25,11 @@ If you need a promise of availability, or want your data on your own server, use
 | `hosted/` | The API as one Supabase Edge Function, its database and its tests |
 | `backend/` | SVCLand's server in Python. Servie does not run it: its tests say what the function has to answer |
 
-A file you import is read in your browser. Every row in the database belongs to one organisation, and the database itself keeps organisations apart (row security). [hosted/README.md](hosted/README.md) explains the function and how to run all of it on your own computer with Docker.
+When you import a file, your browser reads it. Every row in the database belongs to one organisation, and the database itself keeps organisations apart (row security). [hosted/README.md](hosted/README.md) explains the function, and how you can run all of it on your own computer with Docker.
 
 ## Run the tests
 
-With Docker, Python 3.10 or later and Node.js 24:
+You need Docker, Python 3.10 or later and Node.js 24:
 
 ```sh
 python3 -m venv hosted/.venv
@@ -42,7 +42,7 @@ hosted/.venv/bin/python hosted/prove.py own -n 4
 hosted/.venv/bin/python hosted/stack.py down
 ```
 
-The screens, with Node.js 24 and Chrome:
+For the screens, you need Node.js 24 and Chrome:
 
 ```sh
 cd frontend

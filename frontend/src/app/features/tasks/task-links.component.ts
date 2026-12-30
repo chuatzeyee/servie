@@ -36,10 +36,10 @@ interface Activity {
           <div class="dep-row">
             <span class="dep-state" [attr.data-s]="d.depends_on.status"></span>
             <span class="dep-title">{{ d.depends_on.title }}</span>
-            <button class="icon-btn btn-ghost rm" (click)="removeDep(d.id)" aria-label="Remove dependency"><ng-icon name="lucideX" size="16" aria-hidden="true" /></button>
+            <button class="icon-btn btn-ghost rm" (click)="removeDep(d.id)" aria-label="Remove link"><ng-icon name="lucideX" size="16" aria-hidden="true" /></button>
           </div>
         } @empty {
-          <p class="empty-note">Not waiting on any other task.</p>
+          <p class="empty-note">This task isn't waiting for another one.</p>
         }
         <div class="dep-add">
           <select class="input" [(ngModel)]="pickDepId" aria-label="Blocking task">
@@ -73,7 +73,7 @@ interface Activity {
           <span class="act-when mono">{{ a.at | date: 'd MMM, HH:mm' }}</span>
         </div>
       } @empty {
-        <p class="empty-note">No recorded activity.</p>
+        <p class="empty-note">No activity yet.</p>
       }
       @if (activity().length > visible()) {
         <button class="btn btn-ghost add" (click)="visible.set(visible() + 10)">Show more</button>
@@ -142,7 +142,7 @@ export class TaskLinksComponent implements OnChanges {
       this.pickDepId = null;
       this.load();
     } catch {
-      this.failed.emit('Could not link the dependency (loops are not allowed).');
+      this.failed.emit("Could not link that task. Two tasks can't wait for each other, even through other tasks.");
     }
   }
 
@@ -151,7 +151,7 @@ export class TaskLinksComponent implements OnChanges {
       await firstValueFrom(this.taskService.removeDependency(this.taskId(), depId));
       this.load();
     } catch {
-      this.failed.emit('Could not remove the dependency. Try again.');
+      this.failed.emit('Could not remove the link. Try again.');
     }
   }
 }

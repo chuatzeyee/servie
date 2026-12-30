@@ -19,7 +19,7 @@ export type AddressState =
   | { readonly kind: 'empty' | 'checking' | 'free' | 'unknown' }
   | { readonly kind: 'refused'; readonly why: string };
 
-const SHAPE = 'Use 3 to 32 lower-case letters, digits and single hyphens, with a letter or a digit at each end.';
+const SHAPE = 'Use 3 to 32 lower-case letters, numbers and single hyphens. Start and end with a letter or a number.';
 
 /** What needs no question to the server; null where it has to be asked. */
 export function addressAtOnce(address: string): AddressState | null {
@@ -43,13 +43,13 @@ const PHONE = /^(\+?[0-9][0-9 ()-]{5,28})?$/;
 
 /** The first thing that is missing, in the order of the form; null when it can be sent. */
 export function missing(form: Registration, address: AddressState): string | null {
-  if (!form.name.trim()) return 'Give the name of the organisation.';
+  if (!form.name.trim()) return 'Enter the name of your organisation.';
   if (address.kind === 'empty') return 'Choose an address.';
   if (address.kind === 'refused') return address.why;
-  if (!form.officerName.trim()) return 'Give the name of your data protection officer.';
-  if (!EMAIL.test(form.officerEmail.trim())) return 'Give the e-mail address of your data protection officer.';
+  if (!form.officerName.trim()) return 'Enter the name of your data protection officer.';
+  if (!EMAIL.test(form.officerEmail.trim())) return 'Enter the email address of your data protection officer.';
   if (!PHONE.test(form.officerPhone.trim())) return 'Check the phone number, or leave it empty.';
-  if (!form.inSingapore) return 'Servie is for organisations in Singapore. Confirm that yours is.';
+  if (!form.inSingapore) return 'Servie is for organisations in Singapore. Tick the box if yours is.';
   if (!form.accepts) return 'Read and accept the terms and the data processing agreement.';
   return null;
 }

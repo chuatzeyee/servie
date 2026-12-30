@@ -37,7 +37,7 @@ const SCOPES: SegmentOption[] = [{ value: '', label: 'All' }, { value: 'interact
     <section class="card head enter" aria-labelledby="q-title">
       <div>
         <h2 id="q-title">Data quality</h2>
-        <p class="sub">Tickets no rule could classify fall back to a category or a general label. Fewer fallbacks mean sharper rankings.</p>
+        <p class="sub">When no rule matches a ticket, it gets a category or a general label instead. The fewer of these you have, the sharper your rankings.</p>
       </div>
       <div class="controls">
         <tk-segmented label="Dataset" [options]="scopes" [value]="scope()" (change)="setScope($event)" />
@@ -54,7 +54,7 @@ const SCOPES: SegmentOption[] = [{ value: '', label: 'All' }, { value: 'interact
       @if (data(); as d) {
         <div class="grid" [class.busy]="loading()" [attr.aria-busy]="loading()">
           <section class="card hero enter" style="--i: 1" aria-labelledby="q-fallback">
-            <h3 id="q-fallback">Fell back</h3>
+            <h3 id="q-fallback">No rule matched</h3>
             <p class="big" [appCountUp]="d.t.pct" countUpFormat="pct1"></p>
             <p class="lede">of {{ count(d.t.total) }}: {{ fmt(d.t.fallback) }} got a category or general label instead of a rule's topic.</p>
             @if (d.t.total) {
@@ -71,7 +71,7 @@ const SCOPES: SegmentOption[] = [{ value: '', label: 'All' }, { value: 'interact
           <section class="card ai enter" style="--i: 2" aria-labelledby="q-ai">
             <h3 id="q-ai"><ng-icon name="lucideSparkles" size="16" aria-hidden="true" />AI assist</h3>
             <p class="big plain" [appCountUp]="d.rep.ai_candidates"></p>
-            <p class="lede">fallback or software tickets without an application that AI could label. AI labels survive re-classifying.</p>
+            <p class="lede">tickets AI could label: no rule matched them, or they are about software but name no application. AI labels stay when you apply the rules again.</p>
             @if (store.isManager()) {
               <button type="button" class="btn btn-primary run" [disabled]="!d.rep.ai_candidates || ai().step === 'counting'" (click)="askAi()">
                 {{ ai().step === 'counting' ? 'Counting...' : 'Classify with AI' }}</button>
@@ -82,19 +82,19 @@ const SCOPES: SegmentOption[] = [{ value: '', label: 'All' }, { value: 'interact
           </section>
 
           <section class="card half enter" style="--i: 3" aria-labelledby="q-labels">
-            <h3 id="q-labels">Fallback by label</h3>
+            <h3 id="q-labels">No rule matched, by label</h3>
             <p class="hint">Select a label to see its tickets in Explore.</p>
             @if (labelRows().length) {
               <tk-bar-list [rows]="labelRows()" [limit]="12" [total]="d.t.fallback" [showSplit]="false" [showDelta]="false"
-                label="Fallback tickets by label" (pick)="explore($event)" />
+                label="Tickets no rule matched, by label" (pick)="explore($event)" />
             } @else {
-              <tk-empty-state title="No fallbacks" text="Every ticket in this period matched a rule." />
+              <tk-empty-state title="Nothing to fix here" text="Every ticket in this period matched a rule." />
             }
           </section>
 
           <section class="card half enter" style="--i: 4" aria-labelledby="q-repeat">
             <h3 id="q-repeat">Repeated descriptions</h3>
-            <p class="hint">The same text among fallback tickets. A rule would catch them all.</p>
+            <p class="hint">Tickets with the same text that no rule matched. One rule would catch them all.</p>
             @if (d.rep.repeated.length) {
               <ol class="repeats">
                 @for (r of d.rep.repeated; track r.text) {
@@ -109,7 +109,7 @@ const SCOPES: SegmentOption[] = [{ value: '', label: 'All' }, { value: 'interact
                 }
               </ol>
             } @else {
-              <tk-empty-state title="No repeated texts" text="No description appears twice among the fallback tickets." />
+              <tk-empty-state title="No repeated texts" text="No description appears twice among the tickets no rule matched." />
             }
           </section>
         </div>
@@ -124,7 +124,7 @@ const SCOPES: SegmentOption[] = [{ value: '', label: 'All' }, { value: 'interact
     @if (store.isManager()) {
       <app-settings-confirm [open]="confirmOpen()" [title]="'Classify ' + count(aiCount()) + ' with AI?'" confirmLabel="Classify with AI"
         busyLabel="Classifying..." [busy]="ai().step === 'running'" (confirmed)="runAi()" (cancelled)="ai.set({ step: 'idle' })">
-        <p>AI labels the topic, kind and application of {{ count(aiCount()) }} that the rules could not classify ({{ scopeLabel() }}, {{ windowLabel() }}). Re-classifying keeps AI labels.</p>
+        <p>AI labels the topic, kind and application of {{ count(aiCount()) }} that the rules could not classify ({{ scopeLabel() }}, {{ windowLabel() }}). AI labels stay when you apply the rules again.</p>
       </app-settings-confirm>
     }
   `,
@@ -241,7 +241,7 @@ export class QualityComponent {
     if (!c) return [];
     return [
       { key: 'demand', label: 'Classified by rules', value: c.demand },
-      { key: 'fallback', label: 'Fell back', value: c.fallback },
+      { key: 'fallback', label: 'No rule matched', value: c.fallback },
       { key: 'context', label: 'Alerts & facilities', value: c.context },
     ];
   });
@@ -265,7 +265,7 @@ export class QualityComponent {
     if (a.step === 'done') {
       const note = `AI labelled ${fmtInt(a.updated)} of ${this.count(a.candidates)}.`;
       if (!a.incomplete) return note;
-      return `${note} ${HOSTED ? 'It takes only so many a minute and a day. Go on with the rest later.' : 'The AI service did not answer for some of them.'}`;
+      return `${note} ${HOSTED ? 'There is a limit on how many it can label a minute and a day. Do the rest later.' : 'The AI service did not answer for some of them.'}`;
     }
     return a.step === 'error' ? a.error : '';
   });
@@ -307,7 +307,7 @@ export class QualityComponent {
     this.ai.set({ step: 'counting' });
     this.api.aiCandidates(this.query()).subscribe({
       next: ({ count }) => this.ai.set(count ? { step: 'confirm', count } : { step: 'done', candidates: 0, updated: 0, incomplete: false }),
-      error: (e: unknown) => this.ai.set({ step: 'error', error: apiErrorMessage(e, 'Could not count the AI candidates.') }),
+      error: (e: unknown) => this.ai.set({ step: 'error', error: apiErrorMessage(e, 'Could not count the tickets AI could label. Try again.') }),
     });
   }
 
@@ -322,7 +322,7 @@ export class QualityComponent {
         this.insightLoader.retry();
         refreshTicketData(this.store);
       },
-      error: (e: unknown) => this.ai.set({ step: 'error', error: apiErrorMessage(e, 'AI classification failed.') }),
+      error: (e: unknown) => this.ai.set({ step: 'error', error: apiErrorMessage(e, 'AI could not classify the tickets. Try again.') }),
     });
   }
 }

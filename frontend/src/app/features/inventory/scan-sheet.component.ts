@@ -7,6 +7,7 @@ import { ApiService } from '../../core/api.service';
 import { AssetLite } from './asset-detail.component';
 import { SHEET_STYLES } from '../shared/sheet';
 import { SheetDragDirective } from '../../core/sheet-drag.directive';
+import { SHEET_LEAVE } from '../shared/sheet-leave';
 
 // BarcodeDetector is Chrome/Edge/Android-only; manual entry is the
 // universal fallback and also serves USB/Bluetooth scanner guns (keyboard wedge).
@@ -19,6 +20,8 @@ declare class BarcodeDetector {
 @Component({
   selector: 'app-scan-sheet',
   standalone: true,
+  animations: [SHEET_LEAVE],
+  host: { '[@sheet]': '' },
   imports: [FormsModule, NgIcon, SheetDragDirective],
   providers: [provideIcons({ lucideCamera, lucideX })],
   template: `
@@ -36,7 +39,7 @@ declare class BarcodeDetector {
           @if (!cameraOn()) {
             <button class="btn btn-primary cam-btn" (click)="startCamera()">
               @if (camError()) {
-                Retry camera
+                Try the camera again
               } @else {
                 <ng-icon name="lucideCamera" size="16" aria-hidden="true" /> Start camera
               }
@@ -50,8 +53,8 @@ declare class BarcodeDetector {
         }
       } @else {
         <p class="hint">
-          Camera scanning isn't supported in this browser. Type the code, or use a
-          scanner gun: it types into the box below.
+          This browser can't scan with the camera. Type the code below, or use a
+          scanner gun to fill it in for you.
         </p>
       }
 
@@ -190,7 +193,7 @@ export class ScanSheetComponent implements OnDestroy {
         }
       }, 400);
     } catch {
-      this.camError.set('Camera unavailable. Check permissions, or type the code below.');
+      this.camError.set('Could not start the camera. Allow it in your browser, or type the code below.');
     }
   }
 
@@ -208,7 +211,7 @@ export class ScanSheetComponent implements OnDestroy {
       setTimeout(() => this.found.emit(asset), 350);
     } catch {
       this.lastMissCode = c;
-      this.miss.set(`No asset matches "${c}".`);
+      this.miss.set(`No asset matches "${c}". Check the code and try again.`);
     } finally {
       this.busy.set(false);
     }

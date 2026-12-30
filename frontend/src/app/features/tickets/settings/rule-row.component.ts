@@ -13,7 +13,7 @@ interface Draft {
   pattern: string;
 }
 
-const SHIPPED_NOTE = 'Shipped default: it can be disabled or relabelled, but its pattern is fixed and it cannot be deleted.';
+const SHIPPED_NOTE = "This rule came with the app. You can turn it off or change its label, but you can't change its pattern or delete it.";
 
 /** One rule: enabled switch, label and pattern, priority, hits; managers edit label/priority (and a custom rule's pattern) in place. */
 @Component({

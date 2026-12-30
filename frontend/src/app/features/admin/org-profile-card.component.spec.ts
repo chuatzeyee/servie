@@ -57,7 +57,7 @@ describe('OrgProfileCardComponent', () => {
     type('banner', 'Internal');
     const shown = el().querySelector('app-preview')!.textContent!;
     expect(shown).toContain('Service Desk Ticket Analyser');
-    expect(shown).toContain('For Operations staff. No account needed: the Service Desk team');
+    expect(shown).toContain("For Operations staff. You don't need an account. The Service Desk team");
     expect(shown).toContain('Internal');
     expect(patch).not.toHaveBeenCalled();
   });
@@ -82,7 +82,7 @@ describe('OrgProfileCardComponent', () => {
     expect(patch).toHaveBeenCalledOnceWith({ dataset_labels: { interaction: 'Visits', incident: 'Incidents' } });
     draft.setLine('incident', ' ');
     expect(await draft.save()).toBeFalse();
-    expect(draft.errors()).toEqual({ incident: 'This cannot be empty.' });
+    expect(draft.errors()).toEqual({ incident: "This can't be empty." });
     expect(patch).toHaveBeenCalledTimes(1);
   });
 

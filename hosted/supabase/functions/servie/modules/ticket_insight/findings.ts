@@ -117,7 +117,7 @@ function mix(rows: readonly Labelled[], total: number, fallbackPct: number): Fin
   const part = top ? share(top.count, total) : 0;
   return [
     ...(top && total && part >= CONCENTRATION_PCT ? [finding("concentration", `${top.label} made up ${pctText(part)} of tickets`, top.label)] : []),
-    ...(fallbackPct >= QUALITY_PCT ? [finding("quality", `${pctText(fallbackPct)} of tickets fell back to category labels, review rules`)] : []),
+    ...(fallbackPct >= QUALITY_PCT ? [finding("quality", `${pctText(fallbackPct)} of tickets are labelled by category only. Review the rules`)] : []),
   ];
 }
 

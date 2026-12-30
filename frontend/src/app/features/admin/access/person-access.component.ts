@@ -32,7 +32,7 @@ const PERSON_LEVELS: readonly Choice[] = [{ value: '', label: 'Profile' }, ...LE
       <header class="panel-head">
         <div>
           <h2 id="exceptions-title">Exceptions for one person</h2>
-          <p class="sub">Give someone more or less than their profile. Each change here is saved at once.</p>
+          <p class="sub">Give one person more or less access than their profile does. Each change is saved at once and affects only them.</p>
         </div>
       </header>
       <div class="bar">
@@ -61,7 +61,7 @@ const PERSON_LEVELS: readonly Choice[] = [{ value: '', label: 'Profile' }, ...LE
               <p class="count">{{ differs() }}</p>
             </div>
             <div class="panel-acts">
-              <button type="button" class="btn view-as-btn" [disabled]="!canViewAs(u)" [title]="canViewAs(u) ? 'See the app as they do, without changing anything' : 'Only for other people who are active'" (click)="viewAs(u)">View as {{ u.full_name }}</button>
+              <button type="button" class="btn view-as-btn" [disabled]="!canViewAs(u)" [title]="canViewAs(u) ? 'See the app as they do. You can look, but not change anything.' : 'You can only view as other people who are active'" (click)="viewAs(u)">View as {{ u.full_name }}</button>
               <app-more-menu [label]="'More for ' + u.full_name" [items]="[{ key: 'reset', label: 'Remove every exception', danger: true, disabled: !exceptions().length }]" (picked)="askReset(u)" />
             </div>
           </div>
@@ -221,7 +221,7 @@ export class PersonAccessComponent {
       // someone else may have been chosen meanwhile, and a late answer must not show under the wrong name
       if (this.userId() === id) this.access.set(access);
     } catch {
-      if (this.userId() === id) this.error.set('Could not load what this person may open. Choose them again.');
+      if (this.userId() === id) this.error.set('Could not load what this person can open. Choose them again.');
     }
   }
 
@@ -288,7 +288,7 @@ export class PersonAccessComponent {
 
   protected askReset(user: User): void {
     this.dialog().ask(
-      { title: `Remove every exception of ${user.full_name}?`, body: 'They get exactly what their profile gives.', action: 'Remove', danger: true, failed: `Could not reset ${user.full_name}.` },
+      { title: `Remove every exception of ${user.full_name}?`, body: 'They go back to exactly what their profile gives.', action: 'Remove', danger: true, failed: `Could not remove the exceptions of ${user.full_name}.` },
       () => {
         const reset = this.queue.then(async () => this.keep(user.id, await this.service.resetToProfile(user.id)));
         this.queue = reset.catch(() => undefined);

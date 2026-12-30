@@ -207,7 +207,7 @@ def delete_user(
     if target is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
     if target.id == admin.id:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Cannot delete your own account")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "You can't delete your own account")
     name = target.full_name
     try:
         # keep the audit trail but anonymise the actor, otherwise every
@@ -226,7 +226,7 @@ def delete_user(
         db.rollback()
         raise HTTPException(
             status.HTTP_409_CONFLICT,
-            "This account has linked records (tasks, issuances, audit history). "
+            "This account has tasks, issued items or history. "
             "Deactivate it instead.",
         )
     assert_admin_remains(db, admin)
@@ -245,7 +245,7 @@ def disable(
     if target is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
     if target.id == admin.id:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Cannot disable your own account")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "You can't deactivate your own account")
     target.status = UserStatus.disabled
     db.flush()
     assert_admin_remains(db, admin)

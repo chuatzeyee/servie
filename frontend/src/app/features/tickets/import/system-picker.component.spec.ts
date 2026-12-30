@@ -38,4 +38,14 @@ describe('SystemPickerComponent', () => {
     tiles[3].click();
     expect(picked).toEqual(['other']);
   });
+
+  it('holds a place for each system while the list is on its way', () => {
+    const { f } = open();
+    const places = () => (f.nativeElement as HTMLElement).querySelectorAll('.place').length;
+    expect(places()).toBe(0);
+    f.componentRef.setInput('systems', []);
+    f.componentRef.setInput('waiting', true);
+    f.detectChanges();
+    expect(places()).toBe(13);
+  });
 });

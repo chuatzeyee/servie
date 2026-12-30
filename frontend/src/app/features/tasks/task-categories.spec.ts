@@ -3,6 +3,7 @@ import { HttpTestingController, TestRequest, provideHttpClientTesting } from '@a
 import { Type } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { of } from 'rxjs';
 import { AuthService } from '../../core/auth.service';
 import { Task, TaskCategory } from '../../core/models';
@@ -27,7 +28,7 @@ describe('task categories', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
+        provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations(), provideRouter([]),
         { provide: AuthService, useValue: { can: () => false, user: () => null } },
         { provide: ActivatedRoute, useValue: { queryParamMap: of(convertToParamMap({})), snapshot: { paramMap: convertToParamMap({ id: '1' }) } } },
       ],
@@ -137,7 +138,7 @@ describe('task categories', () => {
     expect(alert()).toBe('Too long');
     answer(LISTED);
     save(f).error(new ProgressEvent('error'));
-    expect(alert()).toBe('Could not save the task. Check your inputs and try again.');
+    expect(alert()).toBe('Could not save the task. Check what you entered and try again.');
     http.expectNone('/api/reference');
     flush();
   }));

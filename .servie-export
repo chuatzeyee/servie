@@ -203,6 +203,7 @@ frontend/src/app/core/edition.ts
 frontend/src/app/core/file-work.ts
 frontend/src/app/core/init-access.spec.ts
 frontend/src/app/core/init-access.ts
+frontend/src/app/core/last-input.ts
 frontend/src/app/core/models.ts
 frontend/src/app/core/org-banner.component.ts
 frontend/src/app/core/org-logo.component.spec.ts
@@ -212,6 +213,8 @@ frontend/src/app/core/org-profile.service.ts
 frontend/src/app/core/org-words.spec.ts
 frontend/src/app/core/reference.service.spec.ts
 frontend/src/app/core/reference.service.ts
+frontend/src/app/core/rows.directive.spec.ts
+frontend/src/app/core/rows.directive.ts
 frontend/src/app/core/scramble.directive.ts
 frontend/src/app/core/setup.guard.ts
 frontend/src/app/core/sheet-drag.directive.spec.ts
@@ -312,6 +315,7 @@ frontend/src/app/features/auth/login.component.ts
 frontend/src/app/features/auth/register.component.ts
 frontend/src/app/features/board/board-card.component.spec.ts
 frontend/src/app/features/board/board-card.component.ts
+frontend/src/app/features/board/board.component.spec.ts
 frontend/src/app/features/board/board.component.ts
 frontend/src/app/features/board/board.styles.ts
 frontend/src/app/features/dashboard/changed-list.component.spec.ts
@@ -350,6 +354,7 @@ frontend/src/app/features/dashboard/week-bars.component.ts
 frontend/src/app/features/huddle/huddle-list.component.spec.ts
 frontend/src/app/features/huddle/huddle-list.component.ts
 frontend/src/app/features/huddle/huddle-list.styles.ts
+frontend/src/app/features/huddle/present.component.spec.ts
 frontend/src/app/features/huddle/present.component.ts
 frontend/src/app/features/huddle/present.styles.ts
 frontend/src/app/features/inventory/asset-detail.component.spec.ts
@@ -358,6 +363,7 @@ frontend/src/app/features/inventory/inventory-sheets.component.ts
 frontend/src/app/features/inventory/inventory.component.ts
 frontend/src/app/features/inventory/inventory.styles.ts
 frontend/src/app/features/inventory/key-model.ts
+frontend/src/app/features/inventory/key-registry.component.spec.ts
 frontend/src/app/features/inventory/key-registry.component.ts
 frontend/src/app/features/inventory/key-registry.styles.ts
 frontend/src/app/features/inventory/key-sheets.component.ts
@@ -376,9 +382,13 @@ frontend/src/app/features/requests/request-inbox.component.spec.ts
 frontend/src/app/features/requests/request-inbox.component.ts
 frontend/src/app/features/setup/setup.component.spec.ts
 frontend/src/app/features/setup/setup.component.ts
+frontend/src/app/features/shared/gestures.spec.ts
 frontend/src/app/features/shared/gestures.ts
 frontend/src/app/features/shared/media.ts
+frontend/src/app/features/shared/open-motion.ts
 frontend/src/app/features/shared/page-styles.ts
+frontend/src/app/features/shared/sheet-leave.spec.ts
+frontend/src/app/features/shared/sheet-leave.ts
 frontend/src/app/features/shared/sheet.ts
 frontend/src/app/features/shared/skeleton.component.ts
 frontend/src/app/features/shared/speech.ts
@@ -562,6 +572,7 @@ frontend/src/app/features/tickets/ui/period-picker.component.spec.ts
 frontend/src/app/features/tickets/ui/period-picker.component.ts
 frontend/src/app/features/tickets/ui/segmented.component.spec.ts
 frontend/src/app/features/tickets/ui/segmented.component.ts
+frontend/src/app/features/tickets/ui/sheet.component.spec.ts
 frontend/src/app/features/tickets/ui/sheet.component.ts
 frontend/src/app/features/tickets/ui/sparkline.component.spec.ts
 frontend/src/app/features/tickets/ui/sparkline.component.ts

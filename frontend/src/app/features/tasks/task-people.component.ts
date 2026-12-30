@@ -45,7 +45,7 @@ export interface PeopleDraft {
         </div>
       </div>
       <div>
-        <label class="field" for="ext-stake">External stakeholders</label>
+        <label class="field" for="ext-stake">People outside your team</label>
         <input
           id="ext-stake"
           class="input"

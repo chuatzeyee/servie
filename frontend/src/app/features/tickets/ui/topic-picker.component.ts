@@ -37,8 +37,8 @@ import { fmtInt } from './chart-math';
           <li class="none">{{ q() ? 'No topic matches.' : 'No topics this period.' }}</li>
         }
       </ul>
-      @if (more()) {<p class="more">Showing the biggest {{ limit() }}; search to find the rest.</p>}
-      @if (!ex.canEdit()) {<p class="ro"><ng-icon name="lucideLock" size="13" aria-hidden="true" />Read only. Managers can change this.</p>}
+      @if (more()) {<p class="more">These are the {{ limit() }} biggest. Search to find the rest.</p>}
+      @if (!ex.canEdit()) {<p class="ro"><ng-icon name="lucideLock" size="13" aria-hidden="true" />Only managers can change this.</p>}
       @if (ex.error()) {<p class="err" role="alert">{{ ex.error() }}</p>}
     </div>
   `,

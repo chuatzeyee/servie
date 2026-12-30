@@ -70,7 +70,7 @@ const TEST_DEBOUNCE_MS = 400;
           <label class="visually-hidden" for="re-regex">Regular expression</label>
           <input id="re-regex" class="input mono" name="regex" autocomplete="off" spellcheck="false" placeholder="\\bprint(er|ing)\\b"
             [ngModel]="regex()" (ngModelChange)="regex.set($event)" />
-          <p class="note">Case-insensitive, searched anywhere in the ticket description.</p>
+          <p class="note">Capitals don't matter. The pattern can match anywhere in the description.</p>
         }
         @if (modeNote()) {<p class="note warn">{{ modeNote() }}</p>}
         @if (pattern() && patternProblem()) {<p class="note err" role="alert">{{ patternProblem() }}</p>}
@@ -254,9 +254,9 @@ export class RuleEditorComponent implements OnInit {
     return p?.status === 'error' ? p.error : '';
   });
   protected readonly saveHint = computed(() => {
-    if (!this.valid()) return 'Fill in a label and a valid pattern.';
-    if (this.previewed()) return 'Saving does not relabel tickets until you apply the rules.';
-    return this.preview()?.status === 'ok' ? 'Changed since the preview. Preview again to save.' : 'Preview the impact to enable saving.';
+    if (!this.valid()) return 'Fill in a label and a pattern that works.';
+    if (this.previewed()) return 'Tickets keep their labels until you apply the rules.';
+    return this.preview()?.status === 'ok' ? 'You changed the rule. Preview it again to save.' : 'Preview the impact before you save.';
   });
 
   protected readonly labelOptions = computed(() =>

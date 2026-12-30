@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, effect, input, output, 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideX } from '@ng-icons/lucide';
 import { DUR, prefersReducedMotion } from './motion';
+import { Move, follow, lastSpeed } from '../../shared/gestures';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -28,10 +29,10 @@ const CLOSE_VELOCITY = 0.5; // px per ms
   template: `
     @if (shown()) {
       <div class="scrim" [class.out]="closing()" (click)="closed.emit()"></div>
-      <aside #panel class="panel" [class.out]="closing()" [class.dragging]="dragY() > 0" role="dialog" aria-modal="true"
+      <aside #panel class="panel" [class.out]="closing()" [class.dragging]="dragY() !== 0" role="dialog" aria-modal="true"
         [attr.aria-labelledby]="titleId" tabindex="-1" [style.--w.px]="width()"
-        [style.transform]="dragY() > 0 ? 'translateY(' + dragY() + 'px)' : null" (keydown)="onKeydown($event)">
-        <header (pointerdown)="dragStart($event)" (pointermove)="dragMove($event)" (pointerup)="dragEnd($event)" (pointercancel)="dragEnd($event)">
+        [style.transform]="dragY() ? 'translateY(' + dragY() + 'px)' : null" [style.--pull.px]="dragY() < 0 ? -dragY() : null" (keydown)="onKeydown($event)">
+        <header (pointerdown)="dragStart($event)" (pointermove)="dragMove($event)" (pointerup)="dragEnd($event)" (pointercancel)="dragCancel()">
           <span class="handle" aria-hidden="true"></span>
           <h2 [id]="titleId">{{ title() }}</h2>
           <div class="head-actions"><ng-content select="[drawer-actions]" /></div>
@@ -82,8 +83,8 @@ const CLOSE_VELOCITY = 0.5; // px per ms
     @media (prefers-reduced-motion: no-preference) {
       .panel { animation: slide-in var(--dur-2) var(--ease-out) backwards; }
       .scrim { animation: fade-in var(--dur-2) var(--ease-out) backwards; }
-      .panel.out { animation: slide-out var(--dur-2) var(--ease-in-out) both; }
-      .scrim.out { animation: fade-out var(--dur-2) var(--ease-in-out) both; }
+      .panel.out { animation: slide-out var(--dur-2) var(--ease-out) both; }
+      .scrim.out { animation: fade-out var(--dur-2) var(--ease-out) both; }
     }
     @keyframes slide-in { from { transform: translateX(32px); opacity: 0; } }
     @keyframes slide-out { to { transform: translateX(32px); opacity: 0; } }
@@ -96,17 +97,19 @@ const CLOSE_VELOCITY = 0.5; // px per ms
       .panel {
         top: calc(env(safe-area-inset-top, 0px) + var(--s3)); bottom: var(--above-nav, 0px);
         left: 0; width: 100%; border-left: 0; border-top: 1px solid var(--line-strong);
-        border-radius: 18px 18px 0 0; box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.45);
+        border-radius: 18px 18px 0 0;
+        /* the second fills what opens above the tab bar when the sheet is pulled up */
+        box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.45), 0 var(--pull, 0px) 0 var(--popover);
       }
       header { padding: 24px var(--s4) var(--s3); touch-action: none; }
       .handle { display: block; position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--line-strong); }
       .body { padding: var(--s3) var(--s4) var(--s4); }
       .foot { padding-bottom: var(--s3); }
-      .panel:not(.dragging) { transition: transform var(--dur-2) var(--ease-out); }
+      .panel:not(.dragging) { transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
     }
     @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
       .panel { animation: rise var(--dur-3) var(--ease-out) backwards; }
-      .panel.out { animation: sink var(--dur-2) var(--ease-in-out) both; }
+      .panel.out { animation: sink var(--dur-2) var(--ease-out) both; }
     }
     @keyframes rise { from { transform: translateY(100%); } }
     @keyframes sink { to { transform: translateY(calc(100% + var(--above-nav, 0px))); opacity: 0; } }
@@ -125,7 +128,7 @@ export class DrawerComponent {
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private returnFocus: HTMLElement | null = null;
   private exitTimer: ReturnType<typeof setTimeout> | null = null;
-  private drag: { y: number; t: number; id: number } | null = null;
+  private drag: { moves: Move[]; id: number } | null = null;
 
   constructor() {
     effect(() => {
@@ -141,22 +144,30 @@ export class DrawerComponent {
 
   protected dragStart(event: PointerEvent): void {
     if (!matchMedia('(max-width: 640px)').matches || (event.target as HTMLElement).closest('button')) return;
-    this.drag = { y: event.clientY, t: event.timeStamp, id: event.pointerId };
+    this.drag = { moves: [{ y: event.clientY, t: event.timeStamp }], id: event.pointerId };
     (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
   }
 
   protected dragMove(event: PointerEvent): void {
-    if (this.drag && event.pointerId === this.drag.id) this.dragY.set(Math.max(0, event.clientY - this.drag.y));
+    if (!this.drag || event.pointerId !== this.drag.id) return;
+    this.drag.moves.push({ y: event.clientY, t: event.timeStamp });
+    this.dragY.set(follow(event.clientY - this.drag.moves[0].y));
   }
 
   protected dragEnd(event: PointerEvent): void {
     const drag = this.drag;
     this.drag = null;
     if (!drag) return;
-    const dy = Math.max(0, event.clientY - drag.y);
-    const velocity = dy / Math.max(1, event.timeStamp - drag.t);
+    const dy = event.clientY - drag.moves[0].y;
+    const velocity = lastSpeed([...drag.moves, { y: event.clientY, t: event.timeStamp }]);
     if (dy > CLOSE_DISTANCE || (dy > 12 && velocity > CLOSE_VELOCITY)) this.closed.emit();
     else this.dragY.set(0);
+  }
+
+  /** A cancelled touch was taken away, not let go: the sheet springs back and never closes. */
+  protected dragCancel(): void {
+    this.drag = null;
+    this.dragY.set(0);
   }
 
   private enter(): void {

@@ -254,7 +254,7 @@ def test_require_access_403_text(db_session):
     with TestClient(_probe_app(db_session, user)) as probe_client:
         resp = probe_client.get("/probe")
     assert resp.status_code == status.HTTP_403_FORBIDDEN
-    assert resp.json()["detail"] == "Insufficient permissions"
+    assert resp.json()["detail"] == "You don't have access to this. Ask an administrator"
 
 
 def test_require_access_allows_sufficient_level(db_session):

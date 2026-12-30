@@ -19,7 +19,7 @@ import { HostedService } from './hosted.service';
   template: `
     <section class="card panel">
       <header class="panel-head">
-        <div><h2 tabindex="-1">Your data</h2><p class="sub">One file (JSON) with everything the organisation holds. Lost data cannot be restored, so take one now and then.</p></div>
+        <div><h2 tabindex="-1">Your data</h2><p class="sub">Export everything your organisation holds as one file (JSON). Lost data can't be restored, so do this now and then.</p></div>
         <div class="panel-acts"><button type="button" class="btn" [disabled]="share() !== null" (click)="export()">{{ share() === null ? 'Export' : percent() }}</button></div>
       </header>
       @if (exportError()) {<div class="admin-error" role="alert">{{ exportError() }}</div>}
@@ -29,7 +29,7 @@ import { HostedService } from './hosted.service';
 
     <section class="card panel danger">
       <header class="panel-head">
-        <div><h2>Delete the organisation</h2><p class="sub">Everything in it is deleted at once, for everybody, and cannot be brought back. The address {{ address }} is not given out again.</p></div>
+        <div><h2>Delete your organisation</h2><p class="sub">This deletes everything in it at once, for everyone and for good. Nobody can register the address {{ address }} again.</p></div>
         @if (!asking()) {<div class="panel-acts"><button #start type="button" class="btn btn-danger" (click)="ask()">Delete</button></div>}
       </header>
       @if (asking()) {
@@ -85,7 +85,7 @@ export class OrganisationCardComponent {
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch (error) {
-      this.exportError.set(parseErrorDetail(error) ?? 'The export was not finished. Try again.');
+      this.exportError.set(parseErrorDetail(error) ?? "The export didn't finish. Try again.");
     } finally {
       this.share.set(null);
     }
@@ -115,7 +115,7 @@ export class OrganisationCardComponent {
       await this.hosted.delete(this.typed().trim());
       moveTo({ address: null, path: '/organisations' });
     } catch (error) {
-      this.deleteError.set(parseErrorDetail(error) ?? 'It was not deleted. Try again.');
+      this.deleteError.set(parseErrorDetail(error) ?? "Your organisation wasn't deleted. Try again.");
       this.deleting.set(false);
     }
   }

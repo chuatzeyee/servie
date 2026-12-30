@@ -70,8 +70,8 @@ export const profileRoutes: Routes = {
     await lockAccess(db);
     const profile = await profileOf(db, path.profile_id);
     const before = await profileOut(db, profile);
-    if (before.user_count) refuse(409, "Users are still assigned to this profile");
-    if ((await settings(db)).default_profile_id === profile.id) refuse(409, "This is the default profile for new joiners");
+    if (before.user_count) refuse(409, "People still have this profile. Give them another one first");
+    if ((await settings(db)).default_profile_id === profile.id) refuse(409, "This is the default profile for new joiners. Choose another default first");
     await db.run(sql`delete from access_profiles where id = ${profile.id}`);
     await logAction(db, user.id, "profile_delete", "profile", profile.id, { before, after: null });
     return ok();

@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiService } from '../../core/api.service';
 import { pageUrl } from '../../core/edition';
 import { AuthService } from '../../core/auth.service';
+import { RowsDirective } from '../../core/rows.directive';
 import { PAGE_HEAD_STYLES } from '../shared/page-styles';
 import { SkeletonComponent } from '../shared/skeleton.component';
 
@@ -23,7 +24,7 @@ interface IntakeRequest {
 @Component({
   selector: 'app-request-inbox',
   standalone: true,
-  imports: [DatePipe, SkeletonComponent],
+  imports: [DatePipe, RowsDirective, SkeletonComponent],
   template: `
     <div class="page-head">
       <h1>Requests</h1>
@@ -36,42 +37,44 @@ interface IntakeRequest {
     @if (requests() === null) {
       <app-skeleton [count]="3" [height]="104" />
     }
-    @for (r of requests() ?? []; track r.id; let i = $index) {
-      <div class="card req enter" [style.--i]="i < 10 ? i : 10" [class.dim]="r.status !== 'new'">
-        <div class="req-main">
-          <div class="req-top">
-            <span class="req-summary">{{ r.summary }}</span>
-            <span class="req-status" [attr.data-s]="r.status">{{ statusLabel(r.status) }}</span>
-          </div>
-          <div class="req-meta">
-            {{ r.requester_name }} ({{ r.requester_email }})
-            @if (r.location) {
-              <span class="req-loc">at {{ r.location }}</span>
+    <div appRows>
+      @for (r of requests() ?? []; track r.id; let i = $index) {
+        <div class="card req enter" [style.--i]="i < 10 ? i : 10" [class.dim]="r.status !== 'new'">
+          <div class="req-main">
+            <div class="req-top">
+              <span class="req-summary">{{ r.summary }}</span>
+              <span class="req-status" [attr.data-s]="r.status">{{ statusLabel(r.status) }}</span>
+            </div>
+            <div class="req-meta">
+              {{ r.requester_name }} ({{ r.requester_email }})
+              @if (r.location) {
+                <span class="req-loc">at {{ r.location }}</span>
+              }
+              <span class="req-when mono">{{ r.created_at | date: 'd MMM, HH:mm' }}</span>
+            </div>
+            @if (r.detail) {
+              <p class="req-detail">{{ r.detail }}</p>
             }
-            <span class="req-when mono">{{ r.created_at | date: 'd MMM, HH:mm' }}</span>
           </div>
-          @if (r.detail) {
-            <p class="req-detail">{{ r.detail }}</p>
+          @if (r.status === 'new' && auth.can('requests', 'edit')) {
+            <div class="req-actions">
+              <button class="btn btn-primary" (click)="accept(r)" [disabled]="busy() === r.id">
+                {{ busy() === r.id ? 'Accepting' : auth.can('tasks') ? 'Accept as task' : 'Accept' }}
+              </button>
+              <button class="btn btn-danger" (click)="decline(r)" [disabled]="busy() === r.id">
+                Decline
+              </button>
+            </div>
           }
         </div>
-        @if (r.status === 'new' && auth.can('requests', 'edit')) {
-          <div class="req-actions">
-            <button class="btn btn-primary" (click)="accept(r)" [disabled]="busy() === r.id">
-              {{ busy() === r.id ? 'Accepting' : auth.can('tasks') ? 'Accept as task' : 'Accept' }}
-            </button>
-            <button class="btn btn-danger" (click)="decline(r)" [disabled]="busy() === r.id">
-              Decline
-            </button>
-          </div>
+      } @empty {
+        @if (requests() !== null) {
+          <p class="empty">
+            No requests yet. Anyone with this link can send you one, without an account: <span class="mono">{{ formUrl }}</span>
+          </p>
         }
-      </div>
-    } @empty {
-      @if (requests() !== null) {
-        <p class="empty">
-          No requests yet. Share the public form link: <span class="mono">{{ formUrl }}</span>
-        </p>
       }
-    }
+    </div>
   `,
   styles: [
     PAGE_HEAD_STYLES,
@@ -193,7 +196,7 @@ export class RequestInboxComponent implements OnInit {
       next: (r) => this.requests.set(r),
       error: () => {
         this.requests.set([]);
-        this.error.set('Could not load the requests. Refresh to try again.');
+        this.error.set("The requests didn't load. Refresh the page to try again.");
       },
     });
   }
@@ -218,7 +221,7 @@ export class RequestInboxComponent implements OnInit {
         this.router.navigate(['/board'], { queryParams: { task: res.task_id } });
       }
     } catch {
-      this.error.set('This request was already handled by someone else. The list has been refreshed.');
+      this.error.set('A teammate already handled this request. The list is up to date again.');
       this.reload();
     } finally {
       this.busy.set(null);
@@ -226,14 +229,14 @@ export class RequestInboxComponent implements OnInit {
   }
 
   async decline(r: IntakeRequest): Promise<void> {
-    if (this.busy() || !confirm(`Decline the request from ${r.requester_name}?`)) {
+    if (this.busy() || !confirm(`Decline the request from ${r.requester_name}? You can't undo this.`)) {
       return;
     }
     this.busy.set(r.id);
     try {
       await firstValueFrom(this.api.post(`/intake/${r.id}/decline`));
     } catch {
-      this.error.set('This request was already handled. The list has been refreshed.');
+      this.error.set('This request was already handled. The list is up to date again.');
     } finally {
       this.busy.set(null);
       this.reload();

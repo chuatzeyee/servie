@@ -48,8 +48,8 @@ def _faults(response) -> list | None:
     if not isinstance(detail, list):
         return None
     for fault in detail:
-        if fault["msg"].startswith("Value error, Invalid regex"):  # each language has its own words
-            fault["msg"] = "Value error, Invalid regex"
+        if fault["msg"].startswith("Value error, This pattern can't be used"):  # each language has its own words
+            fault["msg"] = "Value error, This pattern can't be used"
     return detail
 
 

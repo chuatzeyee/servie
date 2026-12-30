@@ -67,7 +67,7 @@ export function staleNotice(ins: Insight | null, scope: Scope, week: DateRange, 
   const name = weekName(week.from);
   if (flags.length) return `${flags.join('. ')}, so ${name} is incomplete.`;
   if (eyebrow(week, today) !== 'Last week') {
-    return `Last week's data has not been uploaded yet, so this shows ${name}, ending ${formatDay(week.to, false)}.`;
+    return `Last week's tickets aren't uploaded yet, so you're seeing ${name}, which ended ${formatDay(week.to, false)}.`;
   }
   return '';
 }

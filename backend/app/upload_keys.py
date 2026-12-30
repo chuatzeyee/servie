@@ -97,7 +97,7 @@ def upload_actor(
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Not authenticated")
         user = resolve_user(creds.credentials, request.method, db)
         if not has(db, user, "tickets", Level.edit):
-            raise HTTPException(status.HTTP_403_FORBIDDEN, "Insufficient permissions")
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "You don't have access to this. Ask an administrator")
         return Uploader(user=user, key=None)
     key = _working_key(db, creds.credentials)
     require_module_on(db, "tickets")

@@ -202,10 +202,10 @@ def import_kb(
     """Replace the articles with those worth keeping from a fresh export (kb_knowledge list, XML).
     `open_to_all` counts only where the pack lists no knowledge bases (app.kb.cull)."""
     if not (file.filename or "").lower().endswith(".xml"):
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Please upload the knowledge base's XML export")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Choose the XML export of your knowledge base")
     blob = file.file.read(MAX_FILE + 1)
     if len(blob) > MAX_FILE:
-        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "File too large (30 MB max)")
+        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "This file is over 30 MB. Export fewer articles and try again")
     culled = cull(blob.decode("utf-8", errors="replace"), clock.today(), open_to_all)
     if not culled.articles:
         raise HTTPException(

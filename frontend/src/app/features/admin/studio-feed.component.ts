@@ -105,9 +105,9 @@ interface FeedItem {
       </section>
     } @empty {
       @if (failed()) {
-        <p class="none" role="alert">Could not load the activity. It is tried again by itself.</p>
+        <p class="none" role="alert">Could not load the activity. The app will try again by itself.</p>
       } @else if (loaded()) {
-        <p class="none">{{ text().trim() ? 'Nothing here fits. Older activity may.' : 'Nothing has been recorded yet.' }}</p>
+        <p class="none">{{ text().trim() ? 'Nothing here matches, but older activity might.' : 'No activity yet. What your team does shows here.' }}</p>
       }
     }
 

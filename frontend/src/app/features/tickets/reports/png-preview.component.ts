@@ -162,7 +162,7 @@ export class PngPreviewComponent {
     const ok = await copyImage(blob);
     this.copied.set(ok);
     this.failed.set(!ok);
-    this.message.set(ok ? 'Image copied. Paste it into the email' : 'Copy is not supported here. Use Download');
+    this.message.set(ok ? 'Image copied. Paste it into the email' : "This browser can't copy the image. Use Download");
     clearTimeout(this.timer);
     this.timer = setTimeout(() => {
       this.copied.set(false);

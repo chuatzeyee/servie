@@ -81,7 +81,7 @@ async function answer(request: Request, url: URL, path: string): Promise<Respons
   const open = async (db: Db): Promise<{ user?: Member; access?: Grants }> => {
     if (endpoint.access === "account") {
       // the administrator's own account, which a "View as" session has nothing to do with
-      if (caller && "target" in caller) refuse(403, "Viewing as somebody shows one organisation only, and is read-only.");
+      if (caller && "target" in caller) refuse(403, "While viewing as someone else you see one organisation only, and you can't change anything.");
       return {};
     }
     if (!caller) return OF_NONE.has(key) ? {} : (await enterPublic(db, address), {});
@@ -92,7 +92,7 @@ async function answer(request: Request, url: URL, path: string): Promise<Respons
   let due = false;
   const result = await transaction(now, async (db) => {
     const { user, access } = await open(db);
-    if (Array.isArray(endpoint.access) && !mayEnter(endpoint.access, access!)) refuse(403, "Insufficient permissions");
+    if (Array.isArray(endpoint.access) && !mayEnter(endpoint.access, access!)) refuse(403, "You don't have access to this. Ask an administrator");
     const input = readInput(endpoint, sent, url.searchParams, body);
     if (endpoint.limit) checkLimit(endpoint.limit, key, request);
     if (!route) refuse(501, `Not ported yet: ${key}`);

@@ -119,7 +119,7 @@ def delete_key(
         select(KeyIssue).where(KeyIssue.key_id == key_id, KeyIssue.returned_at.is_(None))
     )
     if open_issue:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Key is currently issued out")
+        raise HTTPException(status.HTTP_409_CONFLICT, "This key is still issued. Return it first")
     log_action(db, user.id, "delete_key", "key", key.id, {"label": key.label})
     db.delete(key)
     db.commit()
@@ -141,7 +141,7 @@ def issue_key(
     )
     if open_count >= key.copies:
         raise HTTPException(
-            status.HTTP_409_CONFLICT, "All copies of this key are already issued out"
+            status.HTTP_409_CONFLICT, "Every copy of this key is issued. Return one first"
         )
     issue = KeyIssue(key_id=key.id, holder=body.holder, issued_by_id=user.id, due_back=body.due_back)
     db.add(issue)

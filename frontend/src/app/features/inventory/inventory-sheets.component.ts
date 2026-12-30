@@ -11,6 +11,7 @@ import { OrgProfileService } from '../../core/org-profile.service';
 import { ReferenceService } from '../../core/reference.service';
 import { SHEET_STYLES } from '../shared/sheet';
 import { SheetDragDirective } from '../../core/sheet-drag.directive';
+import { SHEET_LEAVE } from '../shared/sheet-leave';
 import { apiError } from './key-model';
 import { ListFieldComponent } from './list-field.component';
 
@@ -40,6 +41,8 @@ export const ASSET_TYPE_LABELS: Record<string, string> = {
 @Component({
   selector: 'app-new-asset-sheet',
   standalone: true,
+  animations: [SHEET_LEAVE],
+  host: { '[@sheet]': '' },
   imports: [FormsModule, ListFieldComponent, NgIcon, SheetDragDirective],
   providers: [provideIcons({ lucideX })],
   template: `
@@ -157,6 +160,8 @@ export class NewAssetSheetComponent implements OnInit {
 @Component({
   selector: 'app-template-sheet',
   standalone: true,
+  animations: [SHEET_LEAVE],
+  host: { '[@sheet]': '' },
   imports: [FormsModule, ListFieldComponent, NgIcon, SheetDragDirective],
   providers: [provideIcons({ lucideX })],
   template: `
@@ -250,6 +255,8 @@ export class TemplateSheetComponent implements OnInit {
 @Component({
   selector: 'app-batch-sheet',
   standalone: true,
+  animations: [SHEET_LEAVE],
+  host: { '[@sheet]': '' },
   imports: [FormsModule, NgIcon, SheetDragDirective],
   providers: [provideIcons({ lucideX })],
   template: `
@@ -311,7 +318,7 @@ export class BatchSheetComponent implements OnInit {
       );
       this.created.emit();
     } catch (e) {
-      this.failed.emit(apiError(e, 'Batch creation failed'));
+      this.failed.emit(apiError(e, 'Could not create the assets'));
     } finally {
       this.busy.set(false);
     }
@@ -322,6 +329,8 @@ export class BatchSheetComponent implements OnInit {
 @Component({
   selector: 'app-warehouses-sheet',
   standalone: true,
+  animations: [SHEET_LEAVE],
+  host: { '[@sheet]': '' },
   imports: [FormsModule, ListFieldComponent, NgIcon, SheetDragDirective],
   providers: [provideIcons({ lucidePencil, lucideX })],
   template: `
@@ -357,7 +366,7 @@ export class BatchSheetComponent implements OnInit {
               <button class="icon-btn" (click)="show({ warehouse: w })" [attr.aria-label]="'Edit ' + w.name"><ng-icon name="lucidePencil" size="16" aria-hidden="true" /></button>
             </li>
           } @empty {
-            <li class="note">No warehouses yet.</li>
+            <li class="note">No warehouses yet. Add the first place where you keep assets.</li>
           }
         </ul>
         <div class="sheet-foot">
@@ -421,7 +430,7 @@ export class WarehousesSheetComponent {
   }
 
   async remove(warehouse: Warehouse): Promise<void> {
-    if (confirm(`Delete the warehouse ${warehouse.name}?`)) {
+    if (confirm(`Delete the warehouse ${warehouse.name}? This cannot be undone.`)) {
       await this.run(this.api.delete(`/inventory/warehouses/${warehouse.id}`), 'Could not delete the warehouse');
     }
   }

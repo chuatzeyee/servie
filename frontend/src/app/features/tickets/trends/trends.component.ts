@@ -121,7 +121,7 @@ type TrendsState = 'error' | 'loading' | 'empty' | 'ready';
                 </tk-card>
               }
 
-              <tk-card class="enter" [style.--i]="2" title="Mix" sub="How the make-up of demand moves over the period">
+              <tk-card class="enter" [style.--i]="2" title="Mix" sub="How the mix of tickets changes over the period">
                 <app-trends-mix [labels]="labels()" [share]="share()" [overallShare]="overallShare()" [unit]="unit()"
                   [channel]="channel()" [channelStatus]="channelStatus()" [channelError]="walkups.error() ?? ''"
                   [channelNote]="channelText()" [note]="mixFootnote()" (retry)="walkups.retry()" />

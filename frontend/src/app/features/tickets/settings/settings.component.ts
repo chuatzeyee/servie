@@ -22,7 +22,7 @@ interface SectionLink {
 const SECTIONS: readonly SectionLink[] = [
   { key: 'sources', label: 'Data sources', short: 'Sources', hint: 'Uploads, coverage, files', icon: 'lucideDatabase' },
   { key: 'rules', label: 'Classification rules', short: 'Rules', hint: 'How tickets get their topic', icon: 'lucideListFilter' },
-  { key: 'quality', label: 'Data quality', short: 'Quality', hint: 'Fallbacks and AI assist', icon: 'lucideGauge' },
+  { key: 'quality', label: 'Data quality', short: 'Quality', hint: 'Unmatched tickets, AI assist', icon: 'lucideGauge' },
 ];
 /** Survives switching sections and reloads within the tab, so unapplied rule edits are not forgotten. */
 const PENDING_KEY = 'ta.rulesPending';

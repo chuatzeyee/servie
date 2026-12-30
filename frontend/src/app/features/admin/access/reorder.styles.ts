@@ -5,6 +5,7 @@ export const REORDER_STYLES = `
   .cdk-drag-preview { border: 1px solid var(--line-strong) !important; border-radius: var(--r2); background: var(--raise); box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5); }
   .cdk-drag-placeholder { opacity: 0.35; }
   .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) { transition: transform var(--dur-2) var(--ease-out); }
+  .cdk-drag-animating { transition: transform 180ms var(--ease-out); }
   @media (hover: hover) { .grip:hover { background: var(--raise); color: var(--ink); } }
   @media (pointer: coarse) { .grip { width: 44px; height: 44px; } }
 `;

@@ -98,7 +98,7 @@ function fieldsOf(r: TicketRow): Field[] {
                 }
                 @case ('ok') {
                   @if (labelSource() !== 'rule') {
-                    <p class="override">Labels on this ticket were {{ labelSource() === 'ai' ? 'set by AI' : 'set manually' }}; rules no longer change them.</p>
+                    <p class="override">Labels on this ticket were {{ labelSource() === 'ai' ? 'set by AI' : 'set manually' }}, so rules no longer change them.</p>
                   }
                   <dl class="lines">
                     @for (l of lines(); track l.field) {
@@ -118,7 +118,7 @@ function fieldsOf(r: TicketRow): Field[] {
                 <button type="button" class="btn rule-btn" (click)="createRule(r)">
                   <ng-icon name="lucideWandSparkles" size="16" /> Create rule from this ticket
                 </button>
-                <p class="quiet">Opens the rule editor prefilled from this ticket, with topic “{{ r.topic }}”.</p>
+                <p class="quiet">Opens the rule editor, filled in from this ticket, with the topic “{{ r.topic }}”.</p>
               </div>
             }
           </section>

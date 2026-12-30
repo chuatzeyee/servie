@@ -121,7 +121,7 @@ const CALM_PREFIXES = ['/tickets', '/dashboard'];
   `,
   styles: [
     `
-    :host(.calm) .orb { animation-play-state: paused; opacity: calc(var(--orb-opacity) * 0.45); }
+    :host(.calm) .orb { opacity: calc(var(--orb-opacity) * 0.45); }
     /* persistent, read-only session banner: fixed above everything (including the mobile top
        bar) so it stays visible on every page a Head's "View as" session can reach */
     .view-as-banner {

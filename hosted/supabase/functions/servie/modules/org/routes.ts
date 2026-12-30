@@ -32,7 +32,7 @@ export const routes: Routes = {
 
   "DELETE /api/org/titles/{title_id}": async ({ db, user, path }) => {
     const { id, ...before } = await titleOf(db, path.title_id);
-    if (await db.value(sql`select 1 from users where job_title_id = ${id} limit 1`) !== undefined) refuse(409, "A user still holds this job title");
+    if (await db.value(sql`select 1 from users where job_title_id = ${id} limit 1`) !== undefined) refuse(409, "Someone still has this job title. Give them another one first");
     await db.run(sql`delete from job_titles where id = ${id}`);
     await logAction(db, user.id, "org_delete_title", "title", id, { before, after: null });
     return ok();

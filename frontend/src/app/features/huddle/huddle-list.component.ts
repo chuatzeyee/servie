@@ -8,6 +8,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { OrgProfileService } from '../../core/org-profile.service';
+import { RowsDirective } from '../../core/rows.directive';
 import { ActionItem, Huddle, Minutes } from '../../core/models';
 import { PAGE_HEAD_STYLES } from '../shared/page-styles';
 import { SkeletonComponent } from '../shared/skeleton.component';
@@ -16,7 +17,7 @@ import { HUDDLE_LIST_STYLES } from './huddle-list.styles';
 @Component({
   selector: 'app-huddle-list',
   standalone: true,
-  imports: [FormsModule, DatePipe, RouterLink, NgIcon, SkeletonComponent],
+  imports: [FormsModule, DatePipe, RouterLink, NgIcon, RowsDirective, SkeletonComponent],
   providers: [provideIcons({ lucideChevronDown, lucidePlay, lucidePlus, lucideX })],
   template: `
     <div class="page-head">
@@ -40,7 +41,7 @@ import { HUDDLE_LIST_STYLES } from './huddle-list.styles';
         </div>
         <div class="nh-actions">
           <button type="button" class="btn" (click)="creating.set(false)">Cancel</button>
-          <button type="submit" class="btn btn-primary" [disabled]="!newTitle.trim()">Create</button>
+          <button type="submit" class="btn btn-primary" [disabled]="!newTitle.trim()">Create huddle</button>
         </div>
       </form>
     }
@@ -105,7 +106,7 @@ import { HUDDLE_LIST_STYLES } from './huddle-list.styles';
               }
 
               <h3>Agenda</h3>
-              <ol class="agenda">
+              <ol class="agenda" appRows>
                 @for (item of h.items; track item.id) {
                   <li>
                     <span class="agenda-src" [attr.data-src]="item.source">{{
@@ -120,7 +121,7 @@ import { HUDDLE_LIST_STYLES } from './huddle-list.styles';
                     }
                   </li>
                 } @empty {
-                  <p class="empty">No agenda yet. {{ auth.can('tasks') ? 'Auto-pick or add' : 'Add' }} items above.</p>
+                  <p class="empty">No agenda yet. {{ auth.can('tasks') ? 'Auto-pick it or add' : 'Add' }} items above.</p>
                 }
               </ol>
 
@@ -129,18 +130,18 @@ import { HUDDLE_LIST_STYLES } from './huddle-list.styles';
                 <details class="minute" [open]="$first">
                   <summary>
                     <span class="minute-when">Recorded {{ m.created_at | date: 'EEE d MMM, HH:mm' }}</span>
-                    <span class="chip">{{ m.model_used === 'azure' || m.model_used === 'openai' ? 'AI cleaned' : 'Auto formatted' }}</span>
+                    <span class="chip">{{ m.model_used === 'azure' || m.model_used === 'openai' ? 'Cleaned up by AI' : 'Auto formatted' }}</span>
                   </summary>
                   <div class="minute-body">{{ m.cleaned_minutes }}</div>
                   <details class="raw">
-                    <summary>Raw transcript</summary>
+                    <summary>Original transcript</summary>
                     <div class="minute-body raw-body">{{ m.raw_transcript }}</div>
                   </details>
                 </details>
               } @empty {
                 <p class="empty">
-                  No minutes yet. Use the <strong>Record notes</strong> button in Present mode;
-                  the transcript is cleaned up and saved here when you stop recording.
+                  No minutes yet. Choose Present, then <strong>Record notes</strong>. When you stop recording,
+                  the transcript is cleaned up and saved here.
                 </p>
               }
 
@@ -162,7 +163,7 @@ import { HUDDLE_LIST_STYLES } from './huddle-list.styles';
         </div>
       } @empty {
         @if (huddles() !== null) {
-          <p class="empty">No huddles yet.</p>
+          <p class="empty">No huddles yet. You'll find their agendas, minutes and action items here.</p>
         }
       }
     </div>

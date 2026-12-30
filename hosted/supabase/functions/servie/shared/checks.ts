@@ -67,7 +67,7 @@ export const CHECKS: Record<string, Check> = {
   },
   "TicketRuleIn.valid_regex": (pattern: string) => {
     const problem = patternProblem(pattern);
-    if (problem !== null) throw new Problem(`Invalid regex: ${problem}`);
+    if (problem !== null) throw new Problem(`This pattern can't be used: ${problem}`);
     return pattern;
   },
 };

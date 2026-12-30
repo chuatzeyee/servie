@@ -47,7 +47,7 @@ const asked = (id: string, plan: Plan): Asked => ({
 /** The caller's own import. Somebody else's is not told apart from none. */
 async function started(db: Db, id: string, userId: number, lock = sql``): Promise<Started> {
   return await db.one<Started>(sql`select user_id, plan, rows, answer from ticket_imports where id = ${id} and user_id = ${userId} ${lock}`) ??
-    refuse(404, "This import is not known. Import the file again.");
+    refuse(404, "This import can't be found. Import the file again.");
 }
 
 function checkRows(part: PartIn, width: number): void {
@@ -66,7 +66,7 @@ export const routes: { [K in keyof typeof described]: Route<Inputs[K]> } = {
     await oneAtATime(db, TURN);  // it looks at how much room there is, and so does a finish
     const before = await db.one<Started>(sql`select user_id, plan, rows, answer from ticket_imports where id = ${body.id}`);
     if (before) {
-      if (before.user_id !== user.id || JSON.stringify(before.plan) !== JSON.stringify(plan)) refuse(409, "This import was started for another file");
+      if (before.user_id !== user.id || JSON.stringify(before.plan) !== JSON.stringify(plan)) refuse(409, "This import was started for another file. Import this one again");
       return ok(asked(body.id, plan));
     }
     const { left, full } = await roomFor(db);

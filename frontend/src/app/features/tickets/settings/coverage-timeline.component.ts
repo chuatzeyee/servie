@@ -111,7 +111,8 @@ const COLOR: Record<Dataset, string> = { interaction: 'var(--c-walkup, #3fb8a8)'
     @keyframes draw { from { transform: scaleX(0); opacity: 0; } }
     .seg.gap { stroke: var(--c-hatch); stroke-width: 1; }
     .seg.missing { stroke: color-mix(in srgb, var(--warn) 60%, transparent); stroke-width: 1; }
-    .seg:hover, .seg:focus-visible { stroke: var(--ink); stroke-width: 2; }
+    .seg:focus-visible { stroke: var(--ink); stroke-width: 2; }
+    @media (hover: hover) { .seg:hover { stroke: var(--ink); stroke-width: 2; } }
     .today { stroke: var(--duty); stroke-width: 1.5; stroke-dasharray: 3 3; }
     .tip {
       position: absolute; z-index: 5; transform: translate(-50%, 10px); pointer-events: none;
@@ -168,7 +169,7 @@ export class CoverageTimelineComponent {
     this.datasets().map((ds, i) => ({
       dataset: ds.dataset,
       label: DATASET_LABEL[ds.dataset],
-      sub: ds.rows ? plural(ds.rows, 'ticket') : 'Never uploaded',
+      sub: ds.rows ? plural(ds.rows, 'ticket') : 'Nothing uploaded yet',
       y: i * LANE_H + LANE_H / 2 + 4,
       segments: this.segments(ds),
     })),

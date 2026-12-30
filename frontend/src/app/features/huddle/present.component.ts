@@ -109,9 +109,9 @@ import { BRAND, HOSTED } from '../../core/edition';
         } @else {
           <!-- end slide -->
           <section class="slide title-slide rise">
-            <span class="slide-kicker mono">END OF AGENDA</span>
+            <span class="slide-kicker mono">End of agenda</span>
             <h1>Round the table</h1>
-            <p class="slide-date">Each member: this week's work, issues to raise</p>
+            <p class="slide-date">What are you working on this week? Any issues to raise?</p>
             @if (recording()) {
               <p class="rec-note">Recording. Notes will be cleaned up after the huddle.</p>
             }
@@ -168,15 +168,15 @@ import { BRAND, HOSTED } from '../../core/edition';
         </footer>
 
         @if (saving()) {
-          <div class="saving rise">Cleaning up minutes</div>
+          <div class="saving rise">Cleaning up the minutes</div>
         }
         @if (savedOk()) {
           <div class="saving ok rise">
-            Minutes saved. Find them in Huddles, {{ h.title }}, Minutes.
+            Minutes saved. You'll find them in Huddles, under {{ h.title }}.
           </div>
         }
         @if (saveError()) {
-          <div class="saving err rise">Couldn't save minutes. Press Record to retry</div>
+          <div class="saving err rise" role="alert">Your notes aren't saved yet. <button type="button" class="again" (click)="saveMinutes()">Try again</button></div>
         }
       }
     </div>
@@ -258,7 +258,6 @@ export class PresentComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     // Flip the flag and drop the keep-alive handler BEFORE stop(), otherwise
     // onend re-arms the mic on the destroyed component and it stays hot forever.
-    const wasRecording = this.recording();
     this.recording.set(false);
     if (this.recognition) {
       this.recognition.onend = null;
@@ -270,7 +269,7 @@ export class PresentComponent implements OnInit, OnDestroy {
     }
     // Safety net: if the user leaves (e.g. browser back) while a transcript is
     // pending, save it rather than silently discarding the recorded minutes.
-    if ((wasRecording || this.saveError()) && this.transcript.length > 0) {
+    if (this.transcript.length > 0) {
       void this.saveMinutes();
     }
   }
@@ -347,39 +346,42 @@ export class PresentComponent implements OnInit, OnDestroy {
       // let the recognizer flush its final result before we snapshot the transcript
       setTimeout(() => this.saveMinutes(), 400);
     } else {
-      this.transcript = [];
-      this.recording.set(true);
+      this.recording.set(true); // what a failed save left is kept, and goes with the next one
       this.recognition?.start();
     }
   }
 
-  private async saveMinutes(): Promise<void> {
+  /** Sends what was said. It leaves the page's memory only once the server has it. */
+  protected async saveMinutes(): Promise<boolean> {
     const h = this.huddle();
+    const sent = this.transcript.length;
     const raw = this.transcript.join('\n');
-    if (!h || !raw.trim()) {
-      return;
-    }
+    if (!h || !raw.trim()) return true;
+    if (this.saving()) return false;
     this.saving.set(true);
+    this.saveError.set(false);
     try {
       await firstValueFrom(this.api.post(`/huddles/${h.id}/minutes`, { raw_transcript: raw }));
+      this.transcript = this.transcript.slice(sent);
       this.savedOk.set(true);
       setTimeout(() => this.savedOk.set(false), 6000);
+      return true;
     } catch {
-      this.saving.set(false);
       this.saveError.set(true);
-      // keep the transcript in memory so the user can retry via Record toggle
-      setTimeout(() => this.saveError.set(false), 6000);
-      return;
+      return false;
+    } finally {
+      this.saving.set(false);
     }
-    this.saving.set(false);
   }
 
   async exit(): Promise<void> {
+    const toldAlready = this.saveError();
     if (this.recording()) {
       this.recording.set(false);
       this.recognition?.stop();
-      await this.saveMinutes();
     }
+    // Notes that cannot be saved keep the page open once; whoever presses Exit again wants to leave
+    if (!(await this.saveMinutes()) && !toldAlready) return;
     const h = this.huddle();
     if (h && this.auth.can('huddles', 'manage') && h.status === 'live') {
       await firstValueFrom(this.api.post(`/huddles/${h.id}/status?new_status=ended`));

@@ -10,7 +10,7 @@ import { formatDay, toIso } from '../state/period';
 import { TicketsStore } from '../state/tickets-store';
 import { fmtInt } from '../ui/chart-math';
 import { EmptyStateComponent } from '../ui/empty-state.component';
-import { ConfirmDialogComponent } from './confirm-dialog.component';
+import { ConfirmDialogComponent, askedAbout } from './confirm-dialog.component';
 import { CoverageTimelineComponent } from './coverage-timeline.component';
 import { GapListComponent } from './gap-list.component';
 import { refreshTicketData } from './refresh-data';
@@ -35,7 +35,7 @@ const RECENT_FILES = 20;
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="card enter" style="--i: 0" aria-labelledby="src-upload">
-      <header><h2 id="src-upload">Upload exports</h2></header>
+      <header><h2 id="src-upload">Import tickets</h2></header>
       @if (system.directUpload()) {<app-upload-zone (uploaded)="refresh()" />} @else {<app-ticket-import (uploaded)="refresh()" />}
       @if (system.hasButton()) {<app-servicenow-button />}
     </section>
@@ -46,7 +46,7 @@ const RECENT_FILES = 20;
       <section class="card enter" style="--i: 1" aria-labelledby="src-coverage">
         <header>
           <h2 id="src-coverage">Coverage</h2>
-          <p class="sub">Which months each dataset has tickets for. Hover or focus a span for its dates.</p>
+          <p class="sub">The months you have tickets for. Point to a bar, or tab to it, to see its dates.</p>
         </header>
         <app-coverage-timeline [datasets]="s.datasets" [today]="store.today()" />
         <app-gap-list [datasets]="s.datasets" [isManager]="store.isManager()" (changed)="refresh()" />
@@ -55,7 +55,7 @@ const RECENT_FILES = 20;
       <section class="card files enter" style="--i: 2" aria-labelledby="src-files">
         <header>
           <h2 id="src-files">Uploaded files <span class="count">{{ fmt(s.batches.length) }}</span></h2>
-          <p class="sub">Live rows are the tickets still current after later uploads replaced duplicates.</p>
+          <p class="sub">When a later file has the same ticket, it replaces the earlier one. Live rows are the tickets still in use from each file.</p>
         </header>
         @if (s.batches.length) {
           <table id="src-files-list">
@@ -101,7 +101,7 @@ const RECENT_FILES = 20;
             </button>
           }
         } @else {
-          <tk-empty-state title="No files uploaded yet" text="Add a walk-up or incident export above to start." />
+          <tk-empty-state title="No files uploaded yet" text="Import a file from your ticket system above to start." />
         }
       </section>
     } @else if (store.sourcesError()) {
@@ -119,7 +119,7 @@ const RECENT_FILES = 20;
     @if (store.isManager()) {
       <app-settings-confirm [open]="!!pending()" title="Delete this upload?" confirmLabel="Delete upload" busyLabel="Deleting..."
         tone="danger" [busy]="deleting()" [error]="deleteError()" (confirmed)="confirmDelete()" (cancelled)="pending.set(null)">
-        @if (pending(); as b) {
+        @if (asked(); as b) {
           <p class="dlg-file">{{ b.filename }}</p>
           <p>{{ impact() }}</p>
         }
@@ -220,10 +220,11 @@ export class SourcesComponent {
   protected readonly isAdmin = computed(() => this.auth.can('admin', 'manage'));
 
   protected readonly pending = signal<SourceBatch | null>(null);
+  protected readonly asked = askedAbout(this.pending);
   protected readonly deleting = signal(false);
   protected readonly deleteError = signal('');
   protected readonly impact = computed(() => {
-    const b = this.pending();
+    const b = this.asked();
     return b ? deleteImpact(b) : '';
   });
   protected readonly system = inject(TicketSystemService);

@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { AuthService } from '../../core/auth.service';
 import { AssetTemplate, Network } from '../../core/models';
 import { NewAssetSheetComponent, TemplateSheetComponent } from './inventory-sheets.component';
@@ -20,7 +21,7 @@ describe('the network field of the asset and template sheets', () => {
     isAdmin = false;
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
+        provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations(), provideRouter([]),
         { provide: AuthService, useValue: { user: () => null, can: (m: string, l: string) => isAdmin && m === 'admin' && l === 'manage' } },
       ],
     });

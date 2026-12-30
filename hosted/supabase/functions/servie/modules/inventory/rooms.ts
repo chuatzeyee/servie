@@ -21,11 +21,11 @@ const templateOut = ({ id, name, network, asset_type, model, os, notes, is_proje
   ({ id, name, network, asset_type, model, os, notes, is_project_template, project_name });
 
 async function checkRoomName(db: Db, name: string): Promise<void> {
-  if (await db.value(sql`select 1 from warehouses where name = ${name}`)) refuse(409, "Warehouse name already exists");
+  if (await db.value(sql`select 1 from warehouses where name = ${name}`)) refuse(409, "Another warehouse has this name. Choose another name");
 }
 
 async function checkTemplateName(db: Db, name: string): Promise<void> {
-  if (await db.value(sql`select 1 from asset_templates where name = ${name}`)) refuse(409, "Template name already exists");
+  if (await db.value(sql`select 1 from asset_templates where name = ${name}`)) refuse(409, "Another template has this name. Choose another name");
 }
 
 export const roomRoutes: Routes = {
@@ -86,7 +86,7 @@ export const roomRoutes: Routes = {
 
   "DELETE /api/inventory/templates/{template_id}": async ({ db, user, path }) => {
     const { id, name } = await getLocked<Template>(db, "asset_templates", path.template_id, "Template");
-    if (await db.value(sql`select id from assets where template_id = ${id} limit 1`)) refuse(409, "Template is in use by assets");
+    if (await db.value(sql`select id from assets where template_id = ${id} limit 1`)) refuse(409, "Some assets still use this template. Give them another one first");
     await logAction(db, user.id, "delete_template", "template", id, { name });
     await db.run(sql`delete from asset_templates where id = ${id}`);
     return ok();

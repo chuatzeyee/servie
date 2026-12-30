@@ -64,7 +64,7 @@ const SAVED_FOR_MS = 2500;
   template: `
     @if (loadFailed()) {
       <section class="card panel"><div class="empty first" role="alert">
-        <strong>The settings could not be loaded</strong><p>Check the connection, then try again.</p>
+        <strong>The settings could not be loaded</strong><p>Check your connection and try again.</p>
         <button type="button" class="btn" (click)="load()">Try again</button>
       </div></section>
     } @else if (!draft.saved()) {
@@ -82,8 +82,8 @@ const SAVED_FOR_MS = 2500;
         <div class="sections">
           <app-org-profile-card id="set-organisation" />
           <app-calendar-card id="set-calendar" />
-          <app-lines-card id="set-words" title="Names used in the app" about="Call things what your people call them. A new name shows for everybody." [fields]="words" />
-          <app-lines-card id="set-tickets" title="Ticket system" about="Where your tickets come from, if you use another system for them." [fields]="ticketSystem" />
+          <app-lines-card id="set-words" title="Names used in the app" about="Use the names your team uses. Once you save a new name, everyone sees it." [fields]="words" />
+          <app-lines-card id="set-tickets" title="Ticket system" about="The system your tickets come from, if you use another one for them." [fields]="ticketSystem" />
           <app-joining-card id="set-joining" [profiles]="profiles()" />
           <app-modules-card id="set-modules" [settings]="draft.saved()!" [modules]="modules()" (settingsChange)="draft.accept($event)" />
           @if (!hosted) {<app-sample-data-card id="set-data" (offered)="sample.set($event)" />}
@@ -232,7 +232,7 @@ export class SettingsTabComponent implements OnInit {
   private mayLeave(): boolean {
     const n = this.draft.changed().length;
     if (!n || !this.auth.user()) return true;
-    return confirm(`Leave without saving? ${n === 1 ? '1 change is' : `${n} changes are`} lost.`);
+    return confirm(`Leave without saving? You will lose ${n === 1 ? '1 change' : `${n} changes`}.`);
   }
 
   protected beforeUnload(event: BeforeUnloadEvent): void {

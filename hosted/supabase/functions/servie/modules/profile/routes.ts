@@ -55,10 +55,10 @@ export const routes: Routes = {
   },
 
   "PUT /api/profile/logo": async ({ db, user, request }) => {
-    const data = await readCapped(request, MAX_LOGO_BYTES, "The logo can be at most 1 MB");
+    const data = await readCapped(request, MAX_LOGO_BYTES, "The logo can be at most 1 MB. Choose a smaller one");
     const mime = sniffImage(data);
     if (!mime || !LOGO_TYPES.includes(mime)) refuse(415, "Use a PNG, JPEG or WebP image");
-    if (!isWholeImage(data, mime)) refuse(422, "The image is damaged or incomplete");
+    if (!isWholeImage(data, mime)) refuse(422, "This image is damaged or incomplete. Choose another");
     await db.run(sql`insert into org_logo (id, mime, data) values (${LOGO_ID}, ${mime}, ${Buffer.from(data)})
                      on conflict (org_id, id) do update set mime = excluded.mime, data = excluded.data`);
     await logAction(db, user.id, "setting_update", "setting", null, { after: { logo: { mime, bytes: data.length } } });

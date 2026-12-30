@@ -12,6 +12,7 @@ export const SHEET_STYLES = `
   }
   .sheet {
     position: fixed; z-index: calc(var(--z-sheet, 70) + 1); left: 50%; top: 50%; right: auto; bottom: auto;
+    --leave: translate(-50%, calc(-50% + 8px)) scale(0.98);
     transform: translate(-50%, -50%); width: min(480px, calc(100vw - 32px)); max-height: 88dvh;
     overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--s3);
     padding: var(--s5); background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--r3);
@@ -19,6 +20,7 @@ export const SHEET_STYLES = `
     animation: sh-pop var(--dur-2, 240ms) var(--ease-out, ease-out) backwards;
   }
   .sheet.side {
+    --leave: translateX(24px);
     left: auto; top: 0; right: 0; bottom: 0; transform: none; width: min(460px, 100vw); max-height: none;
     border-width: 0 0 0 1px; border-radius: 0; animation-name: sh-side;
   }
@@ -46,8 +48,10 @@ export const SHEET_STYLES = `
   @keyframes sh-up { from { transform: translateY(100%); } }
   @media (max-width: 600px) {
     .sheet, .sheet.side {
+      --leave: translateY(100%); --leave-o: 1;
       left: 0; right: 0; top: auto; bottom: 0; transform: none; width: 100%; max-height: 92dvh;
       border-width: 1px 1px 0; border-radius: 20px 20px 0 0;
+      box-shadow: 0 24px 0 var(--panel), 0 -16px 48px rgba(0, 0, 0, 0.45); /* the first: no gap below when pulled up */
       padding: 0 var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));
       animation: sh-up var(--dur-3, 420ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
     }

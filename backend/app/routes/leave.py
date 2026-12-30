@@ -113,14 +113,14 @@ def report_leave(
 ):
     if (body.end_date - body.start_date).days + 1 > MAX_RANGE_DAYS:
         raise HTTPException(
-            status.HTTP_400_BAD_REQUEST, "One entry can span at most two months"
+            status.HTTP_400_BAD_REQUEST, "One entry can cover two months at most. Split it into shorter ones"
         )
     overlap = _find_conflict(db, user.id, body)
     if overlap:
         raise HTTPException(
             status.HTTP_409_CONFLICT,
-            f"Overlaps your existing {overlap.leave_type.value} leave "
-            f"({overlap.start_date} to {overlap.end_date})",
+            f"This overlaps your {overlap.leave_type.value} leave "
+            f"({overlap.start_date} to {overlap.end_date}). Choose other dates",
         )
     entry = LeaveEntry(user_id=user.id, **body.model_dump())
     db.add(entry)
@@ -146,11 +146,11 @@ def update_leave(
         raise HTTPException(status.HTTP_403_FORBIDDEN, "You can only edit your own leave")
     if (body.end_date - body.start_date).days + 1 > MAX_RANGE_DAYS:
         raise HTTPException(
-            status.HTTP_400_BAD_REQUEST, "One entry can span at most two months"
+            status.HTTP_400_BAD_REQUEST, "One entry can cover two months at most. Split it into shorter ones"
         )
     overlap = _find_conflict(db, entry.user_id, body, exclude_id=entry.id)
     if overlap:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Overlaps another of your leave entries")
+        raise HTTPException(status.HTTP_409_CONFLICT, "This overlaps another of your leave entries. Choose other dates")
     for field, value in body.model_dump().items():
         setattr(entry, field, value)
     log_action(db, user.id, "update_leave", "leave", entry.id)

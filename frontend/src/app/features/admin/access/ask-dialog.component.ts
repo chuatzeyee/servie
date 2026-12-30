@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild } from '@angular/core';
 import { parseErrorDetail } from '../admin-error.util';
+import { DIALOG_MOTION } from '../../shared/open-motion';
 
 export interface Question {
   readonly title: string;
@@ -40,7 +41,7 @@ const LONGEST = 60;
       }
     </dialog>
   `,
-  styles: `
+  styles: [DIALOG_MOTION, `
     dialog {
       width: min(440px, calc(100vw - 32px)); padding: var(--s5); border: 1px solid var(--line-strong); border-radius: var(--r3);
       background: var(--panel); color: var(--ink); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
@@ -53,7 +54,7 @@ const LONGEST = 60;
     .error { color: var(--danger); font-size: 14px; }
     .acts { display: flex; justify-content: flex-end; gap: var(--s2); margin-top: var(--s5); }
     @media (max-width: 600px) { .acts .btn { flex: 1; } }
-  `,
+  `],
 })
 export class AskDialogComponent {
   protected readonly id = `ask-${nextId++}`;
@@ -105,7 +106,6 @@ export class AskDialogComponent {
   }
 
   protected close(): void {
-    this.dialog().nativeElement.close();
-    this.question.set(null);
+    this.dialog().nativeElement.close(); // the question stays, since the dialog is still seen for a moment
   }
 }

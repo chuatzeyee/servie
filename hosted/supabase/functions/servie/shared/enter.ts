@@ -20,7 +20,7 @@ export function addressOf(request: Request, url: URL): string | null {
 
 export async function enter(db: Db, caller: Caller | ViewAs, address: string | null, method: string): Promise<Member> {
   const viewing = "target" in caller;
-  if (viewing && !READS.has(method)) refuse(403, "View-as is read-only.");
+  if (viewing && !READS.has(method)) refuse(403, "You can't change anything while viewing as someone else.");
   const signedIn = (await db.one<Member>(sql`select * from servie.enter(${caller.account}, ${caller.session}, ${address})`))!;
   if (!viewing) return signedIn;
   // the administrator must still be one, in the organisation where the session began

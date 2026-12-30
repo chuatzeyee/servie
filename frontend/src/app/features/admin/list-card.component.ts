@@ -16,8 +16,8 @@ import { ADMIN_STYLES } from './admin-ui';
 type Row = Site & { colour?: NetworkColour; classification?: string };
 
 export const LISTS: Record<ListName, { title: string; thing: string; longest: number; about: string }> = {
-  networks: { title: 'Networks', thing: 'network', longest: 60, about: 'What an asset can be connected to. The colour marks it wherever it shows.' },
-  sites: { title: 'Sites', thing: 'site', longest: 40, about: 'The places your warehouses and keys are at.' },
+  networks: { title: 'Networks', thing: 'network', longest: 60, about: 'The networks an asset can be connected to. Each one shows in its colour everywhere.' },
+  sites: { title: 'Sites', thing: 'site', longest: 40, about: 'The places where your warehouses and keys are.' },
   categories: { title: 'Task categories', thing: 'category', longest: 60, about: 'The kinds of work a task can be.' },
 };
 const COLOURS: readonly { key: NetworkColour; label: string }[] = [
@@ -42,7 +42,7 @@ const oneSpace = (text: string): string => text.trim().replace(/\s+/g, ' ');
     <section class="card panel">
       <header class="panel-head"><div>
         <h2 #heading tabindex="-1">{{ title() }}</h2>
-        <p class="sub">{{ about() }} Changes are saved as you leave a field.</p>
+        <p class="sub">{{ about() }} Each change is saved when you leave the field.</p>
       </div></header>
 
       @if (rows().length) {
@@ -80,7 +80,7 @@ const oneSpace = (text: string): string => text.trim().replace(/\s+/g, ' ');
         <div class="empty">
           <ng-icon name="lucideListPlus" size="26" aria-hidden="true" />
           <strong>Nothing here yet</strong>
-          <p>{{ about() }} Add the first {{ thing() }} below.</p>
+          <p>{{ about() }} Add your first {{ thing() }} below.</p>
         </div>
       }
 
@@ -235,7 +235,7 @@ export class ListCardComponent {
   }
 
   private remove(row: Row): void {
-    this.dialog().ask({ title: `Delete ${row.name}?`, body: `Only a ${this.thing()} that nothing uses can be deleted.`, action: 'Delete', danger: true, failed: `Could not delete the ${this.thing()}.` }, async () => {
+    this.dialog().ask({ title: `Delete ${row.name}?`, body: `You can only delete a ${this.thing()} that nothing uses. This can't be undone.`, action: 'Delete', danger: true, failed: `Could not delete the ${this.thing()}.` }, async () => {
       await this.ref.remove(this.list(), row.key);
       this.focusLater(() => this.heading()?.nativeElement);
     });

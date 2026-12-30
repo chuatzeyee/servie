@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { ApiService } from '../../core/api.service';
 import { SheetDragDirective } from '../../core/sheet-drag.directive';
+import { SHEET_LEAVE } from '../shared/sheet-leave';
 import { SHEET_STYLES } from '../shared/sheet';
 import { DayPart, LeaveEntry, LeaveType, TYPE_LABEL, isoDate } from './leave-model';
 
@@ -22,6 +23,8 @@ const TYPES: LeaveType[] = ['annual', 'medical', 'planned'];
 @Component({
   selector: 'app-leave-sheet',
   standalone: true,
+  animations: [SHEET_LEAVE],
+  host: { '[@sheet]': '' },
   imports: [FormsModule, NgIcon, SheetDragDirective],
   providers: [provideIcons({ lucideX })],
   template: `
@@ -141,7 +144,7 @@ export class LeaveSheetComponent implements OnInit {
 
   async save(): Promise<void> {
     if (!this.form.start_date || !this.form.end_date) {
-      this.error.set('Pick the dates first.');
+      this.error.set('Choose the dates first.');
       return;
     }
     const payload: LeaveForm =
@@ -172,5 +175,5 @@ function saveErrorMessage(e: unknown): string {
   const msg =
     body?.error ||
     (typeof detail === 'string' ? detail : Array.isArray(detail) ? (detail[0] as { msg?: string })?.msg : '');
-  return msg || 'Could not save. Check the dates and try again.';
+  return msg || "Your leave wasn't saved. Check the dates and try again.";
 }

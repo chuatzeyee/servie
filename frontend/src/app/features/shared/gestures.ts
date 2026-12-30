@@ -21,3 +21,21 @@ export class SwipeTracker {
     return dx < 0 ? 1 : -1;
   }
 }
+
+/** Where a finger was, and when (an event's timeStamp). */
+export interface Move {
+  y: number;
+  t: number;
+}
+
+const RECENT_MS = 80;
+
+/** Speed downwards over the last moves, in px per ms: how it was let go, not how the whole drag went. */
+export function lastSpeed(moves: readonly Move[]): number {
+  const last = moves[moves.length - 1];
+  const first = moves.find((m) => last.t - m.t <= RECENT_MS)!;
+  return (last.y - first.y) / Math.max(1, last.t - first.t);
+}
+
+/** How far a sheet goes with the finger: all the way down, and only a little up. */
+export const follow = (dy: number): number => (dy < 0 ? Math.max(-12, dy / 6) : dy);

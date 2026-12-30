@@ -198,7 +198,7 @@ export class ProfileEditorComponent {
       this.dialog().ask(
         {
           title: `Duplicate ${profile.name}`,
-          body: this.changed().length ? 'The copy starts with what is saved, without the changes you have not saved.' : 'The copy starts with the same access and nobody in it.',
+          body: this.changed().length ? "The copy starts without the changes you haven't saved." : 'The copy starts with the same access and nobody in it.',
           field: { label: 'Name of the copy', value: `${profile.name} copy`.slice(0, 60) },
           action: 'Duplicate',
           failed: 'Could not duplicate the profile.',
@@ -208,7 +208,7 @@ export class ProfileEditorComponent {
       return;
     }
     this.dialog().ask(
-      { title: `Delete ${profile.name}?`, body: 'This cannot be undone.', action: 'Delete', danger: true, failed: `Could not delete ${profile.name}.` },
+      { title: `Delete ${profile.name}?`, body: "This can't be undone.", action: 'Delete', danger: true, failed: `Could not delete ${profile.name}.` },
       async () => {
         await this.access.deleteProfile(profile.id);
         this.drafts.drop(profile.id);

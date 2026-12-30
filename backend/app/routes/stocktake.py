@@ -96,7 +96,7 @@ def start_session(
     )
     if open_session:
         raise HTTPException(
-            status.HTTP_409_CONFLICT, "An open stocktake session already exists for this warehouse"
+            status.HTTP_409_CONFLICT, "A stocktake is already open for this warehouse. Finish it first"
         )
     session = StocktakeSession(
         warehouse_id=body.warehouse_id, quarter=body.quarter, started_by_id=user.id
@@ -117,7 +117,7 @@ def sight(
 ):
     session = _get_session(db, session_id)
     if session.closed_at is not None:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Session is closed")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "This stocktake is closed. Start a new one to count again")
     assets = db.scalars(
         select(Asset)
         .where(Asset.warehouse_id == session.warehouse_id)
@@ -195,7 +195,7 @@ def close_session(
 ):
     session = _get_session(db, session_id)
     if session.closed_at is not None:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Session already closed")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "This stocktake is already closed")
     session.closed_at = datetime.now(timezone.utc)
     log_action(db, user.id, "close_stocktake", "stocktake", session.id)
     db.commit()

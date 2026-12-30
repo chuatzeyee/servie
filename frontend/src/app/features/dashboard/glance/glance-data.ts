@@ -75,6 +75,6 @@ export class GlanceData {
       const q = this.queries();
       return q ? pick(q) : null;
     });
-    return createLoader(query, (q) => this.api.facets(q), 'Open tickets could not be loaded.');
+    return createLoader(query, (q) => this.api.facets(q), "Open tickets didn't load.");
   }
 }

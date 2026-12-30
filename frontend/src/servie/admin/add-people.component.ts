@@ -14,7 +14,7 @@ import { EMPTY, Row, isFilled, peopleIn, toSend, wrongWith } from './people-rows
   imports: [FormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p class="intro">Each person signs in with the Google account of the address you give. Servie sends no e-mail, so send them this link.</p>
+    <p class="intro">Your teammates sign in with Google, using the address you add here. Servie doesn't send emails, so send them this link yourself.</p>
     <label class="l" for="sign-in-link">Link to sign in</label>
     <div class="link">
       <input #field id="sign-in-link" class="input" readonly [value]="link" (focus)="field.select()" />
@@ -23,11 +23,11 @@ import { EMPTY, Row, isFilled, peopleIn, toSend, wrongWith } from './people-rows
 
     <form (ngSubmit)="add()" novalidate>
       <h3>Who to add</h3>
-      <p class="hint">You can paste a whole list of addresses into the first field.</p>
+      <p class="hint">Have a list? Paste all of it into the first field.</p>
       @for (row of rows(); track $index; let i = $index) {
         <div class="person">
           <input class="input mail" type="email" [name]="'email' + i" [ngModel]="row.email" (ngModelChange)="set(i, { email: $event })" (paste)="paste($event, i)"
-            [attr.aria-label]="'E-mail address of person ' + (i + 1)" placeholder="E-mail address" maxlength="254" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            [attr.aria-label]="'Email address of person ' + (i + 1)" placeholder="Email address" maxlength="254" autocomplete="off" autocapitalize="off" spellcheck="false" />
           <input class="input" [name]="'name' + i" [ngModel]="row.full_name" (ngModelChange)="set(i, { full_name: $event })"
             [attr.aria-label]="'Name of person ' + (i + 1)" placeholder="Name" maxlength="120" autocomplete="off" />
           <select class="input" [name]="'profile' + i" [ngModel]="row.profile_id" (ngModelChange)="set(i, { profile_id: $event })" [attr.aria-label]="'Access profile of person ' + (i + 1)">
@@ -35,15 +35,15 @@ import { EMPTY, Row, isFilled, peopleIn, toSend, wrongWith } from './people-rows
             @for (p of profiles(); track p.id) {<option [ngValue]="p.id">{{ p.name }}</option>}
           </select>
           @if (rows().length > 1) {
-            <button type="button" class="drop" [attr.aria-label]="'Leave out person ' + (i + 1)" (click)="drop(i)">Leave out</button>
+            <button type="button" class="drop" [attr.aria-label]="'Remove person ' + (i + 1)" (click)="drop(i)">Remove</button>
           }
         </div>
       }
       @if (error()) {<p class="wrong" role="alert">{{ error() }}</p>}
       @if (done()) {<p class="done" role="status">{{ done() }}</p>}
       <div class="acts">
-        <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ busy() ? 'Adding' : 'Add' }}</button>
-        <button type="button" class="btn btn-ghost" (click)="more()">Another person</button>
+        <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ busy() ? 'Adding' : 'Add teammates' }}</button>
+        <button type="button" class="btn btn-ghost" (click)="more()">Add another</button>
       </div>
     </form>
   `,

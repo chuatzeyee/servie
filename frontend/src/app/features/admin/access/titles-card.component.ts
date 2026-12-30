@@ -78,7 +78,7 @@ export class TitlesCardComponent {
 
   protected act(key: string, title: JobTitle, index: number): void {
     if (key !== 'delete') return void this.move(title, index, index + (key === 'up' ? -1 : 1));
-    this.dialog().ask({ title: `Delete ${title.name}?`, body: 'Only a title that nobody holds can be deleted.', action: 'Delete', danger: true, failed: `Could not delete ${title.name}.` }, () => this.store.deleteTitle(title));
+    this.dialog().ask({ title: `Delete ${title.name}?`, body: "You can only delete a title that nobody holds. This can't be undone.", action: 'Delete', danger: true, failed: `Could not delete ${title.name}.` }, () => this.store.deleteTitle(title));
   }
   protected add(): void {
     this.dialog().ask({ title: 'New job title', field: { label: 'Name' }, action: 'Add title', failed: 'Could not add the title.' }, this.store.addTitle);

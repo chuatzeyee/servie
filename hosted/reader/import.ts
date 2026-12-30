@@ -70,7 +70,7 @@ const ending = (name: string) => /\.([^./\\]*)$/.exec(name)?.[1].toLowerCase() ?
 function tableOf(file: Chosen, limits: Limits): Table {
   const kind = ending(file.name);
   if (file.bytes.length > limits.file) throw new Refused(TOO_LARGE, 413);
-  if (kind !== "xlsx" && kind !== "csv") throw new Refused("Please upload an .xlsx or .csv export");
+  if (kind !== "xlsx" && kind !== "csv") throw new Refused("Choose an .xlsx or .csv export");
   return tablesOf(file.bytes, kind as Kind, limits)[0];
 }
 
@@ -116,7 +116,7 @@ function* partsOf(rows: readonly Cell[][], columns: readonly number[], most: num
 export async function importFile(call: Call, file: Chosen, sent: Confirmed = {}, options: Options = {}): Promise<Answer> {
   const { limits = LIMITS, waits = WAITS, progress = () => {} } = options;
   const matched = [sent.system, sent.mapping, sent.date_order, sent.dataset].some((value) => value !== undefined);
-  if (!matched && ending(file.name) !== "xlsx") throw new Refused("Please upload an .xlsx export");
+  if (!matched && ending(file.name) !== "xlsx") throw new Refused("Choose an .xlsx export");
   const tables = matched ? [tableOf(file, limits)] : tablesOf(file.bytes, "raw", limits);
   const described = matched ? describeMatched(tables[0], numberColumn(tables[0], sent.mapping)) : describeAsSent(tables);
   const start: StartIn = {

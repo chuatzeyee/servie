@@ -1,15 +1,16 @@
 <servie-frame [signedIn]="true" (signOut)="signOut()">
   @if (made(); as org) {
-    <section class="card stack" role="status">
+    <section class="card stack enter" role="status">
+      <servie-brand [named]="false" [rings]="true" style="--brand-size: 44px" />
       <h1>{{ org.name }} is registered</h1>
-      <p>You are its administrator. This is its address, for you and everybody you add:</p>
+      <p>You're its administrator. You and your teammates open it at this address:</p>
       <p class="mono strong">{{ before }}{{ org.address }}</p>
     </section>
-    <h2>What next</h2>
+    <h2>What to do next</h2>
     <ul class="card next">
-      <li><a class="row" [href]="hash('/admin?tab=people', org.address)"><span class="strong">Add your people</span><span class="quiet">By e-mail address, up to 50 at a time</span></a></li>
-      <li><a class="row" [href]="hash('/admin?tab=settings', org.address)"><span class="strong">Try it with sample data</span><span class="quiet">At the foot of Settings, where it can be removed again</span></a></li>
-      <li><a class="row" [href]="hash('/', org.address)"><span class="strong">Open Home</span><span class="quiet">It fills once there are tickets and tasks</span></a></li>
+      <li><a class="row" [href]="hash('/admin?tab=people', org.address)"><span class="strong">Add your teammates</span><span class="quiet">By email address, up to 50 at a time</span></a></li>
+      <li><a class="row" [href]="hash('/admin?tab=settings', org.address)"><span class="strong">Try it with sample data</span><span class="quiet">At the bottom of Settings, where you can remove it again</span></a></li>
+      <li><a class="row" [href]="hash('/', org.address)"><span class="strong">Open Home</span><span class="quiet">It fills up once you have tickets and tasks</span></a></li>
     </ul>
   } @else if (store.account()) {
     @if (store.account()!.may_register) {
@@ -30,10 +31,10 @@
             <span id="address-state" class="state" [class.bad]="address().kind === 'refused'" [class.good]="address().kind === 'free'" role="status">
               @switch (address().kind) {
                 @case ('checking') { Checking }
-                @case ('free') { This address is free. It cannot be changed later. }
-                @case ('unknown') { It could not be checked. Registering checks it again. }
+                @case ('free') { This address is free. You can't change it later. }
+                @case ('unknown') { Servie couldn't check this address. It checks again when you register. }
                 @case ('refused') { {{ $any(address()).why }} }
-                @default { It cannot be changed later. }
+                @default { You can't change this later. }
               }
             </span>
           </div>
@@ -47,13 +48,13 @@
 
         <fieldset class="part">
           <legend>Data protection officer</legend>
-          <p class="quiet">Every organisation in Singapore names one. This is whom Servie tells of a breach.</p>
+          <p class="quiet">Every organisation in Singapore names one. Servie tells this person if there is a breach.</p>
           <div class="fg">
             <label for="officer">Name</label>
             <input id="officer" name="officer" class="input" [ngModel]="form().officerName" (ngModelChange)="set({ officerName: $event })" maxlength="100" autocomplete="off" required />
           </div>
           <div class="fg">
-            <label for="officer-email">E-mail address</label>
+            <label for="officer-email">Email address</label>
             <input id="officer-email" name="officer-email" type="email" class="input" [ngModel]="form().officerEmail" (ngModelChange)="set({ officerEmail: $event })" maxlength="254" autocomplete="off" autocapitalize="off" spellcheck="false" required />
           </div>
           <div class="fg">
@@ -79,12 +80,12 @@
     } @else {
       <section class="card stack">
         @if (byInvitation()) {
-          <h1>Registration is by invitation for now</h1>
-          <p>Servie is an early preview and takes a few organisations at a time. <span class="strong">{{ store.account()!.email }}</span> is not on the list yet.</p>
-          <p>To ask for a place, write to <a [href]="'mailto:' + operator.email">{{ operator.email }}</a> with the name of your organisation and this address.
-            Or <a [href]="code" rel="noopener">host the code yourself</a>, which needs no invitation.</p>
+          <h1>For now, you need an invitation to register</h1>
+          <p>Servie is an early preview and takes a few organisations at a time. <span class="strong">{{ store.account()!.email }}</span> isn't on the list yet.</p>
+          <p>To ask for an invitation, email <a [href]="'mailto:' + operator.email">{{ operator.email }}</a> with your organisation's name and this address.
+            You can also <a [href]="code" rel="noopener">host the code yourself</a>, without an invitation.</p>
         } @else {
-          <h1>You cannot register one now</h1>
+          <h1>You can't register an organisation now</h1>
           <p>{{ store.account()!.why_not }}.</p>
         }
         <a class="btn btn-lg" href="#/organisations">Your organisations</a>

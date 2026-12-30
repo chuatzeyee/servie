@@ -20,11 +20,11 @@ interface Words {
       <p>{{ words().text }}</p>
       @if (refusal().kind === 'not-added') {
         <p>
-          @if (email(); as mine) {You are signed in as <span class="strong">{{ mine }}</span>. }Ask whoever looks after Servie there to add
-          this address in Admin, under People. Then try again.
+          @if (email(); as mine) {You're signed in as <span class="strong">{{ mine }}</span>. }Ask an administrator there to add
+          this email address in Admin, under People. Then try again.
         </p>
       }
-      @if (refusal().kind === 'suspended') {<p>Questions go to <a [href]="'mailto:' + operator.email">{{ operator.email }}</a>.</p>}
+      @if (refusal().kind === 'suspended') {<p>If you have questions, email <a [href]="'mailto:' + operator.email">{{ operator.email }}</a>.</p>}
       <div class="acts">
         @if (words().again) {<button type="button" class="btn btn-lg btn-primary" [disabled]="busy()" (click)="again.emit()">{{ busy() ? 'Trying' : 'Try again' }}</button>}
         @if (refusal().kind === 'not-added') {<button type="button" class="btn btn-lg" (click)="otherAccount.emit()">Use another account</button>}
@@ -48,19 +48,19 @@ export class RefusalComponent {
     const refusal = this.refusal();
     switch (refusal.kind) {
       case 'not-added':
-        return { title: 'You have not been added here', text: 'This account is not in the organisation at this address, or there is no such organisation.', again: true };
+        return { title: 'You have not been added here', text: 'Your account isn\'t in the organisation at this address, or there is no organisation here.', again: true };
       case 'inactive':
-        return { title: 'Your access here is switched off', text: 'An administrator of the organisation deactivated it, and can switch it on again.', again: true };
+        return { title: 'Your access here is switched off', text: 'An administrator in your organisation switched it off, and can switch it on again.', again: true };
       case 'suspended':
-        return { title: 'This organisation is suspended', text: 'Nobody can open it at the moment.', again: false };
+        return { title: 'This organisation is suspended', text: 'You and your teammates can\'t open it for now.', again: false };
       case 'paused':
         return {
           title: `Paused until ${refusal.until}`,
-          text: 'Servie has reached what it may use for now, or is being looked after. Nothing can be opened or changed until then. What was saved is kept.',
+          text: 'Servie has reached its usage limit, or is down for maintenance. You can\'t open or change anything until then. What you saved is kept.',
           again: true,
         };
       default:
-        return { title: 'Servie does not answer', text: 'Check your connection. If that is fine, the service has a fault: try again in a few minutes.', again: true };
+        return { title: 'Servie isn\'t answering', text: 'Check your connection. If that\'s fine, the problem is with Servie, so try again in a few minutes.', again: true };
     }
   });
 }

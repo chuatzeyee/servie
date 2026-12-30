@@ -99,7 +99,7 @@ def _can_edit(db: Session, task: Task, user: User) -> bool:
 
 def _require_edit(db: Session, task: Task, user: User) -> None:
     if not _can_edit(db, task, user):
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Not allowed to edit this task")
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You can't edit this task. Ask its owner to share it with you")
 
 
 def _serialize(task: Task, db: Session) -> dict:
@@ -314,7 +314,7 @@ def delete_task(
 ):
     task = _get_task(db, task_id, user)
     if task.owner_id != user.id and not has(db, user, "tasks", Level.manage):
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Only the owner or a manager can delete")
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Only the owner or a manager can delete this task")
     log_action(db, user.id, "delete_task", "task", task.id, {"title": task.title})
     db.delete(task)
     db.commit()
@@ -465,9 +465,9 @@ def add_dependency(
         )
     )
     if existing:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Dependency already exists")
+        raise HTTPException(status.HTTP_409_CONFLICT, "This task already depends on that one")
     if _would_cycle(db, task_id, body.depends_on_id):
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "That would create a dependency loop")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "That would make the tasks wait for each other. Choose another task")
     db.add(TaskDependency(task_id=task_id, depends_on_id=body.depends_on_id))
     log_action(db, user.id, "add_dependency", "task", task_id, {"on": body.depends_on_id})
     db.commit()

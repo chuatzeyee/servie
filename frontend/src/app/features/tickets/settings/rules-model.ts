@@ -101,7 +101,7 @@ export function patternError(pattern: string): string {
     return '';
   } catch (e: unknown) {
     const detail = e instanceof Error ? e.message.replace(/^Invalid regular expression: /, '') : '';
-    return `Not a valid pattern${detail ? `: ${detail}` : '.'}`;
+    return `This pattern does not work${detail ? `: ${detail}` : '.'}`;
   }
 }
 

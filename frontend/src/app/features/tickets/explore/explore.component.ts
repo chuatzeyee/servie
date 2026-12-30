@@ -65,7 +65,7 @@ const reducedMotion = (): boolean => typeof matchMedia === 'function' && matchMe
       <app-explore-filter-chips (keydown.arrowdown)="enterTable($event)" />
       @if (store.view().q) {
         <p class="note enter-fade">
-          <span>Rankings cover the filters, not the search “{{ store.view().q }}”.</span>
+          <span>Rankings follow your filters, not your search for “{{ store.view().q }}”.</span>
           <button type="button" class="link" [attr.aria-expanded]="showRanks()" (click)="showRanks.set(!showRanks())">
             {{ showRanks() ? 'Hide rankings' : 'Show rankings' }}</button>
         </p>
@@ -116,7 +116,7 @@ const reducedMotion = (): boolean => typeof matchMedia === 'function' && matchMe
                   [busy]="store.rowsLoading()" (pageChange)="goTo($event, true)" (limitChange)="setLimit($event)" />
               </footer>
             } @else if (p.total > 0) {
-              <tk-empty-state title="This page is past the end" [text]="'There are ' + fmt(p.total) + ' tickets on fewer pages.'">
+              <tk-empty-state title="Nothing on this page" [text]="'Your ' + fmt(p.total) + ' tickets fit on fewer pages.'">
                 <button type="button" class="btn" (click)="goTo(1)">Go to the first page</button>
               </tk-empty-state>
             } @else if (emptyKind() === 'filters') {
@@ -285,7 +285,7 @@ export class ExploreComponent {
   protected readonly emptyText = computed(() => {
     const through = this.store.dataThrough();
     const noun = DATASET_NOUN[this.store.view().scope];
-    if (!through) return `No ${noun}data has been uploaded yet. Add an export in Settings, Data sources.`;
+    if (!through) return `No ${noun}data yet. Import a file in Settings, Data sources.`;
     const ends = `The latest ${noun}data ends ${formatDay(through)}.`;
     return through < this.store.view().from ? ends : `No ${noun}tickets were recorded in these dates. ${ends}`;
   });

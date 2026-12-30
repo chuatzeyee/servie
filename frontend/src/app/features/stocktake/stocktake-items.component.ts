@@ -43,9 +43,9 @@ type Side = 'missing' | 'sighted';
     </ul>
     @if (!all().length) {
       <p class="nothing" [class.good]="side() === 'missing' && variance().total_expected">
-        @if (!variance().total_expected) {This warehouse holds no assets.}
+        @if (!variance().total_expected) {There are no assets in this warehouse.}
         @else if (side() === 'missing') {Nothing is missing.}
-        @else {Nothing is sighted yet.}
+        @else {Nothing sighted yet.}
       </p>
     }
   `,

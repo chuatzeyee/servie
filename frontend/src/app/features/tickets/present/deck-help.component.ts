@@ -67,7 +67,7 @@ const SHORTCUTS: readonly Shortcut[] = [
       display: inline-grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 999px;
       background: transparent; color: var(--ink-2); cursor: pointer;
     }
-    .close:hover { background: var(--raise); color: var(--ink); }
+    @media (hover: hover) { .close:hover { background: var(--raise); color: var(--ink); } }
     .close:focus-visible { outline: 2px solid var(--duty); outline-offset: 1px; }
     dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2px var(--s5); margin: 0; }
     .row { display: grid; grid-template-columns: 9.5em 1fr; align-items: baseline; gap: var(--s2); padding: 8px 0; border-bottom: 1px solid var(--line); }

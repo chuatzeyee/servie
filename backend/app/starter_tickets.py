@@ -156,7 +156,7 @@ GROUP_RULES: tuple[tuple[str, str], ...] = ()
 TICKET_WORDS: dict[str, str] = {
     "get_help": "raising a ticket with the {team} team",
     "example_article": "KB0000001",
-    "no_answer": "Please raise a ticket with the {team} team.",
+    "no_answer": "Raise a ticket with the {team} team.",
     "scope": "'incident' for {incident}, 'interaction' for {interaction}.",
     "interaction_source": "{interaction}",
     "incident_source": "{incident}",

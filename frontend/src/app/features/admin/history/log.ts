@@ -3,7 +3,7 @@ import { addDays, dayIn, parseIso, toIso } from '../../tickets/state/period';
 import { Entry } from './sentences';
 
 export const KIND_NAMES: Readonly<Record<HistoryKind, string>> = {
-  user: 'People', profile: 'Profiles', override: 'Exceptions', org: 'Organisation', setting: 'Settings', view_as: 'Looking as somebody else',
+  user: 'People', profile: 'Profiles', override: 'Exceptions', org: 'Organisation', setting: 'Settings', view_as: 'Viewing as someone else',
 };
 
 /** An entry with the day and the time that it had where the organisation is. */

@@ -1,6 +1,13 @@
-import { ChangeDetectionStrategy, Component, ElementRef, effect, input, output, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Signal, computed, effect, input, output, viewChild } from '@angular/core';
+import { DIALOG_MOTION } from '../../shared/open-motion';
 
 let nextId = 0;
+
+/** What the dialog asks about, kept when it is no longer `now`: the dialog is still seen for a moment while it closes. */
+export function askedAbout<T>(now: Signal<T | null>): Signal<T | null> {
+  let last: T | null = null;
+  return computed(() => (last = now() ?? last));
+}
 
 /**
  * Modal confirmation on the native <dialog>: focus is trapped by the browser, Esc cancels,
@@ -26,14 +33,12 @@ let nextId = 0;
       </div>
     </dialog>
   `,
-  styles: `
+  styles: [DIALOG_MOTION, `
     dialog {
       width: min(480px, calc(100vw - 32px)); padding: var(--s5); border: 1px solid var(--line-strong);
       border-radius: var(--r3); background: var(--popover); color: var(--ink);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     }
-    dialog[open] { animation: enter-scale var(--dur-2) var(--ease-out) backwards; }
-    dialog[open]::backdrop { animation: enter-fade var(--dur-2) var(--ease-out) backwards; }
     dialog::backdrop { background: rgba(10, 8, 6, 0.6); }
     h2 { font-size: var(--t-h2); font-weight: 600; line-height: 1.3; }
     .body { margin-top: var(--s2); color: var(--ink-2); font-size: var(--t-body); line-height: 1.5; overflow-wrap: anywhere; }
@@ -43,13 +48,12 @@ let nextId = 0;
     @media (max-width: 600px) {
       dialog {
         width: 100%; max-width: 100%; margin: auto 0 0; padding: var(--s5) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom, 0px));
-        border-bottom: 0; border-radius: 20px 20px 0 0;
+        border-bottom: 0; border-radius: 20px 20px 0 0; --away: translateY(100%); --away-o: 1;
       }
-      dialog[open] { animation: sheet-up var(--dur-3) var(--ease-out) backwards; }
       .actions { flex-direction: column-reverse; }
       .actions .btn { width: 100%; }
     }
-  `,
+  `],
 })
 export class ConfirmDialogComponent {
   readonly open = input.required<boolean>();

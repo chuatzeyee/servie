@@ -30,22 +30,22 @@ const ARTICLE: Record<string, Node> = {
 interface Part { import: string; part: number; of: number; dropped: Record<string, number>; articles: unknown[] }
 
 async function read(file: File): Promise<Part> {
-  if (!file.name.toLowerCase().endsWith(".json")) refuse(400, "Please upload the knowledge base's XML export");
+  if (!file.name.toLowerCase().endsWith(".json")) refuse(400, "Choose the XML export of your knowledge base");
   let sent: Record<string, unknown>;
   try {
     sent = JSON.parse(await file.text());
   } catch {
-    refuse(400, "Please upload the knowledge base's XML export");
+    refuse(400, "Choose the XML export of your knowledge base");
   }
-  if (typeof sent !== "object" || sent === null || !Array.isArray(sent.articles) || sent.articles.length > MOST_ARTICLES) refuse(422, "This part of the import cannot be read");
+  if (typeof sent !== "object" || sent === null || !Array.isArray(sent.articles) || sent.articles.length > MOST_ARTICLES) refuse(422, "Part of this import can't be read. Import the file again");
   const { articles, ...rest } = sent;
   const about = readFields(PART, rest, ["file"], { forbid: true });
   const each = (articles as unknown[]).map((article) => typeof article === "object" && article !== null && !Array.isArray(article)
     ? readFields(ARTICLE, article as Record<string, unknown>, ["file"], { forbid: true })
     : { value: null, faults: [1] });
-  if (about.faults.length || each.some(({ faults }) => faults.length)) refuse(422, "This part of the import cannot be read");
+  if (about.faults.length || each.some(({ faults }) => faults.length)) refuse(422, "Part of this import can't be read. Import the file again");
   const part = about.value as Omit<Part, "articles">;
-  if (part.part > part.of) refuse(422, "This part of the import cannot be read");
+  if (part.part > part.of) refuse(422, "Part of this import can't be read. Import the file again");
   return { ...part, articles: each.map(({ value }) => value) };
 }
 

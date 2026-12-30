@@ -96,7 +96,7 @@ def test_a_quoted_line_break_stays_inside_its_cell():
     ("t.csv", b"MZ\x90\x00\x03\x00", "not a text file"),
     ("t.xlsx", b"MZ\x90\x00\x03\x00", "Could not read this file as xlsx"),
     ("t.xlsx", _csv(["Ticket"], ["1"]), "Could not read this file as xlsx"),
-    ("t.exe", b"MZ", "Please upload an .xlsx or .csv export"),
+    ("t.exe", b"MZ", "Choose an .xlsx or .csv export"),
     ("t.csv", b"Ticket,Subject\n1,\x81\n", "UTF-8"),
     ("t.csv", b"", "empty"),
     ("t.csv", b'Ticket,Subject\n1,"never closed\n2,b\n', "row 2"),
@@ -446,7 +446,7 @@ def test_a_number_too_long_to_keep_and_a_file_with_no_tickets_are_refused(client
     two = {"number": "Ticket", "description": "Subject"}
     assert "ticket number" in _send(client, manager_headers, long, mapping=two).text
     none = _send(client, manager_headers, _csv(["Ticket", "Subject"], ["", "a"]), mapping=two)
-    assert none.status_code == 422 and "No tickets" in none.text
+    assert none.status_code == 422 and "No row in this file has a ticket number" in none.text
 
 
 def test_inspect_refuses_an_unknown_system(client, manager_headers):

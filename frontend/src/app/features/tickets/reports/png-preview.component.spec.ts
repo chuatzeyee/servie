@@ -93,7 +93,7 @@ describe('PngPreviewComponent', () => {
     copy.click();
     await settle();
     fixture.detectChanges();
-    expect(text(el.querySelector('[role="status"]'))).toBe('Copy is not supported here. Use Download');
+    expect(text(el.querySelector('[role="status"]'))).toBe("This browser can't copy the image. Use Download");
   });
 
   it('shows a retryable error instead of an image', () => {

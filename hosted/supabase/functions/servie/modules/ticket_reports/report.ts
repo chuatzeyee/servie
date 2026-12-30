@@ -31,7 +31,7 @@ export async function readQuery(db: Db, q: { date_from: string; date_to: string;
     return { span: [from, to], teams, label };
   }
   const known = Object.values(await datasetBounds(db)).filter((b) => b.first);
-  if (!known.length) refuse(404, "No ticket data uploaded yet");
+  if (!known.length) refuse(404, "No tickets yet. Import an export from your ticket system first");
   const first = known.map((b) => b.first!).sort()[0], last = known.map((b) => b.last!).sort().at(-1)!;
   if (to) return { span: [first < to ? first : to, to], teams, label };
   return { span: from ? [from, last > from ? last : from] : [first, last], teams, label };
@@ -80,6 +80,6 @@ export async function readReport(db: Db, q: ReportQuery): Promise<Report> {
 /** For what cannot be made of nothing: the picture and the e-mail. */
 export async function readTickets(db: Db, q: ReportQuery): Promise<Report> {
   const report = await readReport(db, q);
-  if (!report.total) refuse(404, "No tickets in this period for the selected teams");
+  if (!report.total) refuse(404, "No tickets in this period for the selected teams. Choose another period or more teams");
   return report;
 }

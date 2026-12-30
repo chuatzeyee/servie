@@ -65,7 +65,7 @@ const nextKey = () => `t${Date.now().toString(36)}${(keys++).toString(36)}`;
     @if (!turns().length) {
       <section class="welcome">
         <div class="mark" aria-hidden="true"><ng-icon name="lucideLifeBuoy" size="26" /></div>
-        <h2>What can we help you with?</h2>
+        <h2>What do you need help with?</h2>
         <p>Describe the problem in your own words. Answers come from the {{ org.profile().short_name }} knowledge base, with a link to every article used.</p>
         <div class="topics">
           @for (t of topics; track t.label) {
@@ -108,7 +108,7 @@ const nextKey = () => `t${Date.now().toString(36)}${(keys++).toString(36)}`;
       </form>
       <p class="fine">
         @if (draft().length > maxChars - 200) {<span class="count">{{ draft().length }} of {{ maxChars }}</span>}
-        IT help can be wrong: check the linked article before changing settings. Shift+Enter for a new line.
+        IT help can be wrong, so check the linked article before you change any settings. Press Shift+Enter for a new line.
       </p>
     </div>
     </div>
@@ -313,7 +313,7 @@ export class AskComponent implements OnInit {
     if (!this.busy()) return;
     this.stream?.unsubscribe();
     const live = this.turns().find((t) => t.phase === 'searching' || t.phase === 'writing');
-    if (live) this.finish(live.key, live.content ? { phase: 'stopped' } : { phase: 'error', error: 'Stopped before an answer.' });
+    if (live) this.finish(live.key, live.content ? { phase: 'stopped' } : { phase: 'error', error: 'You stopped before the answer came.' });
   }
 
   protected retry(turn: Turn): void {
@@ -340,7 +340,7 @@ export class AskComponent implements OnInit {
       this.copied.set(turn.key);
       setTimeout(() => this.copied() === turn.key && this.copied.set(null), 1800);
     } catch {
-      this.announce.set('Copying is blocked in this browser.');
+      this.announce.set('Your browser blocked copying. Select the answer and copy it yourself.');
     }
   }
 
@@ -365,7 +365,7 @@ export class AskComponent implements OnInit {
     const tried = turn.matched && articles.length ? `\nArticles suggested by IT help: ${articles.join(', ')}` : '';
     try {
       await navigator.clipboard.writeText(`${question}${tried}`);
-      this.announce.set('Your question is copied: paste it into the ticket description.');
+      this.announce.set('Your question is copied. Paste it into the ticket description.');
     } catch {
       this.announce.set('');
     }
@@ -444,7 +444,7 @@ function restore(): Turn[] {
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORE_KEY) ?? '[]') as Turn[];
     // an answer still streaming when the page was left cannot resume
-    return saved.map((t) => (t.phase === 'searching' || t.phase === 'writing' ? { ...t, phase: t.content ? 'stopped' : 'error', error: 'Interrupted. Ask again.' } : t));
+    return saved.map((t) => (t.phase === 'searching' || t.phase === 'writing' ? { ...t, phase: t.content ? 'stopped' : 'error', error: 'The answer was interrupted. Ask again.' } : t));
   } catch {
     return [];
   }
@@ -461,7 +461,7 @@ function persist(turns: Turn[]): void {
 function message(e: unknown): string {
   if (e instanceof HttpErrorResponse) {
     if (e.status === 429) return 'Too many questions in a minute. Wait a moment and try again.';
-    if (e.status === 0) return `Cannot reach ${BRAND}. Check your connection and try again.`;
+    if (e.status === 0) return `Can't reach ${BRAND}. Check your connection and try again.`;
   }
-  return 'The answer did not come through. Try again.';
+  return "The answer didn't come through. Try again.";
 }

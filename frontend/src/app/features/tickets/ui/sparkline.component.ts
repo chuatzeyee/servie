@@ -49,11 +49,11 @@ interface SparkGeometry {
     .line, .area { transition: d var(--dur-3) var(--ease-out); }
     .end { transition: cx var(--dur-3) var(--ease-out), cy var(--dur-3) var(--ease-out); }
     @media (prefers-reduced-motion: no-preference) {
-      .reveal { transform-box: fill-box; transform-origin: left center; animation: reveal var(--dur-4) var(--ease-out) both; }
+      .reveal { transform-box: fill-box; transform-origin: left center; animation: reveal var(--dur-3) var(--ease-out) both; }
       .end { transform-box: fill-box; transform-origin: center; animation: pop var(--dur-2) var(--ease-out) var(--dur-3) both; }
     }
     @keyframes reveal { from { transform: scaleX(0); } }
-    @keyframes pop { from { transform: scale(0); } }
+    @keyframes pop { from { opacity: 0; transform: scale(0.6); } }
     .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
     .area { fill-opacity: 0.1; stroke: none; }
     circle { stroke: var(--card, #1b1815); stroke-width: 2; }

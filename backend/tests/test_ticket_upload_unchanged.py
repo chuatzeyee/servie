@@ -105,10 +105,10 @@ def test_a_survey_export_is_still_read_as_one(client, db_session, manager_header
 
 
 @pytest.mark.parametrize("name, body, why", [
-    ("a.csv", b"Number,Description\nINC001,VPN\n", "Please upload an .xlsx export"),
+    ("a.csv", b"Number,Description\nINC001,VPN\n", "Choose an .xlsx export"),
     ("a.xlsx", b"MZ\x00", "Could not read this file as xlsx"),
     ("a.xlsx", _xlsx([["Ticket ID", "Subject"], ["1", "VPN"]]),
-     "Missing expected columns (need at least Number and Description/Short description)"),
+     "This file needs the column Number, and Description or Short description. Export it again with both"),
 ])
 def test_what_was_refused_still_is(client, manager_headers, name, body, why):
     resp = upload(client, manager_headers, name, body)

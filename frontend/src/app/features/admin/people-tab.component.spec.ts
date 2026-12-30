@@ -190,13 +190,13 @@ describe('PeopleTabComponent', () => {
   });
 
   it('re-activates without sending a profile, so they keep their own', async () => {
-    await choose('Erin', 'Re-activate');
+    await choose('Erin', 'Reactivate');
     expect(postSpy).toHaveBeenCalledWith('/users/30/approve', {});
   });
 
   it('offers each person what can be done to them, and nothing dangerous to yourself', () => {
     expect(itemsFor('Alice')).toEqual(['Edit details', 'Select', 'View as this person', 'Reset password', 'Deactivate', 'Delete']);
-    expect(itemsFor('Erin')).toEqual(['Edit details', 'Re-activate', 'Delete']);
+    expect(itemsFor('Erin')).toEqual(['Edit details', 'Reactivate', 'Delete']);
     expect(itemsFor('Me')).toEqual(['Edit details']);
     expect(row('Me').querySelector('.profile-sel, input[type=checkbox]')).toBeNull();
   });

@@ -20,7 +20,7 @@ export const agenda: Routes = {
       if (!task || await tasksHidden(db, user)) refuse(404, "Task not found");
       title ||= task.title;
     }
-    if (!title) refuse(400, "Item needs a title or a task");
+    if (!title) refuse(400, "Enter a title or choose a task");
     await db.run(sql`insert into huddle_items (huddle_id, position, source, task_id, title, notes)
       select ${huddle.id}, count(*), ${body.source}, ${body.task_id}, ${title}, ${body.notes} from huddle_items where huddle_id = ${huddle.id}`);
     return ok(await huddleOut(db, huddle.id, user));

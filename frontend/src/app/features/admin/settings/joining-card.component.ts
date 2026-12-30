@@ -19,7 +19,7 @@ export const readDomains = (text: string): string[] => text.split(/[\s,;]+/).map
   template: `
     @let s = draft.shown();
     <section class="card panel">
-      <header class="panel-head"><div><h2 tabindex="-1">{{ hosted ? 'New people' : 'Accounts' }}</h2><p class="sub">{{ hosted ? 'What somebody may do when they are added.' : 'Who may join, and how long they stay signed in.' }}</p></div></header>
+      <header class="panel-head"><div><h2 tabindex="-1">{{ hosted ? 'New people' : 'Accounts' }}</h2><p class="sub">{{ hosted ? 'What your teammates can do when you first add them.' : 'Who may join, and how long they stay signed in.' }}</p></div></header>
 
       @if (!hosted) {
         <div class="field">
@@ -58,7 +58,7 @@ export const readDomains = (text: string): string[] => text.split(/[\s,;]+/).map
       <div class="field">
         <div class="field-l">
           <label for="default-profile-sel">Default profile</label>
-          <span class="help" id="profile-help">What a new person may open and change until somebody gives them another profile.</span>
+          <span class="help" id="profile-help">What new people can open and change until you give them another profile.</span>
         </div>
         <div class="ctl">
           <select id="default-profile-sel" class="input default-profile-sel" aria-describedby="profile-help" (change)="draft.set({ default_profile_id: +$any($event.target).value })">

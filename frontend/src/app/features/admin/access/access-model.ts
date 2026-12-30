@@ -50,8 +50,8 @@ const ABOUT: Partial<Record<string, string>> = {
   stocktake: 'Counting what is really there.',
   huddles: 'Meetings, their agenda and slides.',
   leave: 'Who is away, and when.',
-  requests: 'What other people ask the team for.',
-  admin: 'These pages. Only Manage opens them.',
+  requests: 'What other people ask your team for.',
+  admin: 'These pages. People need Manage to open them.',
 };
 
 const GROUPS = ['Everyday', 'Plan', 'Assets', 'Team', 'Admin', 'Other'] as const;

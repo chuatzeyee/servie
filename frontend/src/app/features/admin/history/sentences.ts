@@ -37,14 +37,14 @@ export interface Entry {
   readonly note: string;
 }
 
-export const GONE = 'Somebody since deleted';
+export const GONE = 'Someone since deleted';
 
 type Values = Readonly<Record<string, unknown>>;
 type Told = Pick<Entry, 'what'> & Partial<Pick<Entry, 'changes' | 'note'>>;
 
 const LEVELS: Record<AccessLevel, string> = { hidden: 'No access', view: 'Can view', edit: 'Can edit', manage: 'Can manage' };
 const SCOPES: Record<AccessScope, string> = { own: 'only their own', roles: 'their roles', teams: 'their teams', everyone: 'everyone' };
-const STATUSES: Record<string, string> = { pending: 'Waiting for approval', active: 'Active', disabled: 'Switched off' };
+const STATUSES: Record<string, string> = { pending: 'Waiting for approval', active: 'Active', disabled: 'Deactivated' };
 const THINGS: Record<string, string> = { title: 'job title', category: 'task category' };
 const FIELDS: Record<string, string> = {
   name: 'Name', full_name: 'Name', title: 'Title', job_title_id: 'Job title', profile_id: 'Profile', status: 'Account', leader_id: 'Leader', lead_id: 'Lead',
@@ -133,14 +133,14 @@ class Teller {
       case 'set_role': return { what: `changed ${name}'s role`, changes: this.changes() };
       case 'update_user': {
         const fields = (Array.isArray(this.detail['fields']) ? this.detail['fields'] : []).map((f) => small(FIELDS[String(f)] ?? spaced(String(f))));
-        return { what: `changed ${own ? 'their own' : `${name}'s`} ${listed([...new Set(fields)]) || 'details'}`, note: 'The values before and after are not recorded for this.' };
+        return { what: `changed ${own ? 'their own' : `${name}'s`} ${listed([...new Set(fields)]) || 'details'}`, note: "The old and new values aren't recorded for this." };
       }
       case 'reset_password': return { what: `gave ${name} a new temporary password` };
       case 'change_password': return { what: 'changed their own password' };
       case 'delete_user': return { what: `deleted ${typeof this.detail['name'] === 'string' ? this.detail['name'] : name}'s account` };
-      case 'disable_user': return { what: `switched off ${name}'s account` };
-      case 'view_as_start': return { what: `began looking at the app as ${name}` };
-      case 'view_as_end': return { what: `stopped looking at the app as ${name}` };
+      case 'disable_user': return { what: `deactivated ${name}'s account` };
+      case 'view_as_start': return { what: `started viewing the app as ${name}` };
+      case 'view_as_end': return { what: `stopped viewing the app as ${name}` };
       case 'user_set_profile': {
         const [from, to] = [this.before['profile_id'], this.after['profile_id']];
         const what = same(from, to) ? `kept ${name}'s profile, ${this.profile(to)}`
@@ -155,7 +155,7 @@ class Teller {
   private approved(name: string): Told {
     const as = this.after['profile_id'] == null ? '' : ` as ${this.profile(this.after['profile_id'])}`;
     const again = this.before['status'] === 'disabled';
-    return { what: again ? `switched ${name}'s account on again${as}` : `let ${name} in${as}`, changes: this.changes() };
+    return { what: again ? `reactivated ${name}'s account${as}` : `let ${name} in${as}`, changes: this.changes() };
   }
 
   private exceptions(name: string): Told {
@@ -163,7 +163,7 @@ class Teller {
     const changes = keys.map((key) => ({ field: this.module(key), before: this.grant(this.before[key]), after: this.grant(this.after[key]) }));
     const where = listed(changes.map((c) => c.field));
     if (!keys.length) return { what: `saved ${name}'s exceptions, with no change` };
-    if (keys.every((key) => !(key in this.after))) return { what: `took away ${name}'s ${keys.length === 1 ? 'exception' : 'exceptions'} for ${where}`, changes };
+    if (keys.every((key) => !(key in this.after))) return { what: `removed ${name}'s ${keys.length === 1 ? 'exception' : 'exceptions'} for ${where}`, changes };
     if (keys.every((key) => !(key in this.before))) return { what: `made ${keys.length === 1 ? 'an exception' : 'exceptions'} for ${name} in ${where}`, changes };
     return { what: `changed ${name}'s exceptions for ${where}`, changes };
   }
@@ -228,7 +228,7 @@ class Teller {
     const title = (id: unknown): string => this.names.titles.get(Number(id)) ?? 'one since deleted';
     const places = Object.entries(this.before).sort(([, a], [, b]) => Number(a) - Number(b)).map(([id]) => title(id));
     const now = Object.entries(this.after).sort(([a], [b]) => Number(a) - Number(b)).map(([, id]) => title(id));
-    return { what: 'put the job titles in another order', changes: [{ field: 'Order', before: places.join(', ') || null, after: now.join(', ') || null }] };
+    return { what: 'reordered the job titles', changes: [{ field: 'Order', before: places.join(', ') || null, after: now.join(', ') || null }] };
   }
 
   // ---------- settings ----------

@@ -44,7 +44,7 @@ function placeAfter({ key }: Exported, after: string): Sql {
 }
 
 export async function exportPart(db: Db, user: Member, caller: Caller | ViewAs, table: string, after: string | null): Promise<Response> {
-  if ("target" in caller) refuse(403, "An export cannot be made while viewing as somebody else");
+  if ("target" in caller) refuse(403, "You can't export while viewing as someone else");
   if (!Object.hasOwn(EXPORTED, table)) refuse(404, "There is no such table");
   const started = await db.value(sql`select 1 from audit_logs where actor_id = ${user.id} and action = ${STARTED} and at > now() - interval '1 day' limit 1`);
   if (started === undefined) refuse(409, "Start an export first");

@@ -17,12 +17,12 @@ const FIELDS: readonly LineField[] = [
   {
     key: 'org_name', label: 'Organisation name', max: 120,
     help: HOSTED
-      ? 'On the page where people sign in to it, and in your list of organisations.'
+      ? 'Shown on the page where people sign in, and in your list of organisations.'
       : 'Read out with the logo on the sign-in page, and told to the AI when it is asked about tickets.',
   },
   { key: 'short_name', label: 'IT team name', max: 40, help: 'What your team is called in the ticket pages, the request form and the weekly email.' },
-  { key: 'division', label: 'Division', max: 80, placeholder: 'None', help: 'Whose staff may send requests. The request form begins with it; leave it empty to say nothing.' },
-  { key: 'banner', label: 'Banner', max: 80, placeholder: 'None', help: 'One line across the top of every page, also before signing in. For a notice such as "Internal use only".' },
+  { key: 'division', label: 'Division', max: 80, placeholder: 'None', help: 'The request form opens by saying it is for staff of this division. Leave it empty and the form names no division.' },
+  { key: 'banner', label: 'Banner', max: 80, placeholder: 'None', help: 'A line across the top of every page, even before people sign in. Use it for a notice such as "Internal use only".' },
 ];
 
 /** Settings, Organisation: the logo, which is saved at once, the names, and a picture of both in the app. */
@@ -35,7 +35,7 @@ const FIELDS: readonly LineField[] = [
   template: `
     <section class="card panel" aria-labelledby="org-h">
       <header class="panel-head">
-        <div><h2 id="org-h" tabindex="-1">Organisation</h2><p class="sub">Who this {{ brand }} belongs to.</p></div>
+        <div><h2 id="org-h" tabindex="-1">Organisation</h2><p class="sub">How your organisation appears in {{ brand }}.</p></div>
       </header>
 
       <div class="identity">
@@ -44,7 +44,7 @@ const FIELDS: readonly LineField[] = [
         </div>
         <div class="about">
           <h3>Logo</h3>
-          <p class="help">PNG, JPEG or WebP. It is shown at the top of the menu, on the sign-in page and on the request form, and is saved as soon as you choose it.</p>
+          <p class="help">A PNG, JPEG or WebP file. People see it at the top of the menu, on the sign-in page and on the request form. It's saved as soon as you choose it.</p>
           <span class="logo">
             <input #file id="org-logo" type="file" hidden aria-label="Logo" accept="image/png,image/jpeg,image/webp" (change)="saveLogo($event)" />
             <button type="button" class="btn" [disabled]="logoBusy()" (click)="file.click()">{{ hasLogo() ? 'Replace' : 'Upload' }}</button>

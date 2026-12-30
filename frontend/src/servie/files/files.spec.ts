@@ -51,14 +51,14 @@ describe('files that are read in the browser', () => {
     expect(worker.terminate).toHaveBeenCalledTimes(1);
 
     const refused = refusedWith(readKnowledge(worker, FILE, '2026-12-28'));
-    worker.say({ problem: 'File too large (30 MB max)' });
-    expect(await refused).toEqual([400, 'File too large (30 MB max)']);
+    worker.say({ problem: 'This file is over 30 MB. Export fewer articles and try again' });
+    expect(await refused).toEqual([400, 'This file is over 30 MB. Export fewer articles and try again']);
   });
 
   it('ends a worker that breaks, and says so', async () => {
     const reading = refusedWith(readKnowledge(worker, FILE, '2026-12-28'));
     worker.onerror!.call(worker as unknown as AbstractWorker & Worker, new ErrorEvent('error'));
-    expect((await reading)[1]).toContain('could not be read');
+    expect((await reading)[1]).toContain('Servie couldn\'t read this file.');
     expect(worker.terminate).toHaveBeenCalled();
   });
 
@@ -110,7 +110,7 @@ describe('files that are read in the browser', () => {
 
   it('gives a refusal of the ticket reader as the server\'s', async () => {
     const reading = refusedWith(readTickets(worker, client, { do: 'inspect', file: FILE, system: 'other' }));
-    worker.say({ done: { status: 400, body: { detail: 'Please upload an .xlsx or .csv export' } } });
-    expect(await reading).toEqual([400, 'Please upload an .xlsx or .csv export']);
+    worker.say({ done: { status: 400, body: { detail: 'Choose an .xlsx or .csv export' } } });
+    expect(await reading).toEqual([400, 'Choose an .xlsx or .csv export']);
   });
 });

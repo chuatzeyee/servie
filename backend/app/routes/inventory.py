@@ -80,7 +80,7 @@ def _get_asset(db: Session, asset_id: int) -> Asset:
 
 def _check_room_name(db: Session, name: str) -> None:
     if db.scalar(select(Warehouse).where(Warehouse.name == name)):
-        raise HTTPException(status.HTTP_409_CONFLICT, "Warehouse name already exists")
+        raise HTTPException(status.HTTP_409_CONFLICT, "Another warehouse has this name. Choose another name")
 
 
 @router.get("/warehouses")
@@ -161,7 +161,7 @@ def create_template(
     body: TemplateIn, user: User = Depends(inventory_manage), db: Session = Depends(get_db)
 ):
     if db.scalar(select(AssetTemplate).where(AssetTemplate.name == body.name)):
-        raise HTTPException(status.HTTP_409_CONFLICT, "Template name already exists")
+        raise HTTPException(status.HTTP_409_CONFLICT, "Another template has this name. Choose another name")
     tpl = AssetTemplate(**body.model_dump())
     db.add(tpl)
     db.flush()
@@ -184,7 +184,7 @@ def update_template(
     if body.name != tpl.name and db.scalar(
         select(AssetTemplate).where(AssetTemplate.name == body.name)
     ):
-        raise HTTPException(status.HTTP_409_CONFLICT, "Template name already exists")
+        raise HTTPException(status.HTTP_409_CONFLICT, "Another template has this name. Choose another name")
     network_changed = body.network != tpl.network
     for field, value in body.model_dump().items():
         setattr(tpl, field, value)
@@ -205,7 +205,7 @@ def delete_template(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Template not found")
     in_use = db.scalar(select(Asset.id).where(Asset.template_id == template_id).limit(1))
     if in_use:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Template is in use by assets")
+        raise HTTPException(status.HTTP_409_CONFLICT, "Some assets still use this template. Give them another one first")
     log_action(db, user.id, "delete_template", "template", tpl.id, {"name": tpl.name})
     db.delete(tpl)
     db.commit()
@@ -259,7 +259,7 @@ def scan_lookup(code: str, user: User = Depends(inventory_view), db: Session = D
     namespaces resolves deterministically."""
     code = code.strip()
     if not code:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Empty code")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Enter a code")
     for column in (Asset.barcode, Asset.rfid_tag, Asset.inventory_number):
         asset = db.scalar(
             select(Asset).where(column == code).options(selectinload(Asset.warehouse))
@@ -305,7 +305,7 @@ def create_asset(
     body: AssetIn, user: User = Depends(inventory_manage), db: Session = Depends(get_db)
 ):
     if db.scalar(select(Asset).where(Asset.inventory_number == body.inventory_number.strip())):
-        raise HTTPException(status.HTTP_409_CONFLICT, "Inventory number already exists")
+        raise HTTPException(status.HTTP_409_CONFLICT, "This inventory number is already used")
     if db.get(Warehouse, body.warehouse_id) is None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Unknown warehouse")
     data = body.model_dump()
@@ -337,13 +337,13 @@ def batch_from_template(
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Unknown warehouse")
     numbers = [n.strip() for n in body.inventory_numbers if n.strip()]
     if not numbers:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "No valid inventory numbers in batch")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Enter at least one inventory number")
     if len(set(numbers)) != len(numbers):
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Duplicate inventory numbers in batch")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "An inventory number is in the list twice. Remove one and try again")
     existing = db.scalars(select(Asset.inventory_number).where(Asset.inventory_number.in_(numbers))).all()
     if existing:
         raise HTTPException(
-            status.HTTP_409_CONFLICT, f"Inventory numbers already exist: {', '.join(existing)}"
+            status.HTTP_409_CONFLICT, f"These inventory numbers are already used: {', '.join(existing)}"
         )
     created = []
     for num in numbers:
@@ -389,7 +389,7 @@ def update_asset(
     new_num = changes.get("inventory_number")
     if new_num and new_num != asset.inventory_number:
         if db.scalar(select(Asset).where(Asset.inventory_number == new_num)):
-            raise HTTPException(status.HTTP_409_CONFLICT, "Inventory number already exists")
+            raise HTTPException(status.HTTP_409_CONFLICT, "This inventory number is already used")
     if "warehouse_id" in changes and db.get(Warehouse, changes["warehouse_id"]) is None:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Unknown warehouse")
     network_changed = changes.get("network", asset.network) != asset.network
@@ -450,7 +450,7 @@ def set_stage(
         if body.stage not in ALLOWED_TRANSITIONS[asset.stage]:
             raise HTTPException(
                 status.HTTP_400_BAD_REQUEST,
-                f"Invalid transition {asset.stage.value} -> {body.stage.value}",
+                f"This asset can't go from {asset.stage.value} to {body.stage.value}",
             )
         log_action(
             db, user.id, "stage_change", "asset", asset.id,
@@ -475,7 +475,7 @@ def delete_asset(
     if loan:
         raise HTTPException(
             status.HTTP_409_CONFLICT,
-            f"Asset has {mid_sentence(get_profile().storage_item)} loan history. Archive it instead of deleting",
+            f"This asset has {mid_sentence(get_profile().storage_item)} loans in its history. Archive it instead",
         )
     log_action(
         db, user.id, "delete_asset", "asset", asset.id,

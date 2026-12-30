@@ -68,7 +68,7 @@ import { TeamsStore } from './teams.store';
       } @empty {
         <div class="empty">
           <strong>No roles in this team yet</strong>
-          <p>A role is a part of the team's work, with one person who leads it and the people who do it.</p>
+          <p>A role is part of the team's work, with one person who leads it and the people who do it.</p>
         </div>
       }
     </section>
@@ -153,14 +153,14 @@ export class TeamCardComponent {
   protected deleteTeam(): void {
     const team = this.team();
     this.dialog().ask(
-      { title: `Delete ${team.name}?`, body: 'Its roles have to be deleted first. This cannot be undone.', action: 'Delete', danger: true, failed: `Could not delete ${team.name}. Delete its roles first.` },
+      { title: `Delete ${team.name}?`, body: "You need to delete its roles first. This can't be undone.", action: 'Delete', danger: true, failed: `Could not delete ${team.name}. Delete its roles first.` },
       () => this.store.deleteTeam(team),
     );
   }
   protected deleteRole(role: OrgRole): void {
     const n = role.member_ids.length;
     this.dialog().ask(
-      { title: `Delete ${role.name}?`, body: `${n ? `${countOf(n, 'person leaves', 'people leave')} it, but stay in the app. ` : ''}This cannot be undone.`, action: 'Delete', danger: true, failed: `Could not delete ${role.name}.` },
+      { title: `Delete ${role.name}?`, body: `${n ? `${countOf(n, 'person leaves', 'people leave')} it, but stay in the app. ` : ''}This can't be undone.`, action: 'Delete', danger: true, failed: `Could not delete ${role.name}.` },
       () => this.store.deleteRole(role),
     );
   }

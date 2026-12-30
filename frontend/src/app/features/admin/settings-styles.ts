@@ -47,7 +47,7 @@ export const SECTION_STYLES = `
   .bad { margin: 6px 0 0; color: var(--danger); font-size: 14px; line-height: 1.45; }
   .input[aria-invalid='true'] { border-color: var(--danger); }
   .quiet { min-height: 32px; margin: 2px 0 -6px; padding: 0; border: 0; background: none; color: var(--duty); font: inherit; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; }
-  .quiet:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (hover: hover) { .quiet:hover { text-decoration: underline; text-underline-offset: 3px; } }
   .quiet:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
   .sw { position: relative; flex: none; appearance: none; width: 44px; height: 26px; margin: 0; border: 1px solid var(--line-field, var(--line-strong)); border-radius: 999px; background: var(--well); cursor: pointer; transition: background-color var(--dur-1) var(--ease-out); }
   .sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink-3); transition: transform var(--dur-2) var(--ease-key), background-color var(--dur-1); }

@@ -35,14 +35,14 @@ const SAMPLES = 3;
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header>
-      <h3 #heading tabindex="-1">Match the columns</h3>
+      <h3 #heading tabindex="-1">Check the columns</h3>
       <p class="file"><span class="name">{{ fileName() }}</span><span class="rows">{{ fmt(preview().rows) }} rows</span></p>
-      @if (preview().remembered) {<p class="note">Same match as last time</p>}
+      @if (preview().remembered) {<p class="note">Matched the same way as last time</p>}
     </header>
 
     <div class="fields">
       <div class="field">
-        <label for="match-dataset">Dataset</label>
+        <label for="match-dataset">Import as</label>
         <select id="match-dataset" class="input" [disabled]="busy()" (change)="setDataset($event)">
           @for (d of datasets; track d) {<option [value]="d" [selected]="d === dataset()">{{ datasetLabel[d] }}</option>}
         </select>
@@ -81,8 +81,9 @@ const SAMPLES = 3;
     </dl>
 
     @if (error()) {<p class="error" role="alert">{{ error() }}</p>}
-    <div class="actions">
-      <button type="button" class="btn btn-primary go" [disabled]="!ready() || busy()" (click)="confirm()">{{ busy() ? 'Importing...' : 'Import' }}</button>
+    <ng-content />
+    <div class="actions" [hidden]="sending()">
+      <button type="button" class="btn btn-primary go" [disabled]="!ready() || busy()" (click)="confirm()">{{ busy() ? 'Importing...' : 'Import tickets' }}</button>
       <button type="button" class="btn btn-ghost" [disabled]="busy()" (click)="cancelled.emit()">Cancel</button>
     </div>
   `,
@@ -115,6 +116,7 @@ const SAMPLES = 3;
     dd { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
     .error { color: var(--danger); font-size: var(--t-small); }
     .actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+    .actions[hidden] { display: none; }
     @container match (max-width: 620px) {
       .field { grid-template-columns: minmax(0, 1fr); padding: var(--s3); }
       .req { display: inline; margin-left: var(--s2); }
@@ -126,6 +128,8 @@ export class ColumnMatchComponent implements AfterViewInit {
   readonly preview = input.required<ImportPreview>();
   readonly busy = input(false);
   readonly error = input('');
+  /** The rows are on their way: what is put into this element says how far, in the place of the buttons. */
+  readonly sending = input(false);
   readonly confirmed = output<ImportMatch>();
   readonly cancelled = output<void>();
 
@@ -180,7 +184,7 @@ export class ColumnMatchComponent implements AfterViewInit {
     const mixed = day > 0 && month > 0;
     if (mixed && !this.answer()) return `${plural(day, 'date')} ${day === 1 ? 'is' : 'are'} day first and ${fmtInt(month)} ${month === 1 ? 'is' : 'are'} month first`;
     const lost = unreadable + (mixed ? (this.answer() === 'dmy' ? month : day) : 0);
-    return lost ? `${plural(lost, 'date')} cannot be read and will be left empty` : '';
+    return lost ? `${plural(lost, 'date')} can't be read and will be left empty` : '';
   });
   protected readonly ready = computed(() =>
     FIELDS.every((f) => !f.required || this.mapping()[f.key]) && (this.order() !== 'ambiguous' || !!this.answer()),

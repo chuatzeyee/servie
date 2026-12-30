@@ -45,7 +45,7 @@ export const routes: Routes = {
   /** The asset that a scanned code is on: its barcode counts first, then its tag, then its number. */
   "GET /api/inventory/scan/{code:path}": async ({ db, path }) => {
     const code = strip(path["code"]);
-    if (!code) refuse(400, "Empty code");
+    if (!code) refuse(400, "Enter a code");
     const id = await db.value<number>(sql`select id from (
         select 1 as place, id from assets where barcode = ${code} union all
         select 2, id from assets where rfid_tag = ${code} union all
@@ -69,7 +69,7 @@ export const routes: Routes = {
     const { id, stage } = await lockedAsset(db, path.asset_id);
     if (body.override) {
       if (!atLeast(access.inventory, "manage")) refuse(403, "Only managers can override stages");
-    } else if (!NEXT[stage].includes(body.stage)) refuse(400, `Invalid transition ${stage} -> ${body.stage}`);
+    } else if (!NEXT[stage].includes(body.stage)) refuse(400, `This asset can't go from ${stage} to ${body.stage}`);
     await logAction(db, user.id, body.override ? "stage_override" : "stage_change", "asset", id, { from: stage, to: body.stage });
     await recordMovement(db, [id], "stage", user.id, { from: stage, to: body.stage, note: body.override ? "manager override" : "" });
     if (stage !== body.stage) await db.run(sql`update assets set stage = ${body.stage}, updated_at = clock_timestamp() where id = ${id}`);
@@ -79,7 +79,7 @@ export const routes: Routes = {
   "DELETE /api/inventory/assets/{asset_id}": async ({ db, user, path }) => {
     const { id, inventory_number } = await lockedAsset(db, path.asset_id);
     if (await db.value(sql`select 1 from storage_loans where asset_id = ${id} limit 1`)) {
-      refuse(409, `Asset has ${midSentence(values.org_defaults.storage_item)} loan history. Archive it instead of deleting`);
+      refuse(409, `This asset has ${midSentence(values.org_defaults.storage_item)} loans in its history. Archive it instead`);
     }
     await logAction(db, user.id, "delete_asset", "asset", id, { inventory_number });
     await db.run(sql`delete from assets where id = ${id}`);

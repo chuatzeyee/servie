@@ -14,7 +14,7 @@ import { DrawerComponent } from '../ui/drawer.component';
 import { EmptyStateComponent } from '../ui/empty-state.component';
 import { SegmentOption, SegmentedComponent } from '../ui/segmented.component';
 import { ApplyBarComponent } from './apply-bar.component';
-import { ConfirmDialogComponent } from './confirm-dialog.component';
+import { ConfirmDialogComponent, askedAbout } from './confirm-dialog.component';
 import { RuleEditorComponent, RulePrefill } from './rule-editor.component';
 import { refreshTicketData } from './refresh-data';
 import { RuleGroupsComponent } from './rule-groups.component';
@@ -42,12 +42,12 @@ const SKELETON_ROWS = [0, 1, 2, 3, 4, 5, 6, 7];
       <header class="head">
         <div class="intro">
           <h2 id="rules-h">Classification rules</h2>
-          <p class="sub">Each ticket description is checked against the enabled rules, lowest priority first; the first match sets its topic or application. Hits count the tickets each rule labelled in the last 12 months.</p>
+          <p class="sub">The rules that are on check each ticket's description, lowest priority number first. The first match sets the topic or application. Hits are the tickets a rule labelled in the last 12 months.</p>
         </div>
         @if (store.isManager()) {
           <button type="button" class="btn btn-primary new" (click)="openEditor(null)"><ng-icon name="lucidePlus" size="16" aria-hidden="true" />New rule</button>
         } @else {
-          <p class="ro"><ng-icon name="lucideLock" size="14" aria-hidden="true" />Read only. Managers can change rules.</p>
+          <p class="ro"><ng-icon name="lucideLock" size="14" aria-hidden="true" />Only managers can change rules.</p>
         }
       </header>
 
@@ -84,7 +84,7 @@ const SKELETON_ROWS = [0, 1, 2, 3, 4, 5, 6, 7];
         }
         @case ('ok') {
           <p class="visually-hidden" aria-live="polite">{{ liveText() }}</p>
-          @if (hitsError()) {<p class="warn" role="status">Hit counts unavailable. <button type="button" class="link" (click)="loadHits()">Retry</button></p>}
+          @if (hitsError()) {<p class="warn" role="status">Could not load the hits. <button type="button" class="link" (click)="loadHits()">Retry</button></p>}
           @if (groups().length) {
             <app-rule-groups [groups]="groups()" [hits]="hits()" [isManager]="store.isManager()" [searching]="q().trim() !== ''"
               (updated)="replace($event)" (openEditor)="openEditor($event)" (remove)="pendingDelete.set($event)" />
@@ -107,9 +107,9 @@ const SKELETON_ROWS = [0, 1, 2, 3, 4, 5, 6, 7];
 
     <app-settings-confirm [open]="!!pendingDelete()" title="Delete this rule?" confirmLabel="Delete rule" busyLabel="Deleting..." tone="danger"
       [busy]="deleting()" [error]="deleteError()" (confirmed)="deleteRule()" (cancelled)="cancelDelete()">
-      @if (pendingDelete(); as r) {
+      @if (asked(); as r) {
         <p><strong>{{ r.label }}</strong>: <code>{{ r.pattern }}</code></p>
-        <p>Tickets keep their current labels until you apply the rules.</p>
+        <p>This deletes the rule for good. Tickets keep their current labels until you apply the rules.</p>
       }
     </app-settings-confirm>
   `,
@@ -184,6 +184,7 @@ export class RulesComponent {
   protected readonly source = signal<SourceFilter>('all');
   private readonly localEditor = signal<EditorState | null>(null);
   protected readonly pendingDelete = signal<Rule | null>(null);
+  protected readonly asked = askedAbout(this.pendingDelete);
   protected readonly deleting = signal(false);
   protected readonly deleteError = signal('');
   protected readonly skeletonRows = SKELETON_ROWS;

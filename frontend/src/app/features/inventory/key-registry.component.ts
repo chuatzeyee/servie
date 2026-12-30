@@ -1,4 +1,5 @@
-import { Component, OnInit, computed, inject, output, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, output, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
@@ -30,7 +31,7 @@ import { KEY_STYLES } from './key-registry.styles';
         @if (!keyEditMode()) {
           <button class="btn btn-sm" (click)="keyEditMode.set(true)"><ng-icon name="lucidePencil" size="14" aria-hidden="true" /> Edit in table</button>
         } @else {
-          <span class="kt-edit-hint">Changed rows show a Save button</span>
+          <span class="kt-edit-hint">Change a row, then save it</span>
           <button class="btn btn-sm" (click)="exitKeyEdit()">Done</button>
         }
       }
@@ -73,7 +74,7 @@ import { KEY_STYLES } from './key-registry.styles';
             }
           </div>
         } @empty {
-          <p class="empty">No keys recorded yet. Track a key to each warehouse door here.</p>
+          <p class="empty">No keys yet. Add the keys to your warehouse doors to see who holds them.</p>
         }
       </div>
     } @else {
@@ -157,6 +158,7 @@ export class KeyRegistryComponent implements OnInit {
 
   keys = signal<WarehouseKey[] | null>(null);
   warehouses = signal<Warehouse[]>([]);
+  private readonly destroyRef = inject(DestroyRef);
   keyView = signal<'cards' | 'table'>('cards');
   keyEditMode = signal(false);
   keyDirty = signal<Record<number, Partial<WarehouseKey>>>({});
@@ -188,7 +190,8 @@ export class KeyRegistryComponent implements OnInit {
   }
 
   loadKeys(): void {
-    this.api.get<WarehouseKey[]>('/keys').subscribe({
+    // an answer that comes after the tab was left has nobody to tell
+    this.api.get<WarehouseKey[]>('/keys').pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (k) => {
         this.keys.set(k);
         this.openCount.emit(k.reduce((n, key) => n + key.open_issues.length, 0));

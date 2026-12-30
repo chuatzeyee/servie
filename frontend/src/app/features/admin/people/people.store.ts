@@ -140,7 +140,7 @@ export class PeopleStore implements OnDestroy {
 
   /** Sends no profile, so that the server keeps the one they have. */
   reactivate(u: User): Promise<void> {
-    return this.act(() => this.post(u, 'approve', {}), `Could not re-activate ${u.full_name}.`, `${u.full_name} can sign in again.`);
+    return this.act(() => this.post(u, 'approve', {}), `Could not reactivate ${u.full_name}.`, `${u.full_name} can sign in again.`);
   }
 
   deactivate(u: User): Promise<void> {
@@ -148,7 +148,7 @@ export class PeopleStore implements OnDestroy {
   }
 
   async remove(u: User): Promise<void> {
-    if (!confirm(`Permanently delete ${u.full_name}? This cannot be undone.`)) return;
+    if (!confirm(`Delete ${u.full_name} for good? This can't be undone.`)) return;
     await this.act(() => firstValueFrom(this.api.delete(`/users/${u.id}`)), `Could not delete ${u.full_name}.`, `${u.full_name} is deleted.`);
   }
 
@@ -177,7 +177,7 @@ export class PeopleStore implements OnDestroy {
 
   async deactivateAll(people: readonly User[]): Promise<void> {
     const count = people.length === 1 ? people[0].full_name : `${people.length} people`;
-    if (!confirm(`Deactivate ${count}? They can no longer sign in until you re-activate them.`)) return;
+    if (!confirm(`Deactivate ${count}? They can't sign in until you reactivate them.`)) return;
     await this.each(people, 'deactivated', (u) => this.post(u, 'disable'));
   }
 
@@ -191,7 +191,7 @@ export class PeopleStore implements OnDestroy {
       try {
         await change(u);
       } catch (error) {
-        failed.push({ id: u.id, name: u.full_name, why: parseErrorDetail(error) ?? 'The server did not answer. Try again.' });
+        failed.push({ id: u.id, name: u.full_name, why: parseErrorDetail(error) ?? "The server didn't answer. Try again." });
       }
     }
     await this.reload();

@@ -28,7 +28,7 @@ def resolve_user(token: str, method: str, db: Session) -> User:
 
     viewer_id = payload.get("va")
     if viewer_id is not None and method not in _SAFE_METHODS:
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "View-as is read-only.")
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You can't change anything while viewing as someone else.")
 
     user = db.get(User, int(payload["sub"]))
     if user is None or user.status != UserStatus.active:

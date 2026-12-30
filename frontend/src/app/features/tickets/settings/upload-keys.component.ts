@@ -9,7 +9,7 @@ import { AuthService } from '../../../core/auth.service';
 import { OrgProfileService } from '../../../core/org-profile.service';
 import { copyText } from '../reports/clipboard';
 import { EmptyStateComponent } from '../ui/empty-state.component';
-import { ConfirmDialogComponent } from './confirm-dialog.component';
+import { ConfirmDialogComponent, askedAbout } from './confirm-dialog.component';
 import {
   CreatedUploadKey, KEY_NAME_MAX, UploadKey, UploadKeysApi, keyErrorMessage, stampDay, stampTime, statusHint, statusLabel,
   validKeyName, withoutToken,
@@ -123,7 +123,7 @@ const NAME_RULE = 'Give the key a name of 1 to 60 characters.';
 
       <app-settings-confirm [open]="!!pending()" title="Revoke this upload key?" confirmLabel="Revoke key" busyLabel="Revoking..."
         tone="danger" [busy]="revoking()" [error]="revokeError()" (confirmed)="confirmRevoke()" (cancelled)="cancelRevoke()">
-        @if (pending(); as k) {
+        @if (asked(); as k) {
           <p class="dlg-name">{{ k.name }}</p>
           <p>Uploads with this key are refused from now on, so the scheduled job fails until it gets a new key. Tickets already uploaded stay. This cannot be undone.</p>
         }
@@ -233,6 +233,7 @@ export class UploadKeysComponent {
   protected readonly copied = signal(false);
   protected readonly copyError = signal('');
   protected readonly pending = signal<UploadKey | null>(null);
+  protected readonly asked = askedAbout(this.pending);
   protected readonly revoking = signal(false);
   protected readonly revokeError = signal('');
   protected readonly announcement = signal('');

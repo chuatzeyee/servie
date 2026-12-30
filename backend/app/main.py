@@ -130,26 +130,26 @@ def create_app() -> FastAPI:
         from_there = request.url.path in ticket_system_paths
         headers = ticket_system_cors(request.headers.get("origin")) if from_there else {}
         return JSONResponse(
-            status_code=429, content=err("Too many requests, slow down"), headers=headers
+            status_code=429, content=err("Too many requests. Wait a while and try again"), headers=headers
         )
 
     @app.exception_handler(IntegrityError)
     def integrity_handler(request: Request, exc: IntegrityError):
         # A concurrent request won a uniqueness race, or a constrained delete.
         return JSONResponse(
-            status_code=409, content=err("Conflicts with existing data, please retry")
+            status_code=409, content=err("This clashes with something already saved. Reload the page and try again")
         )
 
     @app.exception_handler(DataError)
     def data_handler(request: Request, exc: DataError):
         # PostgreSQL: a NUL character in a text, or a number too large for its column
-        return JSONResponse(status_code=422, content=err("A value sent is not one that can be stored"))
+        return JSONResponse(status_code=422, content=err("Something you entered can't be saved. Check it and try again"))
 
     @app.exception_handler(OperationalError)
     def operational_handler(request: Request, exc: OperationalError):
         # PostgreSQL ends one of two requests that wait for each other, or one that waited too long
         if getattr(exc.orig, "sqlstate", None) in ("40P01", "55P03"):
-            return JSONResponse(status_code=409, content=err("Someone else is changing this, please retry"))
+            return JSONResponse(status_code=409, content=err("Someone else is changing this. Try again in a moment"))
         raise exc
 
     app.add_middleware(

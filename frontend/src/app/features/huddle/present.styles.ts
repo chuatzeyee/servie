@@ -266,6 +266,8 @@ export const PRESENT_STYLES = `
         color: #e05a4e;
         border-color: rgba(224, 90, 78, 0.5);
       }
+      .again { margin-left: var(--s2); padding: 2px 4px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+      .again:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
       @media (max-width: 700px) {
         /* phones: the slide scrolls inside the stage instead of being clipped */
         .stage {

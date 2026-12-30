@@ -24,7 +24,7 @@ describe('registering an organisation', () => {
   it('says what is missing, in the order of the form', () => {
     const bare: Registration = { ...FORM, name: ' ', officerName: '', officerEmail: 'x', officerPhone: 'call me', inSingapore: false, accepts: false };
     const steps: [Partial<Registration>, RegExp][] = [
-      [{}, /name of the organisation/], [{ name: 'N' }, /name of your data protection officer/], [{ officerName: 'P' }, /e-mail/],
+      [{}, /name of your organisation/], [{ name: 'N' }, /name of your data protection officer/], [{ officerName: 'P' }, /email address/],
       [{ officerEmail: 'dpo@example.com' }, /phone/], [{ officerPhone: '' }, /Singapore/], [{ inSingapore: true }, /terms/],
     ];
     let form = bare;

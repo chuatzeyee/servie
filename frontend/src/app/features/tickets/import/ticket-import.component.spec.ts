@@ -1,4 +1,4 @@
-import { ApplicationRef } from '@angular/core';
+import { ApplicationRef, signal } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -122,5 +122,25 @@ describe('TicketImportComponent', () => {
     http.expectOne('/api/tickets/upload').flush({ detail: 'No tickets in this file' }, { status: 422, statusText: 'Bad' });
     f.detectChanges();
     expect(el.querySelector('app-column-match [role=alert]')!.textContent).toContain('No tickets in this file');
+  });
+
+  it('shows how far the rows are in the place of the buttons', () => {
+    const { f, el, choose, pick } = open();
+    const progress = signal<{ sent: number; all: number } | null>(null);
+    Object.assign(f.componentInstance, { progress });
+    pick(0);
+    choose(new File(['x'], 'a.csv'));
+    http.expectOne('/api/tickets/import/inspect').flush({ success: true, data: PREVIEW });
+    f.detectChanges();
+    el.querySelector<HTMLButtonElement>('button.go')!.click();
+    progress.set({ sent: 500, all: 2000 });
+    f.detectChanges();
+    const bar = el.querySelector('app-column-match [role=progressbar]')!;
+    expect([bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemax')]).toEqual(['500', '2000']);
+    expect((bar.firstElementChild as HTMLElement).style.transform).toBe('scaleX(0.25)');
+    expect(el.querySelector('.actions')!.checkVisibility()).toBeFalse();
+    http.expectOne('/api/tickets/upload').flush({ detail: 'No' }, { status: 422, statusText: 'Bad' });
+    f.detectChanges();
+    expect(el.querySelector('[role=progressbar]')).toBeNull();
   });
 });

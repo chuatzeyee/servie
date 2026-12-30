@@ -10,13 +10,13 @@ import { OUTER_STYLES } from './outer.styles';
 
 /** What Servie keeps, each with a few rows as the app shows them. Every row is made up. */
 const PARTS = [
-  { name: 'Tickets', text: 'Import the exports of the ticket system you have. See what came in, what it was about and how long it took.',
+  { name: 'Tickets', text: 'Import a file from your ticket system to see what came in, what it was about and how long it took.',
     rows: [['Authenticator or MFA', '4', ''], ['VPN or remote access', '3', ''], ['Email', '2', '']] },
-  { name: 'Tasks', text: 'Plan work on a board, a timeline or a table, and see who has too much of it.',
+  { name: 'Tasks', text: 'Plan your team\'s work on a board, a timeline or a table, and see who has too much to do.',
     rows: [['Meeting room Wi-Fi', 'Blocked', 'late'], ['Laptop refresh', 'In progress', ''], ['New joiner guide', 'Done', 'well']] },
-  { name: 'Assets', text: 'Keep a register of equipment and keys, record loans, and count with a phone in your hand.',
+  { name: 'Assets', text: 'Keep track of equipment, keys and loans, and do the stocktake with your phone.',
     rows: [['Projector 2', 'Due Friday', ''], ['Loan laptop 7', 'Late', 'late'], ['Store room key', 'Returned', 'well']] },
-  { name: 'Team', text: 'Leave, huddles with minutes, and a request form for colleagues without an account.',
+  { name: 'Team', text: 'See who is on leave, take minutes in your huddles, and let colleagues send requests without an account.',
     rows: [['Kim', 'Away Thursday', ''], ['Huddle', 'Monday 9:30', ''], ['Requests', '3 new', '']] },
 ] as const;
 
@@ -33,16 +33,16 @@ const NEXT: readonly string[] = ['/organisations', '/register'];
     <servie-frame [wide]="true" [signedIn]="signedIn()" (signOut)="signOut()">
       <section class="opening">
         <h1>The week at your help desk</h1>
-        <p class="lead">Servie reads the ticket exports you already have and tells you what came in and what it was about. Tasks, assets and leave are kept beside them.</p>
-        @if (notice === 'not-finished') {<p class="problem" role="alert">The sign-in with Google was not finished. Try again.</p>}
-        @if (notice === 'unreachable') {<p class="problem" role="alert">The sign-in service did not answer. Try again in a moment.</p>}
+        <p class="lead">Bring the ticket exports you already have, and Servie shows you what came in and what it was about. You can keep track of your team's tasks, assets and leave here too.</p>
+        @if (notice === 'not-finished') {<p class="problem" role="alert">Signing in with Google didn't finish. Try again.</p>}
+        @if (notice === 'unreachable') {<p class="problem" role="alert">The sign-in service didn't answer. Try again in a moment.</p>}
         @if (signedIn()) {
           <a class="btn btn-lg btn-primary" href="#/organisations">Open your organisations</a>
         } @else {
           <button servieGoogle [disabled]="leaving()" (click)="signIn()">Continue with Google</button>
         }
         <p class="preview">
-          <strong>This is an early preview.</strong> Data that is lost cannot be restored, so keep your own copies.
+          <strong>This is an early preview.</strong> Lost data can't be restored, so keep your own copies.
           You can also <a [href]="code" rel="noopener">host the code yourself</a>.
         </p>
       </section>
@@ -57,7 +57,7 @@ const NEXT: readonly string[] = ['/organisations', '/register'];
       </figure>
 
       <section class="parts">
-        <h2>Everything the desk keeps, each in its place</h2>
+        <h2>What your team can do with Servie</h2>
         <div class="rack">
           @for (part of parts; track part.name) {
             <div>
@@ -87,7 +87,7 @@ const NEXT: readonly string[] = ['/organisations', '/register'];
       :host { display: block; position: relative; isolation: isolate; }
       servie-bell { position: absolute; z-index: -1; inset: 0 0 auto; height: 860px; }
       servie-frame, .opening { pointer-events: none; }            /* the bell behind the words can be pressed */
-      servie-frame ::ng-deep :is(header, footer), .in, .parts, figure, .opening > *, servie-bell { pointer-events: auto; }
+      servie-frame ::ng-deep header, servie-frame ::ng-deep footer, .in, .parts, figure, .opening > *, servie-bell { pointer-events: auto; }
       .opening { display: grid; align-content: start; gap: 24px; justify-items: start; min-height: 690px; padding-top: 34px; }
       h1 { max-width: 7ch; margin-left: -0.04em; font-size: clamp(56px, 7.4vw, 104px); font-weight: 280 !important; line-height: 0.98; letter-spacing: -0.03em !important; }
       .lead { max-width: 25em; font-size: clamp(18px, 1.5vw, 21px); }
@@ -134,7 +134,7 @@ export class FrontPage {
   protected readonly parts = PARTS;
   protected readonly code = SOURCE_CODE;
   protected readonly picture =
-    'The Home page of Servie: last week\'s tickets with their number, topics and days, and what the team has open.';
+    'Servie\'s Home page: how many tickets came in last week, their topics and days, and what the team has open.';
   protected readonly notice = this.session.takeNotice();
   protected readonly theme = computed(() => this.themes.theme());
   protected readonly signedIn = signal(this.session.signedIn);

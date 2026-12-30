@@ -63,7 +63,7 @@ function planMatched(sent: StartIn): Plan {
   if (sent.long_number !== null) {
     refuse(422, `The column for the ticket number holds text longer than ${MAX_NUMBER} characters: ${cut(sent.long_number, MAX_NUMBER)}`);
   }
-  if (!table.rows) refuse(422, "No tickets in this file: no row has a ticket number");
+  if (!table.rows) refuse(422, "No row in this file has a ticket number. Check which column holds it");
   const columns = new Map(Object.entries(mapping).map(([field, header]) => [field, headers.indexOf(header)]));
   const dates = [...new Set(DATE_FIELDS.flatMap((field) => columns.get(field) ?? []))].flatMap((at) => table.columns[at].dates ?? []);
   const order = orderOf(dates, sent.date_order);
@@ -91,7 +91,7 @@ function known(columns: readonly ColumnIn[]): { columns: Map<string, number>; ig
 
 /** A file without a match: ServiceNow's, with tickets in any of its sheets, or a survey's answers. */
 function planAsSent(sent: StartIn): Plan {
-  if (!sent.sheets.length) refuse(400, "Empty spreadsheet");
+  if (!sent.sheets.length) refuse(400, "This spreadsheet is empty. Export your tickets again");
   const common = { filename: cut(sent.filename, MAX_FILENAME), system: "servicenow", order: null, match: null, skipped: 0 };
   for (const [sheet, { columns, rows }] of sent.sheets.entries()) {
     const survey = surveyColumns(columns.map((column) => column.name));
@@ -101,7 +101,7 @@ function planAsSent(sent: StartIn): Plan {
   }
   const read = sent.sheets.map((given: SheetIn, sheet) => ({ sheet, given, ...known(given.columns) }))
     .filter(({ columns }) => columns.has("number") && columns.has("description"));
-  if (!read.length) refuse(400, "Missing expected columns (need at least Number and Description/Short description)");
+  if (!read.length) refuse(400, "This file needs the column Number, and Description or Short description. Export it again with both");
   return {
     ...common, kind: "tickets", dataset: read.some(({ walkUps }) => walkUps) ? "interaction" : "incident",
     sheets: read.map(({ sheet, given, columns }) => planned(sheet, columns, given.columns, null)),

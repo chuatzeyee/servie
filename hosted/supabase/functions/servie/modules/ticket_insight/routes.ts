@@ -16,7 +16,7 @@ export const routes: Routes = {
   // The AI service writes from the digest; without it the answer is the short built-in summary.
   "POST /api/tickets/analyse": async ({ db, query, request }) => {
     const { insight, cut } = await readInsight(db, readQuery(query));
-    if (!insight.totals.total) refuse(400, "No tickets in this range to analyse");
+    if (!insight.totals.total) refuse(400, "No tickets in this range to analyse. Choose another period");
     const words = ticketWords(await settings(db));
     const source = (query.scope ? [query.scope] : DATASETS).map((dataset) => words[`${dataset}_source`]).join(" and ");
     const { now } = await clock(db);

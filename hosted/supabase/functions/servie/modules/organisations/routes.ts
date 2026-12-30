@@ -17,7 +17,7 @@ export { endpoints } from "./endpoints.ts";
 
 const REASONS: Record<string, string> = {
   shape: "Use 3 to 32 lower-case letters, digits and hyphens, with a letter or a digit at each end and no two hyphens together",
-  reserved: "This address is kept back. Choose another",
+  reserved: "This address is reserved. Choose another",
   taken: "This address is taken. Choose another",
 };
 interface Inputs {
@@ -67,7 +67,7 @@ export const routes: { [K in keyof typeof described]: Route<Inputs[K]> } = {
     const [known] = await db.values<string>(sql`select email from users where email = any(${emails}) order by email`);
     if (known) refuse(409, `${known} is already in this organisation`);
     if (people.length > (await db.value<number>(sql`select servie.people_left()`))!) {
-      refuse(409, "This organisation has as many people as it may have");
+      refuse(409, "Your organisation has reached its limit of people. Delete an account you no longer need first");
     }
     const profiles = await db.values<number>(sql`select id from access_profiles`);
     if (people.some(({ profile_id }) => profile_id !== null && !profiles.includes(profile_id))) refuse(422, "profile_id does not exist");
@@ -89,7 +89,7 @@ export const routes: { [K in keyof typeof described]: Route<Inputs[K]> } = {
     const others = await db.all<User>(sql`select * from users where status = 'active' and id in (select servie.joined_people())`);
     const theirs = await effectiveAccess(db, [leaver, ...others]);
     if (atLeast(theirs.get(leaver.id)?.admin, "manage") && !others.some((person) => atLeast(theirs.get(person.id)?.admin, "manage"))) {
-      refuse(409, "You are the only one who can manage Admin. Give it to somebody else first, and leave once they have signed in");
+      refuse(409, "You're the only one who can manage Admin. Give a teammate that access first, and leave once they have signed in");
     }
     await logAction(db, user.id, "leave_organisation", "user", user.id);
     await db.run(sql`select servie.end_membership(${user.id})`);
@@ -103,7 +103,7 @@ export const routes: { [K in keyof typeof described]: Route<Inputs[K]> } = {
   /** Everything it holds, at once and for good. Its address stays taken, so that nobody inherits its links. */
   "POST /api/organisations/delete": async ({ db, caller, body }) => {
     if (body.confirm_name !== (await settings(db)).org_name.trim()) {
-      refuse(422, "Type the name of the organisation exactly as it is written to delete it");
+      refuse(422, "To delete the organisation, type its name exactly as it is written");
     }
     await db.run(sql`select servie.delete_this_organisation(${caller.account}, ${caller.session})`);
     return ok();

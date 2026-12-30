@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { AskComponent } from '../features/ask/ask.component';
 import { ChatInsightsComponent } from '../features/ask/insights.component';
 import { InventoryComponent } from '../features/inventory/inventory.component';
@@ -36,7 +37,7 @@ describe('the words of the organisation', () => {
     user.set(null);
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
+        provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations(), provideRouter([]),
         { provide: AuthService, useValue: { user, can: () => true } },
       ],
     });

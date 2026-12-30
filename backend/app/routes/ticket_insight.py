@@ -333,7 +333,7 @@ def analyse(
 ) -> dict:
     data, cut = _insight(db, p, filters)
     if not data["totals"]["total"]:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "No tickets in this range to analyse")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "No tickets in this range to analyse. Choose another period")
     digest = build_digest(data, p.scope, cut)
     text, provider = _narrate(digest, local_summary(data, cut), source_name(p.scope))
     return ok({

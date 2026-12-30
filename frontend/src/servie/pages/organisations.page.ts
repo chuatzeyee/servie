@@ -32,10 +32,10 @@ import { RefusalComponent } from './refusal.component';
           <section class="card stack">
             <h1>You are not in an organisation yet</h1>
             @if (account.email) {
-              <p>You are signed in as <span class="strong">{{ account.email }}</span>. Ask whoever looks after Servie in your organisation to add this
-                address in Admin, under People. Then try again.</p>
+              <p>You're signed in as <span class="strong">{{ account.email }}</span>. Ask an administrator in your organisation to add this
+                email address in Admin, under People. Then try again.</p>
             } @else {
-              <p>Google has not verified the address of this account, so nobody can add it. Verify it with Google, or use another account.</p>
+              <p>Google hasn't verified this account's email address, so you can't be added with it. Verify it with Google, or use another account.</p>
             }
             <div class="acts">
               <button type="button" class="btn btn-lg btn-primary" [disabled]="busy()" (click)="load()">{{ busy() ? 'Trying' : 'Try again' }}</button>
@@ -46,16 +46,16 @@ import { RefusalComponent } from './refusal.component';
         <section class="more stack">
           <h2>Register an organisation</h2>
           @if (account.may_register) {
-            <p>You become its administrator and add the others.</p>
+            <p>You become its administrator and can add your teammates.</p>
             <a class="btn" routerLink="/register">Register</a>
           } @else {
-            <p>{{ byInvitation() ? 'Registration is by invitation for now.' : account.why_not + '.' }} <a routerLink="/register">More about this</a></p>
+            <p>{{ byInvitation() ? 'For now, you need an invitation to register.' : account.why_not + '.' }} <a routerLink="/register">More about this</a></p>
           }
         </section>
       } @else if (store.refusal()) {
         <servie-refusal [refusal]="store.refusal()!" [busy]="busy()" [inside]="false" (again)="load()" />
       } @else {
-        <p role="status">Looking up your organisations</p>
+        <p role="status">Loading your organisations</p>
       }
     </servie-frame>
   `,

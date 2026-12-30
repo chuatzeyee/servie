@@ -16,7 +16,7 @@
   <section class="card panel">
     <div class="empty first" role="alert">
       <strong>The counts did not load</strong>
-      <p>Check the connection, then try again.</p>
+      <p>Check your connection and try again.</p>
       <button type="button" class="btn" (click)="load()">Try again</button>
     </div>
   </section>
@@ -30,7 +30,7 @@
         @if (rows().length) {
           <p class="sub">
             @if (tally().done === tally().rooms) {
-              Every warehouse is counted.
+              You've counted every warehouse.
             } @else {
               {{ tally().done }} of {{ tally().rooms }} {{ tally().rooms === 1 ? 'warehouse' : 'warehouses' }} counted.
             }
@@ -45,13 +45,13 @@
     @if (rows().length) {
       <div class="stats">
         <div><b [appCountUp]="tally().done"></b><span>Counted</span></div>
-        <div><b [appCountUp]="tally().open"></b><span>Under way</span></div>
-        <div><b [appCountUp]="tally().todo"></b><span>Not begun</span></div>
+        <div><b [appCountUp]="tally().open"></b><span>In progress</span></div>
+        <div><b [appCountUp]="tally().todo"></b><span>Not started</span></div>
         <div>
           @if (sighted(); as s) {
             <b>{{ s.seen }}<small> of {{ s.held }}</small></b>
           } @else {
-            <b class="unknown" aria-label="Not known">&nbsp;</b>
+            <b class="unknown" aria-label="Not known yet">&nbsp;</b>
           }
           <span>Assets sighted</span>
         </div>
@@ -62,12 +62,12 @@
     @if (!rows().length) {
       <div class="empty">
         <ng-icon name="lucideWarehouse" size="26" aria-hidden="true" />
-        <strong>No warehouse to count yet</strong>
+        <strong>No warehouses to count yet</strong>
         @if (seesInventory) {
-          <p>Add the places where assets are kept, then count them here.</p>
+          <p>Add the places where you keep assets, then come back to count them.</p>
           <a class="btn" routerLink="/inventory">Go to Inventory</a>
         } @else {
-          <p>A warehouse appears here once its first count has begun.</p>
+          <p>You'll see a warehouse here once its first count has started.</p>
         }
       </div>
     } @else {
@@ -98,19 +98,19 @@
                 <button type="button" class="btn" (click)="result.emit(row.session!)" [attr.aria-label]="'See the result of ' + row.warehouse.name">See the result</button>
               } @else if (!mayCount) {
                 @if (row.session; as s) {
-                  <button type="button" class="btn" (click)="result.emit(s)" [attr.aria-label]="'See how far ' + row.warehouse.name + ' is'">See how far</button>
+                  <button type="button" class="btn" (click)="result.emit(s)" [attr.aria-label]="'See progress of ' + row.warehouse.name">See progress</button>
                 }
               } @else if (row.state === 'open') {
                 <button type="button" class="btn" [class.btn-primary]="nextId() === row.warehouse.id" (click)="begin.emit(row.session!)" [attr.aria-label]="'Continue ' + row.warehouse.name">Continue</button>
               } @else {
-                <button type="button" class="btn" [class.btn-primary]="nextId() === row.warehouse.id" [disabled]="busy() !== null" (click)="start(row)" [attr.aria-label]="'Begin ' + row.warehouse.name">
-                  {{ busy() === row.warehouse.id ? 'Starting' : 'Begin' }}
+                <button type="button" class="btn" [class.btn-primary]="nextId() === row.warehouse.id" [disabled]="busy() !== null" (click)="start(row)" [attr.aria-label]="'Start ' + row.warehouse.name">
+                  {{ busy() === row.warehouse.id ? 'Starting' : 'Start' }}
                 </button>
               }
             </div>
           </li>
         } @empty {
-          <li class="none">No warehouse matches "{{ search() }}".</li>
+          <li class="none">No warehouses match "{{ search() }}".</li>
         }
       </ul>
     }
@@ -121,7 +121,7 @@
       <header class="panel-head">
         <div>
           <h2 id="st-past">Past counts</h2>
-          <p class="sub">Each is measured against what its warehouse holds today.</p>
+          <p class="sub">Results compare each count with what's in the warehouse today.</p>
         </div>
       </header>
       <ul class="rows">
@@ -155,9 +155,9 @@
     <section class="card panel" aria-labelledby="st-how">
       <header class="panel-head"><h2 id="st-how">How a count works</h2></header>
       <ol class="how-it">
-        <li><b>Begin a warehouse</b><span>The list of what it should hold is ready for you.</span></li>
-        <li><b>Scan or type each number</b><span>{{ voice ? 'Or say it aloud, with your hands free.' : 'A scanner that types works too.' }}</span></li>
-        <li><b>Finish the count</b><span>See what is missing, and download the list.</span></li>
+        <li><b>Start a warehouse</b><span>You get a list of what should be there.</span></li>
+        <li><b>Scan or type each number</b><span>{{ voice ? 'Or say it aloud to keep your hands free.' : 'You can also use a scanner that types.' }}</span></li>
+        <li><b>Finish the count</b><span>See what's missing and download the list.</span></li>
       </ol>
     </section>
   }

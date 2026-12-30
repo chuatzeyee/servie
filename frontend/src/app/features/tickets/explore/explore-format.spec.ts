@@ -123,7 +123,7 @@ describe('explore-format', () => {
         topic: { value: 'Hardware (from category)', source: 'category-fallback', rule: null },
         application: { value: 'Zoom', source: 'ai', rule: null },
       }, NEUTRAL_WORDS);
-      expect(lines[1].how).toBe('fallback from category');
+      expect(lines[1].how).toBe('no rule matched, from the category');
       expect(lines[1].pattern).toBeNull();
       expect(lines[2].how).toBe('AI');
     });

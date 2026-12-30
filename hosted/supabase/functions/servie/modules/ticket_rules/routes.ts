@@ -47,7 +47,7 @@ export const routes: Routes = {
     await oneAtATime(db, TURN);
     const rule = await ruleOf(db, path.rule_id);
     if (body.kind !== rule.kind || body.pattern !== rule.pattern) {
-      if (isShipped(rule.kind, rule.pattern)) refuse(409, "Shipped rules keep their pattern: disable this one and add a new rule instead");
+      if (isShipped(rule.kind, rule.pattern)) refuse(409, "You can't change the pattern of a shipped rule. Disable it and add a new one");
       await refuseKnown(db, body);
     }
     const changed = (await db.update<Stored>("ticket_rules", rule.id, { ...body }))!;
@@ -58,7 +58,7 @@ export const routes: Routes = {
   "DELETE /api/tickets/rules/{rule_id}": async ({ db, user, path }) => {
     await oneAtATime(db, TURN);
     const rule = await ruleOf(db, path.rule_id);
-    if (isShipped(rule.kind, rule.pattern)) refuse(409, "Shipped rules can't be deleted: disable it instead");
+    if (isShipped(rule.kind, rule.pattern)) refuse(409, "You can't delete a shipped rule. Disable it instead");
     await logAction(db, user.id, "delete_ticket_rule", "ticket_rule", rule.id, { label: rule.label });
     await db.run(sql`delete from ticket_rules where id = ${rule.id}`);
     return ok();

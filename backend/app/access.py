@@ -204,7 +204,7 @@ def has(db: Session, user: User, module: str, level: Level) -> bool:
 
 
 def require_access(module: str, level: Level, *others: tuple[str, Level]) -> Callable[..., User]:
-    """FastAPI dependency: 403 "Insufficient permissions" unless the current
+    """FastAPI dependency: 403 "You don't have access to this. Ask an administrator" unless the current
     user has at least `level` on `module`, or what one of `others` asks for.
 
     Validates each module immediately (at route-decoration time), not on the
@@ -219,7 +219,7 @@ def require_access(module: str, level: Level, *others: tuple[str, Level]) -> Cal
         user: User = Depends(get_current_user), db: Session = Depends(get_db)
     ) -> User:
         if not any(has(db, user, *need) for need in needs):
-            raise HTTPException(status.HTTP_403_FORBIDDEN, "Insufficient permissions")
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "You don't have access to this. Ask an administrator")
         return user
 
     return checker

@@ -107,7 +107,7 @@ interface Group {
           </ul>
         </section>
       } @empty {
-        <p class="empty">No tasks yet. Create one from the Board.</p>
+        <p class="empty">No tasks yet. Add your first one on the Board.</p>
       }
     }
 
@@ -214,7 +214,7 @@ export class TableComponent implements OnInit {
     try {
       await op();
     } catch {
-      this.error.set('Could not save that change. Reverting.');
+      this.error.set('Could not save that change. Try again.');
       setTimeout(() => this.error.set(''), 4000);
     } finally {
       this.reload();

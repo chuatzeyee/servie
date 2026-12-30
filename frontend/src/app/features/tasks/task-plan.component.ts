@@ -56,7 +56,7 @@ export interface DraftMilestone {
 
       <div>
         <label class="field" for="task-tags">Tags</label>
-        <input id="task-tags" class="input" [(ngModel)]="tags" [placeholder]="'comma separated, e.g. licensing, ' + org.words().storage_item.toLowerCase()" />
+        <input id="task-tags" class="input" [(ngModel)]="tags" [placeholder]="'Separate with commas, e.g. licensing, ' + org.words().storage_item.toLowerCase()" />
       </div>
     </section>
   `,

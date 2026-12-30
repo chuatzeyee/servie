@@ -60,7 +60,7 @@ def test_view_as_write_refused(client, db_session, admin_headers):
     ):
         resp = getattr(client, method)(url, headers=headers, **kwargs)
         assert resp.status_code == 403, f"{method} {url}: {resp.text}"
-        assert resp.json()["detail"] == "View-as is read-only."
+        assert resp.json()["detail"] == "You can't change anything while viewing as someone else."
 
 
 def test_view_as_expires(client, db_session, admin_headers):
@@ -79,7 +79,7 @@ def test_view_as_cannot_chain(client, db_session, admin_headers):
 
     resp = client.post(f"/api/access/view-as/{other.id}", headers=_va_headers(data))
     assert resp.status_code == 403
-    assert resp.json()["detail"] == "View-as is read-only."
+    assert resp.json()["detail"] == "You can't change anything while viewing as someone else."
 
 
 def test_view_as_audited_start_and_end(client, db_session, admin_headers):

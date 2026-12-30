@@ -26,7 +26,7 @@ import { SettingsDraft } from './settings-draft';
         @if (banner()) {<div class="banner">{{ banner() }}</div>}
         <div class="form">
           <app-org-logo />
-          <strong>IT request</strong>
+          <strong>Send an IT request</strong>
           <p>{{ request() }}</p>
           <i class="box"></i><i class="box"></i>
         </div>
@@ -67,6 +67,6 @@ export class AppPreviewComponent {
   protected readonly request = computed(() => {
     const division = this.draft.shown().division.trim();
     const audience = this.org.profile().request_audience;
-    return `${division ? `For ${division} ${audience}. ` : ''}No account needed: the ${this.team()} team triages every request.`;
+    return `${division ? `For ${division} ${audience}. ` : ''}You don't need an account. The ${this.team()} team looks at every request.`;
   });
 }

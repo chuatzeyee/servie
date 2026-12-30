@@ -742,8 +742,8 @@ def _mix_findings(moves: Sequence[Move], total: int, quality: dict) -> list[dict
         text = f"{top.label} made up {pct_text(_share(top.count, total))} of tickets"
         out.append(_finding("concentration", text, top.label))
     if quality["fallback_pct"] >= QUALITY_PCT:
-        text = f"{pct_text(quality['fallback_pct'])} of tickets fell back to category labels"
-        out.append(_finding("quality", f"{text}, review rules"))
+        text = f"{pct_text(quality['fallback_pct'])} of tickets are labelled by category only"
+        out.append(_finding("quality", f"{text}. Review the rules"))
     return out
 
 

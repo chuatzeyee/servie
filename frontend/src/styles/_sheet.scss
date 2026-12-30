@@ -8,7 +8,7 @@
   animation: enter-fade var(--dur-2) var(--ease-out) backwards;
 }
 .sheet-scrim.closing {
-  animation: exit-fade var(--dur-2) var(--ease-in-out) forwards;
+  animation: exit-fade var(--dur-2) var(--ease-out) forwards;
 }
 .sheet {
   position: fixed;
@@ -29,7 +29,11 @@
   animation: sheet-up var(--dur-3) var(--ease-out) backwards;
 }
 .sheet.closing {
-  animation: sheet-down var(--dur-2) var(--ease-in-out) forwards;
+  animation: sheet-down var(--dur-2) var(--ease-out) forwards;
+}
+/* pulled up a little, a sheet shows no gap below it. :where: a dialog with a shadow of its own keeps that */
+.sheet:where([appSheetDrag]) {
+  box-shadow: 0 24px 0 var(--panel), 0 -16px 48px rgba(0, 0, 0, 0.45);
 }
 .sheet-grab {
   display: flex;

@@ -39,8 +39,8 @@ import { StudioFeedComponent } from './studio-feed.component';
     @if (view() === 'people' && startsAlone()) {
       <section class="card panel">
         <header class="panel-head"><div>
-          <h2>Add your people</h2>
-          <p class="sub">{{ store.users().length > 1 ? 'Add as many as you like.' : 'So far you are the only one here.' }}</p>
+          <h2>Add your teammates</h2>
+          <p class="sub">{{ store.users().length > 1 ? 'Add as many as you like.' : "You're the only one here so far." }}</p>
         </div></header>
         <div class="panel-body first"><app-add-people (added)="store.reload()" /></div>
       </section>
@@ -50,7 +50,7 @@ import { StudioFeedComponent } from './studio-feed.component';
       <header class="panel-head">
         <div>
           <h2>{{ view() === 'people' ? 'Directory' : 'Activity' }}</h2>
-          <p class="sub">{{ view() === 'people' ? 'Everybody who has an account here.' : 'What the team has been doing, newest first.' }}</p>
+          <p class="sub">{{ view() === 'people' ? 'Everyone who has an account here.' : 'What your team has been doing, newest first.' }}</p>
         </div>
         <div class="seg" role="group" aria-label="Show">
           <button type="button" [class.on]="view() === 'people'" [attr.aria-pressed]="view() === 'people'" (click)="view.set('people')">People</button>
@@ -64,7 +64,7 @@ import { StudioFeedComponent } from './studio-feed.component';
       }
     </section>
 
-    <tk-drawer [open]="adding()" title="Add people" [width]="520" (closed)="adding.set(false)">
+    <tk-drawer [open]="adding()" title="Add teammates" [width]="520" (closed)="adding.set(false)">
       @if (hosted) {<app-add-people (added)="store.reload()" />} @else {<app-invite-link />}
     </tk-drawer>
     <app-person-panel [user]="person()" [open]="editing()" (closed)="editing.set(false)" />

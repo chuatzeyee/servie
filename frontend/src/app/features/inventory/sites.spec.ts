@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, TestRequest, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { AuthService } from '../../core/auth.service';
 import { Site, Warehouse } from '../../core/models';
 import { ReferenceService } from '../../core/reference.service';
@@ -26,7 +27,7 @@ describe('sites in the inventory', () => {
     level = 'manage';
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
+        provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations(), provideRouter([]),
         { provide: AuthService, useValue: { user: () => null, can: (m: string, l: string) => m === 'inventory' && (l === 'view' || l === level) } },
       ],
     });
@@ -164,7 +165,7 @@ describe('sites in the inventory', () => {
       press(el, 'Delete');
       ask.and.returnValue(true);
       press(el, 'Delete');
-      expect(ask).toHaveBeenCalledWith('Delete the warehouse Cage?');
+      expect(ask).toHaveBeenCalledWith('Delete the warehouse Cage? This cannot be undone.');
       refuse(http.expectOne('/api/inventory/warehouses/4'), 'Used by 3 assets and 1 key');
       await settle(f);
       expect(el.querySelector('[role=alert]')!.textContent).toBe('Used by 3 assets and 1 key');

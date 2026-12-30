@@ -328,10 +328,10 @@ def delete_profile(
 ):
     profile = _get_profile(db, profile_id)
     if db.scalar(select(User.id).where(User.profile_id == profile_id)):
-        raise HTTPException(status.HTTP_409_CONFLICT, "Users are still assigned to this profile")
+        raise HTTPException(status.HTTP_409_CONFLICT, "People still have this profile. Give them another one first")
     if get_setting(db, "default_profile_id") == profile_id:
         raise HTTPException(
-            status.HTTP_409_CONFLICT, "This is the default profile for new joiners"
+            status.HTTP_409_CONFLICT, "This is the default profile for new joiners. Choose another default first"
         )
     before = _serialize_profile(db, profile)
     db.query(ProfileGrant).filter(ProfileGrant.profile_id == profile_id).delete()

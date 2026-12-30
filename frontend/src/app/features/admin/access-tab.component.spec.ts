@@ -192,11 +192,11 @@ describe('AccessTabComponent', () => {
   });
 
   it('asks before it deletes a profile, and says why it cannot', async () => {
-    service.deleteProfile.and.rejectWith({ error: { detail: 'Users are still assigned to this profile' } });
+    service.deleteProfile.and.rejectWith({ error: { detail: 'People still have this profile. Give them another one first' } });
     await choose(fixture, 'More for Engineer', 'Delete profile');
     expect(service.deleteProfile).not.toHaveBeenCalled();
     await answer(fixture);
-    expect(el.querySelector('dialog[open] [role=alert]')!.textContent).toBe('Users are still assigned to this profile');
+    expect(el.querySelector('dialog[open] [role=alert]')!.textContent).toBe('People still have this profile. Give them another one first');
     service.deleteProfile.and.resolveTo();
     await answer(fixture);
     expect(el.querySelector('dialog[open]')).toBeNull();

@@ -36,7 +36,7 @@ export const LIMITS: Limits = {
 export const TOO_BIG = "This file takes too much memory to read. Export a shorter period or fewer columns.";
 export const TOO_MUCH_TEXT = "This file holds too much text. Export a shorter period or fewer columns.";
 export const WIDE_ROW = "One row of this file holds too much text. Export fewer columns.";
-export const TOO_LARGE = "File too large (30 MB max)";
+export const TOO_LARGE = "This file is over 30 MB. Export a shorter period and try again";
 
 /** The file is refused. The words are for the person who chose it, and the status is the one that the
  * self-hosted server answers with. */

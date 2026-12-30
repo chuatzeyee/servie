@@ -39,7 +39,7 @@ interface PersonRow {
         <h1>Timeline</h1>
         <p class="sub">{{ windowStart | date: 'd MMM' }} to {{ windowEnd | date: 'd MMM y' }}</p>
       </div>
-      <div class="page-actions seg zoom" role="group" aria-label="Move the window">
+      <div class="page-actions seg zoom" role="group" aria-label="Change the dates shown">
         <button (click)="shift(-14)" aria-label="Two weeks earlier"><ng-icon name="lucideChevronLeft" size="18" aria-hidden="true" /><span class="zl">Earlier</span></button>
         <button (click)="goToday()">Today</button>
         <button (click)="shift(14)" aria-label="Two weeks later"><span class="zl">Later</span><ng-icon name="lucideChevronRight" size="18" aria-hidden="true" /></button>
@@ -95,7 +95,7 @@ interface PersonRow {
         </div>
         <!-- outside the scroller so a phone never scrolls the message sideways -->
         @if (rows().length === 0) {
-          <p class="empty">No dated tasks in this window. Add start and due dates to see them here.</p>
+          <p class="empty">No tasks with dates in these weeks. Give a task a start and due date to see it here.</p>
         }
       }
     </div>

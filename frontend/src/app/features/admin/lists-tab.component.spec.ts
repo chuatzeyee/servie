@@ -113,7 +113,7 @@ describe('ListsTabComponent', () => {
     expect(el.querySelectorAll('app-list-card').length).toBe(1);
     sites.set([]);
     await show(1);
-    expect(card().querySelector('.empty')!.textContent).toContain('Add the first site below.');
+    expect(card().querySelector('.empty')!.textContent).toContain('Add your first site below.');
   });
 
   it('moves a network and keeps the keyboard on it', async () => {

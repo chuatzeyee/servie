@@ -77,10 +77,8 @@
     transform: none;
   }
 }
+/* no start of its own: it leaves from where the finger let go */
 @keyframes sheet-down {
-  from {
-    transform: translateY(var(--drag-y, 0px));
-  }
   to {
     transform: translateY(100%);
   }
@@ -90,12 +88,17 @@
    stagger delay, and once finished no transform lingers (a lingering transform would turn
    the element into the containing block of any position: fixed drawer or popover inside it). */
 .enter {
-  animation: enter-rise var(--dur-3) var(--ease-out) backwards;
-  animation-delay: calc(var(--i, 0) * 45ms);
+  animation: enter-rise var(--dur-2) var(--ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 4) * 20ms);
 }
 .enter-fade {
-  animation: enter-fade var(--dur-3) var(--ease-out) backwards;
-  animation-delay: calc(var(--i, 0) * 45ms);
+  animation: enter-fade var(--dur-2) var(--ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 4) * 20ms);
+}
+/* opened by keyboard: there at once (1ms, not none, so that nothing plays when the pointer comes back) */
+:root[data-by-keys] :is(.enter, .enter-fade) {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
 }
 .enter-scale {
   animation: enter-scale var(--dur-2) var(--ease-out) backwards;
@@ -110,12 +113,14 @@
   transform: scale(0.98);
 }
 
-/* routed views fade and rise in once per module or tab switch (hosts are created once,
-   so data refreshes never replay it) */
+/* a routed view is simply there; only what is in it enters */
 .main > router-outlet + *,
 .ta .content > router-outlet + * {
   display: block;
-  animation: enter-rise var(--dur-3) var(--ease-out) backwards;
+}
+/* a Tickets view seen before does not enter again, and its charts do not draw themselves again */
+.ta.calm .content :is(.enter, .track, .bar, .fill, .cell, .reveal, .end-g, .prev, .avg-g, .peak, .end) {
+  animation: none;
 }
 
 /* Sticky Ticket Analyser chrome: until [appStickyOffset] measures it (inline --sticky-h on
@@ -124,6 +129,29 @@
   main.main:has(.ta > .chrome) {
     --sticky-h: 114px;
   }
+}
+
+/* day and night: one soft cross-fade of the whole page (core/theme.service.ts); the outer pages of Servie change with it too */
+:root.dressing *,
+:root.dressing *::before,
+:root.dressing *::after {
+  transition: none !important;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-2);
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* opened or closed with a key: there at once */
+:root[data-by-keys] :is(.menu, .pop-in, .pop-out, dialog),
+:root[data-by-keys] dialog::backdrop {
+  animation-duration: 1ms !important;
+  transition-duration: 1ms !important;
 }
 
 /* popover recipe: add .pop-in when shown, .pop-out while leaving */

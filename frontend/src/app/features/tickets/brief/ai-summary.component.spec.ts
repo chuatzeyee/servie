@@ -19,7 +19,7 @@ describe('AiSummaryComponent', () => {
     const api = {
       analyse: (q: InsightQuery) => {
         calls.push(q);
-        return fail ? throwError(() => new HttpErrorResponse({ status: 400, error: { detail: 'No tickets in this range to analyse' } })) : reply;
+        return fail ? throwError(() => new HttpErrorResponse({ status: 400, error: { detail: 'No tickets in this range to analyse. Choose another period' } })) : reply;
       },
     };
     TestBed.configureTestingModule({ imports: [AiSummaryComponent], providers: [{ provide: TicketsApi, useValue: api }] });
@@ -94,7 +94,7 @@ describe('AiSummaryComponent', () => {
     fail = true;
     const { el, generate } = create();
     generate();
-    expect(el.querySelector('[role="alert"]')?.textContent).toContain('No tickets in this range to analyse');
+    expect(el.querySelector('[role="alert"]')?.textContent).toContain('No tickets in this range to analyse. Choose another period');
     expect(el.querySelector('button.generate')?.textContent).toContain('Try again');
   });
 });

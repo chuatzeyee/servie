@@ -65,7 +65,7 @@ def _wrong(detail: str) -> HTTPException:
 def read_blob(file: UploadFile) -> bytes:
     blob = file.file.read(MAX_BYTES + 1)
     if len(blob) > MAX_BYTES:
-        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "File too large (30 MB max)")
+        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "This file is over 30 MB. Export a shorter period and try again")
     return blob
 
 
@@ -77,7 +77,7 @@ def read_table(blob: bytes, filename: str, stop: threading.Event | None = None) 
     """The file's table while it is being read: its rows can be gone through once, within the block."""
     kind = Path(filename).suffix.lower()[1:]
     if kind not in ("xlsx", "csv"):
-        raise sheets.bad("Please upload an .xlsx or .csv export")
+        raise sheets.bad("Choose an .xlsx or .csv export")
     with sheets.read(blob, kind, stop) as found:
         _, (headers, others) = next(found)
         yield Table(headers, (row for _, row in found), tuple(others))
@@ -189,7 +189,7 @@ def match_file(
             if _is_ticket(row, place[names.index("number")]):
                 rows.append(fits(tuple(row[i] for i in place)))
     if not rows:
-        raise _wrong("No tickets in this file: no row has a ticket number")
+        raise _wrong("No row in this file has a ticket number. Check which column holds it")
     order = _order(counts.values(), date_order)
     return Matched(
         columns={name: i for i, name in enumerate(names)},

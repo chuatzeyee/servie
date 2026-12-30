@@ -39,10 +39,6 @@ let nextId = 0;
       header { flex-wrap: wrap; }
       .actions { flex: 1 1 100%; justify-content: flex-start; }
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .card { animation: card-in var(--dur-3) var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0), 8) * 45ms); }
-    }
-    @keyframes card-in { from { opacity: 0; transform: translateY(8px); } }
   `,
 })
 export class CardComponent {

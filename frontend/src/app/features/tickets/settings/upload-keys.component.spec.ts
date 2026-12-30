@@ -218,9 +218,9 @@ describe('UploadKeysComponent', () => {
     await openForm();
     const cases: [number, string | object, string][] = [
       [422, { detail: [{ type: 'string_too_long', loc: ['body', 'name'], msg: 'too long' }] }, 'Give the key a name of 1 to 60 characters.'],
-      [429, { success: false, data: null, error: 'Too many requests, slow down' }, 'Too many changes in a short time. Wait a minute and try again.'],
-      [403, { detail: 'Insufficient permissions' }, 'Only admins can manage upload keys.'],
-      [409, { success: false, data: null, error: 'Conflicts with existing data, please retry' }, 'Conflicts with existing data, please retry'],
+      [429, { success: false, data: null, error: 'Too many requests. Wait a while and try again' }, 'Too many changes in a short time. Wait a minute and try again.'],
+      [403, { detail: 'You don\'t have access to this. Ask an administrator' }, 'Only admins can manage upload keys.'],
+      [409, { success: false, data: null, error: 'This clashes with something already saved. Reload the page and try again' }, 'This clashes with something already saved. Reload the page and try again'],
       [500, 'Internal Server Error', 'Could not create the key.'],
     ];
     for (const [status, body, message] of cases) {
@@ -357,9 +357,9 @@ describe('Data sources', () => {
     http.expectNone(LIST);
   });
 
-  it('puts the ServiceNow button after Upload exports, then Automatic uploads for admins', () => {
+  it('puts the ServiceNow button after Import tickets, then Automatic uploads for admins', () => {
     expect(Array.from(renderSources(true).querySelectorAll('section.card h2'), text)).toEqual([
-      'Upload exports', 'Send from ServiceNow', 'Automatic uploads',
+      'Import tickets', 'Send from ServiceNow', 'Automatic uploads',
     ]);
     http.expectOne(LIST).flush(ok([]));
   });

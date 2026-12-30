@@ -62,7 +62,7 @@ import { CalendarDay, LeaveBoard, LeaveEntry, LeaveType, TYPE_LABEL, buildCalend
             }
           </div>
         } @else {
-          <span class="all-in">Full house</span>
+          <span class="all-in">No one is away</span>
         }
       </div>
     </div>
@@ -137,7 +137,7 @@ import { CalendarDay, LeaveBoard, LeaveEntry, LeaveType, TYPE_LABEL, buildCalend
                 </div>
               }
             } @else {
-              <p class="all-in">No one away this day.</p>
+              <p class="all-in">No one is away on this day.</p>
             }
           </div>
         }
@@ -177,7 +177,7 @@ import { CalendarDay, LeaveBoard, LeaveEntry, LeaveType, TYPE_LABEL, buildCalend
           </div>
         }
       } @else {
-        <p class="empty">No leave reported yet. Tap Report leave to add your first entry.</p>
+        <p class="empty">No leave yet. Choose Report leave to add yours.</p>
       }
     }
 
@@ -230,7 +230,7 @@ export class LeaveComponent implements OnInit {
         await firstValueFrom(this.api.get<LeaveBoard>('/leave/board', { month: this.month() })),
       );
     } catch {
-      this.error.set('Could not load the leave board.');
+      this.error.set("The team calendar didn't load. Refresh the page to try again.");
     }
   }
 
@@ -252,7 +252,7 @@ export class LeaveComponent implements OnInit {
       this.totals.set(summary.totals);
       this.year.set(summary.year);
     } catch {
-      this.error.set('Could not load your leave.');
+      this.error.set("Your leave didn't load. Refresh the page to try again.");
     }
   }
 
@@ -308,12 +308,12 @@ export class LeaveComponent implements OnInit {
   }
 
   async remove(e: LeaveEntry) {
-    if (!confirm(`Remove your ${this.typeLabel(e.leave_type)} leave ${e.start_date}?`)) return;
+    if (!confirm(`Remove your leave (${this.typeLabel(e.leave_type)}, starting ${e.start_date}) for good?`)) return;
     try {
       await firstValueFrom(this.api.delete(`/leave/${e.id}`));
       await Promise.all([this.loadBoard(), this.loadMine()]);
     } catch {
-      this.error.set('Could not remove that entry.');
+      this.error.set("Your leave wasn't removed. Try again.");
     }
   }
 

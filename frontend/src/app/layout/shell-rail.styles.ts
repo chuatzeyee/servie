@@ -3,7 +3,7 @@
  * lives in nav-collapse.ts). Above 1000px only: the tablet and phone top bar never sees any of it.
  *
  * The rail is 75px so its centre line (x 37) is exactly where the nav icons already sit: icons never
- * move, the width animates, labels fade and clip, the bell rides the right edge into the centre.
+ * move, labels fade. The width changes at once: animated, it laid the whole page out again every frame.
  * The account menu restyles itself on the rail ([rail] input); the bell panel follows --side-w.
  * Rail tooltips are fixed, centred on the --tip-y that rail-tips.ts keeps on each link.
  * Reduced motion needs nothing here: styles/_reduced-motion.scss settles every transition at once.
@@ -15,7 +15,6 @@ export const SHELL_RAIL_STYLES = `
     .frame {
       --side-w: 280px; --rail-w: 75px;
       grid-template-columns: var(--side-w) minmax(0, 1fr);
-      transition: grid-template-columns var(--dur-2) var(--ease-out);
     }
     .frame.collapsed { --side-w: var(--rail-w); }
     .brand-mark { min-width: 0; overflow: hidden; white-space: nowrap; }
@@ -27,7 +26,7 @@ export const SHELL_RAIL_STYLES = `
       display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
       border: 1px solid var(--line-strong); border-radius: 50%; background: var(--panel); color: var(--ink-3); cursor: pointer;
       box-shadow: var(--neu-key);
-      transition: left var(--dur-2) var(--ease-out), color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out),
+      transition: color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out),
         background-color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
     }
     .rail-toggle ng-icon { transition: transform var(--dur-2) var(--ease-key); }
@@ -40,8 +39,7 @@ export const SHELL_RAIL_STYLES = `
     .label { transition: opacity var(--dur-2) var(--ease-out); }
     .nav-group {
       position: relative; height: calc(var(--s4) + var(--s1) + 1.6em); overflow: hidden; white-space: nowrap;
-      transition: height var(--dur-2) var(--ease-out), padding var(--dur-2) var(--ease-out),
-        color var(--dur-1) var(--ease-out), visibility var(--dur-1);
+      transition: color var(--dur-1) var(--ease-out), visibility var(--dur-1);
     }
     /* on the rail a group label becomes a short hairline */
     .nav-group::before {

@@ -8,10 +8,8 @@ import { DestroyRef, NgZone, Signal, computed, effect, inject, signal, untracked
 export const DUR = { 1: 140, 2: 240, 3: 420, 4: 700 } as const;
 export const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-/** Default duration for a value change, --dur-3 (the first paint uses COUNT_MS). */
+/** Default duration for a value change, --dur-3. */
 export const TWEEN_MS = DUR[3];
-/** Duration of a first-paint count-up, --dur-4 (same as the CountUpDirective). */
-export const COUNT_MS = DUR[4];
 
 const QUERY = '(prefers-reduced-motion: reduce)';
 

@@ -25,6 +25,7 @@ import {
   TaskStatus,
   User,
 } from '../../core/models';
+import { still } from '../../core/last-input';
 import { ReferenceService } from '../../core/reference.service';
 import { TaskService } from '../tasks/task.service';
 import { BoardCardComponent } from './board-card.component';
@@ -108,13 +109,13 @@ const EMPTY_LABELS: Record<TaskStatus, string> = {
           } @else {
             <div class="lane-body" cdkDropList [id]="col" [cdkDropListData]="byStatus()[col]" [cdkDropListConnectedTo]="columns" (cdkDropListDropped)="drop($event)">
               @for (task of byStatus()[col]; track task.id; let i = $index) {
-                <div class="card-wrap" cdkDrag [cdkDragData]="task" [cdkDragStartDelay]="{ touch: 250, mouse: 0 }" role="button" tabindex="0" [attr.aria-label]="cardLabel(task)"
+                <div class="card-wrap" [class.landed]="landed() === task.id" (animationend)="landed.set(null)" cdkDrag [cdkDragData]="task" [cdkDragStartDelay]="{ touch: 250, mouse: 0 }" role="button" tabindex="0" [attr.aria-label]="cardLabel(task)"
                   (click)="open(task)" (keydown.enter)="open(task)" (keydown.space)="open(task); $event.preventDefault()">
-                  <app-board-card class="enter" [style.--i]="i < 10 ? i : 10" [task]="task" />
+                  <app-board-card [class.enter]="fresh()" [style.--i]="i < 10 ? i : 10" [task]="task" />
                 </div>
               }
               @if (!byStatus()[col].length) {
-                <div class="lane-empty">{{ search.trim() || activeFilters() ? 'No task matches' : emptyLabels[col] }}</div>
+                <div class="lane-empty">{{ search.trim() || activeFilters() ? 'No tasks match' : emptyLabels[col] }}</div>
               }
             </div>
           }
@@ -123,7 +124,7 @@ const EMPTY_LABELS: Record<TaskStatus, string> = {
     </div>
 
     @if (drawerOpen()) {
-      <app-task-drawer [task]="selected()" (close)="drawerOpen.set(false)" (saved)="onSaved()" (deleted)="onSaved()" />
+      <app-task-drawer [task]="selected()" (close)="drawerOpen.set(false)" (saved)="onSaved($event)" (deleted)="onSaved()" />
     }
   `,
   styles: [PAGE_HEAD_STYLES, SEG_STYLES, BOARD_STYLES],
@@ -140,6 +141,11 @@ export class BoardComponent implements OnInit, OnDestroy {
 
   tasks = signal<Task[]>([]);
   loaded = signal(false);
+  /** only the first cards of a visit enter; what is dropped, searched or filtered is there at once */
+  fresh = signal(true);
+  /** the task just saved, until its ring has faded */
+  landed = signal<number | null>(null);
+  private saved: number | null = null;
   filtersOpen = signal(false);
   /** phone view shows one lane at a time */
   lane = signal<TaskStatus>('backlog');
@@ -195,6 +201,9 @@ export class BoardComponent implements OnInit, OnDestroy {
       )
       .subscribe((tasks) => {
         if (tasks) {
+          if (this.loaded()) this.fresh.set(false);
+          this.landed.set(this.saved);
+          this.saved = null;
           this.tasks.set(tasks);
         }
         this.loaded.set(true);
@@ -239,6 +248,7 @@ export class BoardComponent implements OnInit, OnDestroy {
     if (from === to) {
       return;
     }
+    this.fresh.set(false); // the lane slides in, its cards with it
     this.laneDir.set(to > from ? 'next' : 'prev');
     this.lane.set(col);
     // bring the top of the new lane into view if the user had scrolled down the old one
@@ -279,12 +289,14 @@ export class BoardComponent implements OnInit, OnDestroy {
     this.drawerOpen.set(true);
   }
 
-  onSaved(): void {
+  onSaved(task?: Task): void {
+    this.saved = task && !still() ? task.id : null;
     this.drawerOpen.set(false);
     this.reload();
   }
 
   async drop(event: CdkDragDrop<Task[]>): Promise<void> {
+    this.fresh.set(false);
     const task = event.item.data as Task;
     if (event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);

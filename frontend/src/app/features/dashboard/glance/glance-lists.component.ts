@@ -30,7 +30,7 @@ let nextId = 0;
                   <span class="r-num">{{ r.count }}</span>
                   <span class="r-chg" [class.word]="r.word" [attr.data-tone]="r.tone">{{ r.text }}</span>
                 </a>
-              } @empty {<p class="none">No big moves against {{ prevLabel() }}.</p>}
+              } @empty {<p class="none">No big changes from {{ prevLabel() }}.</p>}
             </div>
           }
         } @else {

@@ -63,7 +63,7 @@ export const routes: Routes = {
   "DELETE /api/users/{user_id}": async ({ db, user, path }) => {
     await lockAccess(db);
     const target = await personOf(db, path.user_id);
-    if (target.id === user.id) refuse(400, "Cannot delete your own account");
+    if (target.id === user.id) refuse(400, "You can't delete your own account");
     try {
       await db.attempt(async () => {
         // the history stays, without a name to it: else nobody who ever did anything could be deleted
@@ -72,7 +72,7 @@ export const routes: Routes = {
       });
     } catch (error) {
       if (!isConflict(error)) throw error;
-      refuse(409, "This account has linked records (tasks, issuances, audit history). Deactivate it instead.");
+      refuse(409, "This account has tasks, issued items or history. Deactivate it instead.");
     }
     await assertAdminRemains(db, user);
     await logAction(db, user.id, "delete_user", "user", target.id, { name: target.full_name });
@@ -82,7 +82,7 @@ export const routes: Routes = {
   "POST /api/users/{user_id}/disable": async ({ db, user, path }) => {
     await lockAccess(db);
     const target = await personOf(db, path.user_id);
-    if (target.id === user.id) refuse(400, "Cannot disable your own account");
+    if (target.id === user.id) refuse(400, "You can't deactivate your own account");
     await db.update("users", target.id, { status: "disabled" });
     await assertAdminRemains(db, user);
     await logAction(db, user.id, "disable_user", "user", target.id);

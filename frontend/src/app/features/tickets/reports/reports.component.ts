@@ -63,7 +63,7 @@ function storedTeams(): string[] {
               @for (note of coverage(); track note) {<li>{{ note }}</li>}
             </ul>
             <a class="btn" routerLink="/tickets/settings" [queryParams]="sourcesParams()">
-              <ng-icon name="lucideUpload" size="15" aria-hidden="true" />Upload exports
+              <ng-icon name="lucideUpload" size="15" aria-hidden="true" />Import tickets
             </a>
           </div>
         }
@@ -281,7 +281,7 @@ export class ReportsComponent {
     return {
       teams: false,
       title: from || to ? `No tickets in ${label}` : 'No tickets yet',
-      text: last ? `Latest data ends ${formatDay(last)}.` : 'No ticket data has been uploaded yet.',
+      text: last ? `Latest data ends ${formatDay(last)}.` : 'Import a file from your ticket system to see your report.',
     };
   });
 

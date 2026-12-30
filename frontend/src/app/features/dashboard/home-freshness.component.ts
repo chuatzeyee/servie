@@ -9,7 +9,7 @@ import { SheetComponent } from '../tickets/ui/sheet.component';
 import { dataLine } from './editorial-model';
 
 const DATASETS: readonly Dataset[] = ['interaction', 'incident'];
-const STATUS_TEXT: Record<Freshness, string> = { ok: 'up to date', behind: 'last week missing', stale: 'stale' };
+const STATUS_TEXT: Record<Freshness, string> = { ok: 'up to date', behind: 'last week missing', stale: 'out of date' };
 const WORST_FIRST: readonly Freshness[] = ['stale', 'behind', 'ok'];
 
 /**
@@ -24,7 +24,7 @@ const WORST_FIRST: readonly Freshness[] = ['stale', 'behind', 'ok'];
   host: { '(document:click)': 'onDocumentClick($event)', '(keydown.escape)': 'close()' },
   template: `
     @if (error()) {
-      <button type="button" class="fresh" (click)="retry.emit()"><i class="dot stale" aria-hidden="true"></i>Data status unavailable. Retry</button>
+      <button type="button" class="fresh" (click)="retry.emit()"><i class="dot stale" aria-hidden="true"></i>Data status didn't load. Retry</button>
     } @else if (!sources()) {
       <span class="fresh" role="status"><i class="dot" aria-hidden="true"></i>Checking data</span>
     } @else {
@@ -110,7 +110,7 @@ export class HomeFreshnessComponent {
       return {
         label: DATASET_LABEL[dataset],
         status,
-        detail: last ? `Through ${formatDay(last.slice(0, 10))}, ${(src?.rows ?? 0).toLocaleString('en-US')} tickets, ${STATUS_TEXT[status]}` : 'Never uploaded',
+        detail: last ? `Up to ${formatDay(last.slice(0, 10))}, ${(src?.rows ?? 0).toLocaleString('en-US')} tickets, ${STATUS_TEXT[status]}` : 'Nothing uploaded yet',
         gaps: (src?.gaps ?? []).filter((g) => !g.acknowledged).map((g) => `No data ${formatDay(g.from, false)} to ${formatDay(g.to)}`),
       };
     }),

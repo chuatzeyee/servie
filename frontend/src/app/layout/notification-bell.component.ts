@@ -63,15 +63,15 @@ const EXIT_MS = 240;
         <header class="head" data-drag-handle>
           <span class="title">Notifications</span>
           @if (unread() > 0) {
-            <button type="button" class="btn btn-sm btn-ghost" (click)="readAll()">Mark all read</button>
+            <button type="button" class="btn btn-sm btn-ghost" (click)="readAll()">Mark all as read</button>
           }
           <button type="button" class="icon-btn close" (click)="close()" aria-label="Close notifications">
             <ng-icon name="lucideX" size="16" aria-hidden="true" />
           </button>
         </header>
         <div class="list">
-          @for (n of items(); track n.id; let i = $index) {
-            <button type="button" class="item enter" [style.--i]="i < 8 ? i : 8" [class.unread]="!n.read_at" (click)="openItem(n)">
+          @for (n of items(); track n.id) {
+            <button type="button" class="item" [class.unread]="!n.read_at" (click)="openItem(n)">
               <span class="kind" [attr.data-k]="n.kind" aria-hidden="true"></span>
               <span class="body">
                 <span class="text">{{ n.text }}</span>
@@ -79,7 +79,7 @@ const EXIT_MS = 240;
               </span>
             </button>
           } @empty {
-            <p class="empty">Nothing yet. Mentions, assignments and reminders land here.</p>
+            <p class="empty">No notifications yet. You'll see mentions, assignments and reminders here.</p>
           }
         </div>
       </div>
@@ -145,14 +145,15 @@ const EXIT_MS = 240;
     }
     @media (max-width: 600px) {
       .scrim { z-index: var(--z-sheet); background: rgba(10, 8, 6, 0.6); animation: enter-fade var(--dur-2) var(--ease-out) backwards; }
-      .scrim.closing { animation: exit-fade var(--dur-2) var(--ease-in-out) forwards; }
+      .scrim.closing { animation: exit-fade var(--dur-2) var(--ease-out) forwards; }
       .panel, .panel.pop-in, .panel.pop-out {
         top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 85dvh; z-index: calc(var(--z-sheet) + 1);
         border-bottom: 0; border-radius: 20px 20px 0 0; background: var(--panel);
+        box-shadow: 0 24px 0 var(--panel), 0 -16px 48px rgba(0, 0, 0, 0.45);
         padding-bottom: env(safe-area-inset-bottom, 0px);
         animation: sheet-up var(--dur-3) var(--ease-out) backwards;
       }
-      .panel.closing { animation: sheet-down var(--dur-2) var(--ease-in-out) forwards; }
+      .panel.closing { animation: sheet-down var(--dur-2) var(--ease-out) forwards; }
       .grab { display: flex; justify-content: center; padding: 10px 0 4px; touch-action: none; }
       .grab::before { content: ''; width: 40px; height: 4px; border-radius: 999px; background: var(--line-strong); }
       .head { touch-action: none; padding: var(--s1) var(--s3) var(--s3) var(--s4); }

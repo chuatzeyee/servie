@@ -21,11 +21,11 @@ export function timeIn(timeZone: string, when: Date): string {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="card panel">
-      <header class="panel-head"><div><h2 tabindex="-1">Calendar</h2><p class="sub">The day and the year that figures are counted in.</p></div></header>
+      <header class="panel-head"><div><h2 tabindex="-1">Calendar</h2><p class="sub">Your time zone, and when your financial year starts.</p></div></header>
       <div class="field">
         <div class="field-l">
           <label for="org-timezone">Time zone</label>
-          <span class="help" id="org-timezone-help">Decides which day "today" is for tickets, due dates and leave, for everybody, wherever they are.</span>
+          <span class="help" id="org-timezone-help">Sets which day counts as "today" for tickets, due dates and leave. It's the same for everyone, wherever they are.</span>
         </div>
         <div class="ctl">
           <select id="org-timezone" class="input" aria-describedby="org-timezone-help" (change)="draft.set({ timezone: $any($event.target).value })">
@@ -39,7 +39,7 @@ export function timeIn(timeZone: string, when: Date): string {
       <div class="field">
         <div class="field-l">
           <label for="org-fy_start_month">Financial year starts in</label>
-          <span class="help" id="org-fy-help">Ticket periods such as "This financial year" begin here.</span>
+          <span class="help" id="org-fy-help">Ticket periods such as "This financial year" start in this month.</span>
         </div>
         <div class="ctl">
           <select id="org-fy_start_month" class="input" aria-describedby="org-fy-help" (change)="draft.set({ fy_start_month: +$any($event.target).value })">

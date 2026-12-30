@@ -151,7 +151,7 @@ def add_item(
             raise HTTPException(status.HTTP_404_NOT_FOUND, "Task not found")
         title = title or task.title
     if not title:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Item needs a title or a task")
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Enter a title or choose a task")
     item = HuddleItem(
         huddle_id=huddle.id,
         position=len(huddle.items),
@@ -333,7 +333,7 @@ def action_item_to_task(
     if item is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Action item not found")
     if item.converted_task_id is not None:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Already converted to a task")
+        raise HTTPException(status.HTTP_409_CONFLICT, "This is already a task")
     task = Task(
         title=item.text[:300],
         category="other",

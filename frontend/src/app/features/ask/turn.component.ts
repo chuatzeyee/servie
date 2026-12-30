@@ -95,7 +95,7 @@ export interface Turn {
       @if (settled() && turn().phase !== 'error') {
         @if (!turn().matched || turn().rating === -1) {
           <div class="ticket">
-            <span>{{ turn().matched ? 'Sorry it did not help.' : 'The knowledge base does not cover this yet.' }} IT can take it from here.</span>
+            <span>{{ turn().matched ? "That answer didn't help." : 'The knowledge base has nothing on this yet.' }} IT can take it from here.</span>
             @if (canRaise()) {<button type="button" class="btn btn-sm" (click)="ticket.emit()"><ng-icon name="lucideTicket" size="15" aria-hidden="true" />Raise a ticket</button>}
           </div>
         }

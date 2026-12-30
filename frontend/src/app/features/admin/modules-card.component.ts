@@ -14,13 +14,13 @@ const ALWAYS_ON: ReadonlySet<ModuleKey> = new Set<ModuleKey>(['home', 'admin']);
 const ABOUT: Partial<Record<string, string>> = {
   tickets: 'What came in and how it went: the weekly brief, trends, reports and slides.',
   ask: 'Answers to IT questions, from your own help articles.',
-  tasks: 'The work of the team, as a board, a timeline and a table.',
+  tasks: "Your team's work, as a board, a timeline and a table.",
   workload: 'How much each person has on, and who has room.',
   inventory: 'Devices, stock, keys and loans, and where each one is.',
   stocktake: 'Counting what is in a store and finding what is missing.',
   huddles: 'Team meetings: slides, updates and what was agreed.',
   leave: 'Who is away and when.',
-  requests: 'What people ask for on the request form, to be made into tasks.',
+  requests: 'What people ask for on the request form, for you to turn into tasks.',
 };
 
 /** A module that says nothing of itself here: where it is in the menu. */
@@ -39,7 +39,7 @@ const placeOf = (key: string): string => {
   template: `
     <section class="card panel">
       <header class="panel-head">
-        <div><h2 tabindex="-1">Modules</h2><p class="sub">Switched off, a module is gone for everyone, including you. What is in it is kept. A switch works at once.</p></div>
+        <div><h2 tabindex="-1">Modules</h2><p class="sub">Switch a module off and it disappears for everyone, including you. Its data is kept. Each switch takes effect at once.</p></div>
         <span class="count">{{ onCount() }} of {{ switchable().length }} on</span>
       </header>
       @if (error()) {

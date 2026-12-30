@@ -28,7 +28,7 @@ import { ADMIN_STYLES } from './admin-ui';
         <div class="lead">
           <div>
             <h2>Teams</h2>
-            <p class="sub">Press a person's name to move them. A profile can show people only their own team's work.</p>
+            <p class="sub">Press a name to move someone. A profile can limit people to their own team's work.</p>
           </div>
           <button type="button" class="btn add-team" (click)="addTeam()"><ng-icon name="lucidePlus" size="16" aria-hidden="true" />Add team</button>
         </div>
@@ -37,7 +37,7 @@ import { ADMIN_STYLES } from './admin-ui';
           <section class="card panel" aria-labelledby="unplaced-title">
             <header class="panel-head"><div>
               <h2 id="unplaced-title">Not in a team</h2>
-              <p class="sub">Press a name to put them in a role.</p>
+              <p class="sub">Press a name to give someone a role.</p>
             </div></header>
             <div class="panel-body people">
               @for (u of store.unplaced(); track u.id) {
@@ -50,7 +50,7 @@ import { ADMIN_STYLES } from './admin-ui';
         <section class="card panel"><div class="empty">
           <ng-icon name="lucideNetwork" size="26" aria-hidden="true" />
           <strong>No teams yet</strong>
-          <p>Put people into teams and roles, and a profile can show them only their own team's work.</p>
+          <p>Put your teammates into teams and roles. A profile can then limit them to their own team's work.</p>
           <button type="button" class="btn btn-primary add-team" (click)="addTeam()">Add the first team</button>
         </div></section>
       }

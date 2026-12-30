@@ -45,7 +45,7 @@ async function entriesOut(db: Db, entries: readonly Entry[]): Promise<unknown[]>
 const listed = (db: Db, where: readonly Sql[]) => db.all<Entry>(sql`select * from leave_entries where ${and(where)} order by start_date, id`);
 
 function checkLength(sent: LeaveIn): void {
-  if (daysBetween(sent.start_date, sent.end_date) + 1 > MAX_RANGE_DAYS) refuse(400, "One entry can span at most two months");
+  if (daysBetween(sent.start_date, sent.end_date) + 1 > MAX_RANGE_DAYS) refuse(400, "One entry can cover two months at most. Split it into shorter ones");
 }
 
 /** One change at a time to a person's leave: two at once would not see each other's days. */
@@ -83,7 +83,7 @@ export const routes: Routes = {
     checkLength(body);
     await hold(db, user.id);
     const other = await overlapping(db, user.id, body);
-    if (other) refuse(409, `Overlaps your existing ${other.leave_type} leave (${other.start_date} to ${other.end_date})`);
+    if (other) refuse(409, `This overlaps your ${other.leave_type} leave (${other.start_date} to ${other.end_date}). Choose other dates`);
     const entry = await db.insert<Entry>("leave_entries", { user_id: user.id, ...body });
     await logAction(db, user.id, "report_leave", "leave", entry.id, { type: body.leave_type });
     return ok((await entriesOut(db, [entry]))[0]);
@@ -96,7 +96,7 @@ export const routes: Routes = {
     // whoever manages leave may delete an entry of somebody else, but not change it
     if (entry.user_id !== user.id) refuse(403, "You can only edit your own leave");
     checkLength(body);
-    if (await overlapping(db, user.id, body, entry.id)) refuse(409, "Overlaps another of your leave entries");
+    if (await overlapping(db, user.id, body, entry.id)) refuse(409, "This overlaps another of your leave entries. Choose other dates");
     const changed = await db.update<Entry>("leave_entries", entry.id, { ...body });
     await logAction(db, user.id, "update_leave", "leave", entry.id);
     return ok((await entriesOut(db, [changed!]))[0]);

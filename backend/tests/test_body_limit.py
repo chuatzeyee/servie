@@ -27,7 +27,7 @@ def test_a_request_that_does_not_say_its_size_is_stopped(client):
 
 def test_the_logo_says_its_own_limit(client, admin_headers):
     resp = client.put("/api/profile/logo", content=b"x" * (LIMIT + 1), headers=admin_headers)
-    assert (resp.status_code, resp.json()["detail"]) == (413, "The logo can be at most 1 MB")
+    assert (resp.status_code, resp.json()["detail"]) == (413, "The logo can be at most 1 MB. Choose a smaller one")
 
 
 @pytest.mark.parametrize("path", ["/api/tickets/upload", "/api/tickets/import/inspect", "/api/chatbot/kb"])

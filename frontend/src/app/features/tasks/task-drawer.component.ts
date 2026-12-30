@@ -18,6 +18,7 @@ import { parseErrorDetail } from '../admin/admin-error.util';
 import { ListFieldComponent } from '../inventory/list-field.component';
 import { TaskService } from './task.service';
 import { SheetDragDirective } from '../../core/sheet-drag.directive';
+import { SHEET_LEAVE } from '../shared/sheet-leave';
 import { TASK_DRAWER_STYLES } from './task-drawer.styles';
 import { TASK_SECTION_STYLES } from './task-section.styles';
 import { TaskPeopleComponent } from './task-people.component';
@@ -28,6 +29,8 @@ import { TaskDiscussionComponent } from './task-discussion.component';
 @Component({
   selector: 'app-task-drawer',
   standalone: true,
+  animations: [SHEET_LEAVE],
+  host: { '[@sheet]': '' },
   imports: [
     FormsModule,
     ListFieldComponent,
@@ -46,7 +49,7 @@ import { TaskDiscussionComponent } from './task-discussion.component';
       <header class="drawer-head">
         <div>
           <span class="drawer-kicker mono">{{ task ? 'Edit task' : 'New task' }}</span>
-          <h2>{{ task ? task.title : 'What are we working on?' }}</h2>
+          <h2>{{ task ? task.title : 'What needs doing?' }}</h2>
         </div>
         <button class="icon-btn btn-ghost close-x" (click)="close.emit()" aria-label="Close"><ng-icon name="lucideX" size="20" aria-hidden="true" /></button>
       </header>
@@ -115,7 +118,7 @@ import { TaskDiscussionComponent } from './task-discussion.component';
               class="input"
               rows="3"
               [(ngModel)]="draft.description"
-              placeholder="Context, links, anything the team should know"
+              placeholder="Background, links, anything your team should know"
             ></textarea>
           </div>
 
@@ -123,8 +126,8 @@ import { TaskDiscussionComponent } from './task-discussion.component';
             <input type="checkbox" [(ngModel)]="draft.raise_at_huddle" />
             <ng-icon class="flag-glyph" name="lucideFlag" size="16" aria-hidden="true" />
             <span>
-              <strong>Raise at next huddle</strong>
-              <small>This task will appear on the auto-built huddle agenda</small>
+              <strong>Raise at the next huddle</strong>
+              <small>This task goes on the huddle agenda for you</small>
             </span>
           </label>
         </section>
@@ -149,7 +152,7 @@ import { TaskDiscussionComponent } from './task-discussion.component';
             </div>
           </div>
           <div>
-            <label class="field">Blocked on / waiting for</label>
+            <label class="field">Waiting for</label>
             <input
               class="input"
               [(ngModel)]="draft.blocked_on"
@@ -167,7 +170,7 @@ import { TaskDiscussionComponent } from './task-discussion.component';
               ></textarea>
             </div>
             <div>
-              <label class="field">Accesses needed</label>
+              <label class="field">Access needed</label>
               <textarea
                 class="input"
                 rows="2"
@@ -325,7 +328,7 @@ export class TaskDrawerComponent implements OnChanges {
     } catch (e) {
       const status = e instanceof HttpErrorResponse ? e.status : 0;
       this.error.set(
-        (status === 422 && parseErrorDetail(e)) || 'Could not save the task. Check your inputs and try again.',
+        (status === 422 && parseErrorDetail(e)) || 'Could not save the task. Check what you entered and try again.',
       );
       // refused: the category may have been deleted meanwhile
       if (status >= 400 && status < 500) void this.ref.load();
@@ -338,7 +341,7 @@ export class TaskDrawerComponent implements OnChanges {
     if (!this.task) {
       return;
     }
-    if (!confirm(`Delete "${this.task.title}"? Its checklist, milestones and comments will be removed. This cannot be undone.`)) {
+    if (!confirm(`Delete "${this.task.title}"? Its checklist, milestones and comments go with it, and you can't get them back.`)) {
       return;
     }
     await firstValueFrom(this.taskService.remove(this.task.id));

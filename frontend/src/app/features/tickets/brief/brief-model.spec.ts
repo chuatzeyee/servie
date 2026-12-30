@@ -115,7 +115,7 @@ describe('brief-model', () => {
       const through = { interaction: '2026-07-12', incident: '2026-07-13' };
       expect(latestDataText(through, 'incident')).toBe('Latest incident data ends 13 Jul 2026.');
       expect(latestDataText(through, '')).toBe('Latest incident data ends 13 Jul 2026; walk-up data ends 12 Jul 2026.');
-      expect(latestDataText({ interaction: null, incident: null }, '')).toBe('No ticket data has been uploaded yet.');
+      expect(latestDataText({ interaction: null, incident: null }, '')).toBe('Import a file from your ticket system to see your tickets here.');
     });
 
     it('writes a real empty state for a period without tickets', () => {

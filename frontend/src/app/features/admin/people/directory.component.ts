@@ -24,7 +24,7 @@ const ACTIVE: readonly MenuItem[] = [
   { key: 'deactivate', label: 'Deactivate', icon: 'lucideUserX' },
   DELETE,
 ];
-const DEACTIVATED: readonly MenuItem[] = [EDIT, { key: 'reactivate', label: 'Re-activate', icon: 'lucideCircleCheck' }, DELETE];
+const DEACTIVATED: readonly MenuItem[] = [EDIT, { key: 'reactivate', label: 'Reactivate', icon: 'lucideCircleCheck' }, DELETE];
 const MINE: readonly MenuItem[] = [EDIT];
 
 /** Everybody who has an account: figures, search and filters, and a row for each person. */

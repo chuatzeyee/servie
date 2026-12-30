@@ -158,7 +158,7 @@ def test_one_account_in_two_organisations_is_two_people(client, db_session, ada,
     assert (here["full_name"], here["access"]["admin"]["level"]) == ("Ada", "manage")
     assert (there["full_name"], there["access"]["admin"]["level"]) == ("Other Ada", "hidden")
     with FunctionClient(second) as elsewhere:
-        assert refused(elsewhere.get("/api/settings", headers={"Authorization": f"Bearer {token}"})) == (403, "Insufficient permissions")
+        assert refused(elsewhere.get("/api/settings", headers={"Authorization": f"Bearer {token}"})) == (403, "You don't have access to this. Ask an administrator")
 
 
 def view_as(token: str, organisation: Organisation, viewer: User, target: User, **changes) -> str:
@@ -176,7 +176,7 @@ def test_viewing_as_somebody_shows_their_access_and_changes_nothing(client, db_s
     looking = view_as(token, client.organisation, ada, bo)
     seen = me(client, looking).json()["data"]
     assert (seen["email"], seen["access"]["admin"]["level"]) == ("bo@example.com", "hidden")
-    assert refused(client.post("/api/notifications/read-all", headers={"Authorization": f"Bearer {looking}"})) == (403, "View-as is read-only.")
+    assert refused(client.post("/api/notifications/read-all", headers={"Authorization": f"Bearer {looking}"})) == (403, "You can't change anything while viewing as someone else.")
 
     assert refused(me(client, view_as(token, client.organisation, ada, bo, exp=int(time.time()) - 5))) == INVALID
     assert refused(me(client, view_as(token, client.organisation, bo, ada))) == INVALID  # not who signed in

@@ -1,8 +1,9 @@
 import { Directive, ElementRef, Input, NgZone, OnChanges, OnDestroy, inject } from '@angular/core';
+import { still } from './last-input';
 
 export type CountUpFormat = 'int' | 'dec1' | 'pct1';
 
-const DURATION_MS = 700;
+const DURATION_MS = 420;
 
 const FORMATTERS: Record<CountUpFormat, Intl.NumberFormat> = {
   int: new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }),
@@ -16,14 +17,11 @@ export function formatCount(n: number, format: CountUpFormat = 'int'): string {
   return format === 'pct1' ? `${text}%` : text;
 }
 
-function prefersReducedMotion(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
 /**
- * Tweens a number from the value shown before (0 on first render) to the new value
- * over 700ms easeOutCubic. Writes text directly (outside Angular, no change detection
- * per frame). Reduced motion sets the final text at once.
+ * Tweens a number from the value shown before to the new value over 420ms easeOutCubic.
+ * The first value is there at once, unless countUpFrom names a figure to count from. Writes text
+ * directly (outside Angular, no change detection per frame). Reduced motion, or a change made
+ * by keyboard, sets the final text at once.
  */
 @Directive({ selector: '[appCountUp]', standalone: true })
 export class CountUpDirective implements OnChanges, OnDestroy {
@@ -35,6 +33,7 @@ export class CountUpDirective implements OnChanges, OnDestroy {
   @Input({ required: true, alias: 'appCountUp' }) value: number | null = null;
   @Input() countUpFormat: CountUpFormat = 'int';
   @Input() countUpEmpty = '';
+  @Input() countUpFrom: number | null = null;
 
   ngOnChanges(): void {
     this.cancel();
@@ -44,8 +43,8 @@ export class CountUpDirective implements OnChanges, OnDestroy {
       this.write(this.countUpEmpty);
       return;
     }
-    const from = this.shown ?? 0;
-    if (from === to || prefersReducedMotion()) {
+    const from = this.shown ?? this.countUpFrom ?? to;
+    if (from === to || still()) {
       this.finish(to);
       return;
     }

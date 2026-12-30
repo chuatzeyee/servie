@@ -86,7 +86,7 @@ export const after: Routes = {
     // held, so that two at once do not both make a task of it
     const item = await db.one<ActionItem>(sql`select * from action_items where id = ${path.item_id} for no key update`);
     if (!item) refuse(404, "Action item not found");
-    if (item.converted_task_id !== null) refuse(409, "Already converted to a task");
+    if (item.converted_task_id !== null) refuse(409, "This is already a task");
     const task = await db.insert<Task>("tasks", {
       title: [...item.text].slice(0, TITLE_LENGTH).join(""), category: "other", owner_id: item.assignee_id ?? user.id,
     });

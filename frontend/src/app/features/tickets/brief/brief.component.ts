@@ -152,7 +152,7 @@ const sameRange = (a: DateRange, b: DateRange): boolean => a.from === b.from && 
                 <tk-card class="enter" [style.--i]="8" [class.wide]="whenWide()" title="When" sub="Tickets opened by weekday and hour">
                   <tk-heatmap [heatmap]="d.heatmap" />
                 </tk-card>
-                <tk-card class="wide enter" [style.--i]="8" title="AI summary" sub="Narrative for the huddle, from this period's numbers">
+                <tk-card class="wide enter" [style.--i]="8" title="AI summary" sub="A short text for your huddle, from this period's numbers">
                   <app-brief-ai-summary [query]="aiQuery()" (generated)="deckNarrative.remember($event)" />
                 </tk-card>
               </div>
@@ -313,7 +313,7 @@ export class BriefComponent {
   };
   protected readonly findingsSub = computed(() =>
     this.store.overview()?.period.compare === 'none'
-      ? 'Notable this period. Select one to explore it.'
+      ? 'What stood out this period. Select one to explore it.'
       : 'Against the comparison period. Select one to explore it.',
   );
   /**

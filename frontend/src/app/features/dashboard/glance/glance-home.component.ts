@@ -80,8 +80,8 @@ import { GlanceTilesComponent } from './glance-tiles.component';
           }
           @case ('nodata') {
             <div class="blank" role="status">
-              <h2>No ticket data yet</h2>
-              <p>{{ ticketSystem.directUpload() ? 'Upload a ServiceNow incident or walk-up export (.xlsx)' : 'Upload a ticket export' }} to see last week here.</p>
+              <h2>No tickets yet</h2>
+              <p>{{ ticketSystem.directUpload() ? 'Upload a ServiceNow incident or walk-up export (.xlsx)' : 'Upload an export from your ticket system' }} to see last week here.</p>
               <a class="btn btn-primary press" routerLink="/tickets/settings" [queryParams]="upload">
                 <ng-icon name="lucideUpload" size="16" aria-hidden="true" />Upload export
               </a>

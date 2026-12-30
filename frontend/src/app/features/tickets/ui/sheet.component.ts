@@ -4,6 +4,7 @@ import {
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideX } from '@ng-icons/lucide';
 import { DUR, prefersReducedMotion } from './motion';
+import { Move, follow, lastSpeed } from '../../shared/gestures';
 
 /** Drag distance or flick speed that dismisses the sheet. */
 const CLOSE_DISTANCE = 80;
@@ -30,10 +31,10 @@ let nextId = 0;
     @if (shown()) {
       <div #layer class="tk-sheet-layer">
       <div class="tk-sheet-scrim" [class.out]="closing()" (click)="closed.emit()"></div>
-      <section #panel class="tk-sheet-panel" [class.out]="closing()" [class.dragging]="dragY() > 0" role="dialog" aria-modal="true"
-        [attr.aria-labelledby]="titleId" tabindex="-1" [style.transform]="dragY() > 0 ? 'translateY(' + dragY() + 'px)' : null">
+      <section #panel class="tk-sheet-panel" [class.out]="closing()" [class.dragging]="dragY() !== 0" role="dialog" aria-modal="true"
+        [attr.aria-labelledby]="titleId" tabindex="-1" [style.transform]="dragY() ? 'translateY(' + dragY() + 'px)' : null">
         <header (pointerdown)="dragStart($event)" (pointermove)="dragMove($event)" (pointerup)="dragEnd($event)"
-          (pointercancel)="dragEnd($event)">
+          (pointercancel)="dragCancel()">
           <span class="handle" aria-hidden="true"></span>
           <h2 [id]="titleId">{{ title() }}</h2>
           <button type="button" class="close" aria-label="Close" (click)="closed.emit()">
@@ -54,15 +55,15 @@ let nextId = 0;
       position: fixed; left: 0; right: 0; bottom: 0; z-index: calc(var(--z-sheet) + 1); max-height: 88dvh;
       display: flex; flex-direction: column; overflow: hidden;
       background: var(--raise); border: 1px solid var(--line-strong); border-bottom: 0; border-radius: 18px 18px 0 0;
-      box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 0 var(--raise), 0 -18px 48px rgba(0, 0, 0, 0.45); /* the first: no gap below when pulled up */
       padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
       animation: sheet-up var(--dur-3) var(--ease-out) backwards;
     }
     .tk-sheet-panel:focus { outline: none; }
     .tk-sheet-panel.dragging { transition: none; }
     .tk-sheet-panel:not(.dragging) { transition: transform var(--dur-2) var(--ease-out); }
-    .tk-sheet-scrim.out { animation: exit-fade var(--dur-2) var(--ease-in-out) both; }
-    .tk-sheet-panel.out { animation: sheet-down var(--dur-2) var(--ease-in-out) both; }
+    .tk-sheet-scrim.out { animation: exit-fade var(--dur-2) var(--ease-out) both; }
+    .tk-sheet-panel.out { animation: sheet-down var(--dur-2) var(--ease-out) both; }
     header {
       position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
       padding: 22px var(--s4) var(--s2); touch-action: none; cursor: grab;
@@ -106,7 +107,7 @@ export class SheetComponent {
   private readonly layer = viewChild<ElementRef<HTMLElement>>('layer');
   private returnFocus: HTMLElement | null = null;
   private exitTimer: ReturnType<typeof setTimeout> | null = null;
-  private drag: { y: number; t: number; id: number } | null = null;
+  private drag: { moves: Move[]; id: number } | null = null;
   private inerted: HTMLElement[] = [];
 
   constructor() {
@@ -185,23 +186,30 @@ export class SheetComponent {
 
   protected dragStart(event: PointerEvent): void {
     if ((event.target as HTMLElement).closest('button')) return;
-    this.drag = { y: event.clientY, t: event.timeStamp, id: event.pointerId };
+    this.drag = { moves: [{ y: event.clientY, t: event.timeStamp }], id: event.pointerId };
     (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
   }
 
   protected dragMove(event: PointerEvent): void {
     if (!this.drag || event.pointerId !== this.drag.id) return;
-    this.dragY.set(Math.max(0, event.clientY - this.drag.y));
+    this.drag.moves.push({ y: event.clientY, t: event.timeStamp });
+    this.dragY.set(follow(event.clientY - this.drag.moves[0].y));
   }
 
   protected dragEnd(event: PointerEvent): void {
     const drag = this.drag;
     this.drag = null;
     if (!drag) return;
-    const dy = Math.max(0, event.clientY - drag.y);
-    const velocity = dy / Math.max(1, event.timeStamp - drag.t);
+    const dy = event.clientY - drag.moves[0].y;
+    const velocity = lastSpeed([...drag.moves, { y: event.clientY, t: event.timeStamp }]);
     if (dy > CLOSE_DISTANCE || (dy > 12 && velocity > CLOSE_VELOCITY)) this.closed.emit();
     else this.dragY.set(0);
+  }
+
+  /** A cancelled touch was taken away, not let go: the sheet springs back and never closes. */
+  protected dragCancel(): void {
+    this.drag = null;
+    this.dragY.set(0);
   }
 
   private enter(): void {

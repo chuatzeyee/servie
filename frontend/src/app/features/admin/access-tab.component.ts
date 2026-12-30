@@ -27,7 +27,7 @@ import { ADMIN_STYLES } from './admin-ui';
     <div class="lead">
       <div>
         <h2>Profiles</h2>
-        <p class="sub">Each person has one. None hides a module, View reads, Edit changes and Manage does everything.</p>
+        <p class="sub">Everyone has one profile. For each module, None hides it, View lets them read it, Edit lets them change it and Manage lets them do everything.</p>
       </div>
       <button type="button" class="btn new" (click)="addProfile()"><ng-icon name="lucidePlus" size="16" aria-hidden="true" />New profile</button>
     </div>
@@ -54,7 +54,7 @@ import { ADMIN_STYLES } from './admin-ui';
       } @else {
         <section class="card panel"><div class="empty">
           <strong>No profiles yet</strong>
-          <p>A profile says what a group of people may open. Make one, then give it to people.</p>
+          <p>A profile decides what people can open and change. Create one, then give it to your teammates.</p>
           <button type="button" class="btn btn-primary" (click)="addProfile()">New profile</button>
         </div></section>
       }
@@ -111,7 +111,7 @@ export class AccessTabComponent implements OnInit {
 
   protected addProfile(): void {
     this.dialog().ask(
-      { title: 'New profile', body: 'It starts with every module closed. To start from another profile, duplicate that one.', field: { label: 'Name' }, action: 'Create', failed: 'Could not create the profile.' },
+      { title: 'New profile', body: 'It starts with every module on None. To start from another profile, duplicate that one instead.', field: { label: 'Name' }, action: 'Create', failed: 'Could not create the profile.' },
       async (name) => this.show(await this.access.createProfile(name)),
     );
   }

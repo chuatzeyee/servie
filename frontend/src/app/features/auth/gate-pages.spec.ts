@@ -62,11 +62,11 @@ describe('Signed-out pages', () => {
 
   it('says whose requests the form takes, and nothing about it without a division', () => {
     expect(text(create(RequestFormComponent, PROFILE))).toContain(
-      'For Operations staff and guests. No account needed: the Tech team triages every request.',
+      "For Operations staff and guests. You don't need an account. The Tech team looks at every request.",
     );
     TestBed.resetTestingModule();
     const plain = text(create(RequestFormComponent, { ...PROFILE, division: '' }));
-    expect(plain).toMatch(/IT request ?No account needed: the Tech team triages every request\./);
+    expect(plain).toMatch(/Send an IT request ?You don't need an account\. The Tech team looks at every request\./);
     expect(plain).not.toContain('staff');
   });
 

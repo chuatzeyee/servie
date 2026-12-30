@@ -175,9 +175,9 @@ def _read_export(blob: bytes, stop: threading.Event) -> tuple[list[dict] | None,
             elif take is not None:
                 found[-1].rows.append(fits(tuple(_cell(row, i) for i in take)))
     if answers is None and not saw_header:
-        raise bad("Empty spreadsheet")
+        raise bad("This spreadsheet is empty. Export your tickets again")
     if answers is None and not found:
-        raise bad("Missing expected columns (need at least Number and Description/Short description)")
+        raise bad("This file needs the column Number, and Description or Short description. Export it again with both")
     return answers, found
 
 
@@ -334,7 +334,7 @@ async def upload(
 
         return ok(await in_turn(matched, db, request))
     if not filename.lower().endswith(".xlsx"):
-        raise bad("Please upload an .xlsx export")
+        raise bad("Choose an .xlsx export")
 
     def as_sent(stop: threading.Event) -> dict:
         answers, found = _read_export(read_blob(file), stop)
@@ -762,7 +762,7 @@ def download(
     stmt = explore_select(db, scope, date_from, date_to, filters, q, noise)
     rows = sorted_rows(db, stmt, sort)
     if not rows:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "No rows match the filters")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No tickets match these filters. Clear one and try again")
     # scope and dates are validated above, so they are safe in the header
     name = f"tickets_{scope or 'all'}_{date_from or 'start'}_{date_to or 'end'}.xlsx"
     return _xlsx_response(rows, name)

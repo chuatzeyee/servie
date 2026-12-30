@@ -20,7 +20,13 @@ export const BOARD_STYLES = `
     color: var(--ink-3); font-size: 14px; text-align: center; padding: var(--s5) var(--s2);
     border: 1px dashed var(--line); border-radius: var(--r2);
   }
-  .card-wrap { border-radius: var(--r2); }
+  .card-wrap { position: relative; border-radius: var(--r2); }
+  /* where a saved task went: an even ring, once */
+  .landed::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+    box-shadow: 0 0 0 2px var(--duty); animation: landed 900ms var(--ease-out);
+  }
+  @keyframes landed { from { opacity: 1; } }
   .card-wrap:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   .lane-skel { padding: 0 var(--s2) var(--s2); }
 

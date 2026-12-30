@@ -21,17 +21,17 @@ import { GATE_STYLES } from '../auth/gate-styles';
             <app-gate-mark />
             <h1>Request received</h1>
             <p>
-              The {{ org.profile().short_name }} team has been notified and will be in touch at <strong>{{ email }}</strong>.
+              The {{ org.profile().short_name }} team has your request and will get back to you at <strong>{{ email }}</strong>.
             </p>
-            <button class="btn btn-primary" (click)="reset()">Submit another request</button>
+            <button class="btn btn-primary" (click)="reset()">Send another request</button>
           </div>
         } @else {
           <div class="gate-head">
             <app-gate-mark />
-            <h1>IT request</h1>
+            <h1>Send an IT request</h1>
             <p>
-              @if (org.profile().division; as division) {For {{ division }} {{ org.profile().request_audience }}. }No account needed: the {{ org.profile().short_name }} team
-              triages every request.
+              @if (org.profile().division; as division) {For {{ division }} {{ org.profile().request_audience }}. }You don't need an account. The {{ org.profile().short_name }} team
+              looks at every request.
             </p>
           </div>
 
@@ -45,7 +45,7 @@ import { GATE_STYLES } from '../auth/gate-styles';
               <input id="email" class="input" type="email" name="email" [(ngModel)]="email" [placeholder]="org.emailPlaceholder()" autocomplete="email" autocapitalize="off" spellcheck="false" required />
             </div>
             <div class="fg" style="--i: 2">
-              <label class="field" for="loc">Location (building, room)</label>
+              <label class="field" for="loc">Building and room (optional)</label>
               <input id="loc" class="input" name="loc" [(ngModel)]="location" [placeholder]="'e.g. ' + org.profile().example_location" />
             </div>
             <div class="fg" style="--i: 3">
@@ -53,8 +53,8 @@ import { GATE_STYLES } from '../auth/gate-styles';
               <input id="summary" class="input" name="summary" [(ngModel)]="summary" [placeholder]="'e.g. ' + org.profile().example_request" required />
             </div>
             <div class="fg" style="--i: 4">
-              <label class="field" for="detail">Details</label>
-              <textarea id="detail" class="input" rows="4" name="detail" [(ngModel)]="detail" placeholder="Anything that helps us act faster: deadlines, asset numbers, project name"></textarea>
+              <label class="field" for="detail">Details (optional)</label>
+              <textarea id="detail" class="input" rows="4" name="detail" [(ngModel)]="detail" placeholder="Anything that helps, such as a deadline, an asset number or a project name"></textarea>
             </div>
 
             @if (error()) {
@@ -89,7 +89,7 @@ export class RequestFormComponent {
 
   async submit(): Promise<void> {
     if (!this.name || !this.email || !this.summary) {
-      this.error.set('Please fill in your name, email and what you need.');
+      this.error.set('Add your name, your email and what you need.');
       this.focusFirstEmpty();
       return;
     }
@@ -112,7 +112,7 @@ export class RequestFormComponent {
       const detail =
         e instanceof HttpErrorResponse && typeof e.error?.detail === 'string'
           ? e.error.detail
-          : 'Could not send the request. Check your details and try again.';
+          : "Your request wasn't sent. Check your details and try again.";
       this.error.set(detail);
     } finally {
       this.busy.set(false);

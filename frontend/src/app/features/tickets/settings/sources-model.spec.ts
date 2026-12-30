@@ -94,9 +94,9 @@ describe('sources-model', () => {
       uploaded_by: null,
       created_at: '2026-10-03T00:00:00+00:00',
     };
-    expect(deleteImpact(batch)).toBe('Removes 1,000 tickets from 2 Jan to 10 Jul 2026 unless another upload covers them.');
+    expect(deleteImpact(batch)).toBe('Deletes 1,000 tickets from 2 Jan to 10 Jul 2026 for good, unless another upload has them too.');
     expect(deleteImpact({ ...batch, row_count: 1, first_opened: null, last_opened: null })).toBe(
-      'Removes 1 ticket from this file unless another upload covers them.',
+      'Deletes 1 ticket from this file for good, unless another upload has them too.',
     );
   });
 });

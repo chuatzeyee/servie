@@ -137,7 +137,7 @@ export class StocktakeCountComponent implements OnInit, OnDestroy {
         this.push(r.already_sighted ? 'dup' : 'sighted', r.asset.inventory_number, r.already_sighted ? `Already sighted. ${known}` : `Sighted. ${known}`);
       } else if (r.candidates.length) {
         this.candidates.set(r.candidates);
-        this.push('ambiguous', heard, `${r.candidates.length} assets could be meant. Pick one.`);
+        this.push('ambiguous', heard, `${r.candidates.length} assets could match. Choose one.`);
       } else {
         this.push('miss', heard, await this.whereElse(heard, method));
       }
@@ -145,7 +145,7 @@ export class StocktakeCountComponent implements OnInit, OnDestroy {
       this.refreshVariance();
     } catch (e: unknown) {
       const detail = e instanceof HttpErrorResponse && e.status < 500 ? e.error?.detail : null;
-      this.push('miss', heard, typeof detail === 'string' ? detail : 'Not saved. Check the connection and enter it again.');
+      this.push('miss', heard, typeof detail === 'string' ? detail : 'Not saved. Check your connection and enter it again.');
       this.beep(false);
     }
   }
@@ -156,10 +156,10 @@ export class StocktakeCountComponent implements OnInit, OnDestroy {
       try {
         const asset = await firstValueFrom(this.api.get<Asset>(`/inventory/scan/${encodeURIComponent(code)}`));
         if (asset.warehouse.id !== this.session().warehouse.id) {
-          return `Not expected here. The inventory has ${asset.inventory_number} in ${asset.warehouse.name}.`;
+          return `Not on this list. The inventory has ${asset.inventory_number} in ${asset.warehouse.name}.`;
         }
       } catch (e: unknown) {
-        if (e instanceof HttpErrorResponse && e.status === 404) return 'Unknown. No asset has this number.';
+        if (e instanceof HttpErrorResponse && e.status === 404) return 'No asset has this number. Check it and try again.';
       }
     }
     return 'No match in this warehouse.';
@@ -187,8 +187,8 @@ export class StocktakeCountComponent implements OnInit, OnDestroy {
 
   protected async finish(): Promise<void> {
     const missing = this.variance()?.missing.length;
-    const ask = missing === undefined ? 'The list has not loaded. Finish the count anyway?'
-      : missing ? `${missing} ${missing === 1 ? 'asset is' : 'assets are'} not sighted. Finish the count anyway?` : 'Everything is sighted. Finish the count?';
+    const ask = missing === undefined ? "The list hasn't loaded. Finish the count anyway?"
+      : missing ? `${missing} ${missing === 1 ? 'asset is' : 'assets are'} not sighted. Finish the count anyway?` : 'You\'ve sighted everything. Finish the count?';
     if (this.closing() || !confirm(ask)) return;
     this.voice.stop();
     this.closing.set(true);
@@ -197,7 +197,7 @@ export class StocktakeCountComponent implements OnInit, OnDestroy {
       const s = await firstValueFrom(this.api.post<StocktakeSession>(`/stocktake/sessions/${this.session().id}/close`));
       this.finished.emit(s);
     } catch {
-      this.error.set('The count is still open: it could not be finished. Try again.');
+      this.error.set("Could not finish the count, so it's still open. Try again.");
     } finally {
       this.closing.set(false);
     }

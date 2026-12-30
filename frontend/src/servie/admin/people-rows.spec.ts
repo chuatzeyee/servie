@@ -13,8 +13,8 @@ describe('the people to add', () => {
 
   it('need an address and a name each, 50 at most', () => {
     expect(wrongWith([EMPTY])).toMatch(/at least one/);
-    expect(wrongWith([{ ...EMPTY, email: 'ann', full_name: 'Ann' }])).toMatch(/whole e-mail address/);
-    expect(wrongWith([{ ...EMPTY, email: 'ann@example.com' }])).toMatch(/Give a name/);
+    expect(wrongWith([{ ...EMPTY, email: 'ann', full_name: 'Ann' }])).toMatch(/full email address/);
+    expect(wrongWith([{ ...EMPTY, email: 'ann@example.com' }])).toMatch(/Add a name/);
     const many = Array.from({ length: 51 }, (_, n) => ({ ...EMPTY, email: `p${n}@example.com`, full_name: 'P' }));
     expect(wrongWith(many)).toMatch(/50/);
     expect(wrongWith([...many.slice(1), EMPTY])).toBeNull();

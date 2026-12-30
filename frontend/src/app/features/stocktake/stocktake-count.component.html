@@ -4,7 +4,7 @@
     <header class="head">
       <div>
         <h1 id="stc-title">{{ session().warehouse.name }}</h1>
-        <p>{{ quarterLabel(session().quarter) }}, begun {{ session().started_at | date: 'd MMM y' }}</p>
+        <p>{{ quarterLabel(session().quarter) }}, started {{ session().started_at | date: 'd MMM y' }}</p>
       </div>
       <button type="button" class="btn finish" [disabled]="closing()" (click)="finish()">{{ closing() ? 'Finishing' : 'Finish' }}</button>
     </header>
@@ -27,7 +27,7 @@
             <span class="said"><b class="mono">{{ e.title }}</b><span>{{ e.detail }}</span></span>
           }
         } @else {
-          <span class="said"><span>Scan or type the first number. The answer shows here.</span></span>
+          <span class="said"><span>Scan or type the first number. You'll see the answer here.</span></span>
         }
       </div>
       @if (candidates().length) {
@@ -41,7 +41,7 @@
       @if (voice.listening()) {
         <p class="hearing" aria-live="polite"><span class="dot" aria-hidden="true"></span>{{ voice.interim() ? 'Heard: ' + voice.interim() : 'Listening. Say an inventory number.' }}</p>
       } @else if (voice.micStopped()) {
-        <p class="hearing stopped" role="alert">The microphone stopped. Tap it to go on.</p>
+        <p class="hearing stopped" role="alert">The microphone stopped. Tap it to carry on.</p>
       }
       <form class="entry" (submit)="sightEntry(); $event.preventDefault()">
         <div class="box">
@@ -61,7 +61,7 @@
 
     @if (earlier().length) {
       <div class="log">
-        <h2>Just before</h2>
+        <h2>Earlier</h2>
         <ul>
           @for (e of earlier(); track e.id) {
             <li [attr.data-o]="e.outcome">
@@ -75,7 +75,7 @@
     }
   </section>
 
-  <section class="card list" aria-label="Assets of this warehouse">
+  <section class="card list" aria-label="Assets in this warehouse">
     @if (variance(); as v) {
       <app-stocktake-items [variance]="v" [find]="entry()" [pickable]="true" [scroll]="!touch()" (pick)="sightListed($event)" />
     } @else if (failed()) {

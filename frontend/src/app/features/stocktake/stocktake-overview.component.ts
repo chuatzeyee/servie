@@ -17,7 +17,7 @@ import { speechCtor } from '../shared/speech';
 import { RoomRow, RoomState, knownRooms, percent, quarterChoices, quarterLabel, quarterOf, roomRows } from './stocktake-model';
 import { OVERVIEW_STYLES } from './stocktake-overview.styles';
 
-const STATE_LABEL: Record<RoomState, string> = { open: 'Under way', todo: 'Not begun', done: 'Counted' };
+const STATE_LABEL: Record<RoomState, string> = { open: 'In progress', todo: 'Not started', done: 'Counted' };
 const STATE_ICON: Record<RoomState, string> = { open: 'lucideScanLine', todo: 'lucideCircleDashed', done: 'lucideCheck' };
 /** Past counts shown at first; each needs a request of its own for its result. */
 const PAST_STEP = 6;

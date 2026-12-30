@@ -92,5 +92,5 @@ export function plural(n: number, one: string, many = `${one}s`): string {
 export function deleteImpact(batch: SourceBatch): string {
   const where =
     batch.first_opened && batch.last_opened ? spanText(batch.first_opened, batch.last_opened) : 'this file';
-  return `Removes ${plural(batch.row_count, 'ticket')} from ${where} unless another upload covers them.`;
+  return `Deletes ${plural(batch.row_count, 'ticket')} from ${where} for good, unless another upload has them too.`;
 }

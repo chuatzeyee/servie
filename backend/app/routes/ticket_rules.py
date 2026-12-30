@@ -267,7 +267,7 @@ def update_rule(
         if _is_shipped(rule.kind, rule.pattern):
             raise HTTPException(
                 status.HTTP_409_CONFLICT,
-                "Shipped rules keep their pattern: disable this one and add a new rule instead",
+                "You can't change the pattern of a shipped rule. Disable it and add a new one",
             )
         _ensure_new_pattern(db, body.kind, body.pattern)
     for field, value in body.model_dump().items():
@@ -284,7 +284,7 @@ def delete_rule(
     rule = _get_rule(db, rule_id)
     if _is_shipped(rule.kind, rule.pattern):
         raise HTTPException(
-            status.HTTP_409_CONFLICT, "Shipped rules can't be deleted: disable it instead"
+            status.HTTP_409_CONFLICT, "You can't delete a shipped rule. Disable it instead"
         )
     log_action(db, user.id, "delete_ticket_rule", "ticket_rule", rule.id, {"label": rule.label})
     db.delete(rule)

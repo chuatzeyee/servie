@@ -54,3 +54,36 @@ describe('the address, as it is typed', () => {
     expect(answers.size).toBe(2);
   }));
 });
+
+describe('registering', () => {
+  it('ends with the bell, which rings once and is not read out', fakeAsync(() => {
+    const account = { email: 'ada@example.com', name: 'Ada', organisations: [], may_register: true, why_not: null };
+    const get = (path: string) => of(path === '/organisations' ? account : { available: true, message: null });
+    const post = () => of({ address: 'northwind', name: 'Northwind' });
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: ApiService, useValue: { get, post } }] });
+    const fixture = TestBed.createComponent(RegisterPage);
+    tick();
+    fixture.detectChanges();
+    tick();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('servie-brand.rings')).toBeNull();
+    const type = (id: string, text: string) => {
+      const input = page.querySelector<HTMLInputElement>(`#${id}`)!;
+      input.value = text;
+      input.dispatchEvent(new Event('input'));
+    };
+    type('name', 'Northwind');
+    type('officer', 'Priya Nair');
+    type('officer-email', 'dpo@example.com');
+    page.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach((box) => box.click());
+    tick(350);
+    page.querySelector('form')!.dispatchEvent(new Event('submit'));
+    tick();
+    fixture.detectChanges();
+    expect(page.textContent).toContain('Northwind is registered');
+    const marks = page.querySelectorAll('servie-brand.rings');
+    expect(marks.length).toBe(1);
+    expect(marks[0].querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
+    expect(marks[0].textContent!.trim()).toBe('');
+  }));
+});

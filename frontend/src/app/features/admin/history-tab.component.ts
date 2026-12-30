@@ -40,7 +40,7 @@ const PAGE_SIZE = 100;
   template: `
     <section class="card panel" aria-labelledby="history-h">
       <header class="panel-head">
-        <div><h2 id="history-h">History</h2><p class="sub">Times are those of {{ zoneName() }}.</p></div>
+        <div><h2 id="history-h">History</h2><p class="sub">Times are in the {{ zoneName() }} time zone.</p></div>
         <div class="panel-acts">
           <button type="button" class="btn csv" [disabled]="!shown().length" (click)="download()"><ng-icon name="lucideDownload" size="16" aria-hidden="true" />Download as CSV</button>
         </div>
@@ -49,7 +49,7 @@ const PAGE_SIZE = 100;
       <div class="bar">
         <input class="input grow search" type="search" placeholder="Search" aria-label="Search the history" [value]="text()" (input)="text.set($any($event.target).value)" />
         <select class="input person" aria-label="Person" (change)="setPerson($any($event.target).value)">
-          <option value="" [selected]="person() === null">Everybody</option>
+          <option value="" [selected]="person() === null">Everyone</option>
           @for (u of users(); track u.id) {<option [value]="u.id" [selected]="u.id === person()">{{ u.full_name }}</option>}
         </select>
         <span class="dates">
@@ -113,13 +113,13 @@ const PAGE_SIZE = 100;
             @if (!error()) {
               <div class="empty">
                 <ng-icon name="lucideHistory" size="28" aria-hidden="true" /><strong>Nothing has been changed yet</strong>
-                <p>From now on this keeps who joined or left, whose profile or exceptions were changed, every change to teams, lists and settings, and who looked at the app as somebody else.</p>
+                <p>From now on, you'll see here who joined or left, whose profile or exceptions changed, every change to teams, lists and settings, and who viewed the app as someone else.</p>
               </div>
             }
           } @else {
             <div class="empty">
-              <ng-icon name="lucideSearchX" size="28" aria-hidden="true" /><strong>No entry fits</strong>
-              <p>{{ hasMore() ? 'None of the entries loaded so far. Older ones may.' : 'Look for something else, or show everything again.' }}</p>
+              <ng-icon name="lucideSearchX" size="28" aria-hidden="true" /><strong>Nothing matches</strong>
+              <p>{{ hasMore() ? 'No entry loaded so far matches, but an older one might.' : 'Search for something else, or show everything again.' }}</p>
               <button type="button" class="btn clear" (click)="clear()">Show everything</button>
             </div>
           }
@@ -180,9 +180,9 @@ export class HistoryTabComponent implements OnInit {
     const [shown, loaded] = [this.shown().length, this.rows().length];
     const count = this.sifted() ? `${shown} of ${loaded} entries` : loaded === 1 ? '1 entry' : `${loaded} entries`;
     const oldest = this.entries().at(-1);
-    if (!this.hasMore() || !oldest) return `${count}. That is all there is.`;
+    if (!this.hasMore() || !oldest) return `${count}. That's everything.`;
     const day = dayLabel(oldest.day, this.today());
-    return `${count}, back to ${/day$/.test(day) ? day.toLowerCase() : day}. ${this.sifted() ? 'Older ones are not loaded, and so not searched.' : 'Older ones are not loaded.'}`;
+    return `${count}, back to ${/day$/.test(day) ? day.toLowerCase() : day}. ${this.sifted() ? "Older ones aren't loaded yet, so they aren't searched." : "Older ones aren't loaded yet."}`;
   });
   /** Bumped on every request; an answer to an earlier one, asked with other filters, is thrown away. */
   private requestSeq = 0;
@@ -202,7 +202,7 @@ export class HistoryTabComponent implements OnInit {
     if (modules.status === 'fulfilled') this.modules.set(modules.value);
     if (org.status === 'fulfilled') this.structure.set(org.value);
     if ([users, profiles, modules, org].some((r) => r.status === 'rejected')) {
-      this.error.set('Some names could not be loaded, so some entries may call people or profiles deleted. Reload the page to try again.');
+      this.error.set("Some names didn't load, so entries may call people or profiles deleted when they aren't. Reload the page to try again.");
     }
   }
 

@@ -14,7 +14,7 @@ import { TICKETS_CLOCK } from '../tickets/state/tickets-store';
 import { HeroState, NO_COUNTS, ScopeCounts, hasNoData, homeWeek, staleNotice } from './pulse-model';
 
 /** The heading both Home modes show when last week fails to load; with a full stop it is also the loader's fallback. */
-export const WEEK_LOAD_ERROR = "Last week's tickets could not be loaded";
+export const WEEK_LOAD_ERROR = "Last week's tickets didn't load";
 
 /**
  * Data for the tickets-first Home: last week's insight (the exact request the Brief opens with, so the
@@ -47,7 +47,7 @@ export class HomePulseStore {
   private readonly sourcesLoader = createLoader(
     computed(() => (this.showTickets() ? 'sources' : null)),
     () => this.tickets.sources(),
-    'Could not load data sources.',
+    "Your data sources didn't load.",
   );
   readonly sources = this.sourcesLoader.data;
   readonly sourcesError = this.sourcesLoader.error;
@@ -106,7 +106,7 @@ export class HomePulseStore {
   private readonly teamLoader = createLoader(
     computed(() => (this.showTasks() || this.showInventory() ? 'team' : null)),
     () => this.api.get<Dashboard>('/dashboard'),
-    'Team items could not be loaded.',
+    "Your team's items didn't load.",
   );
   readonly team = this.teamLoader.data;
   readonly teamError = this.teamLoader.error;

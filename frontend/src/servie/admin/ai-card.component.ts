@@ -13,7 +13,7 @@ import { AiState, HostedService } from './hosted.service';
   template: `
     <section class="card panel">
       <header class="panel-head">
-        <div><h2 tabindex="-1">AI</h2><p class="sub">Answers questions in IT help and sums up tickets. Everything else works without it.</p></div>
+        <div><h2 tabindex="-1">AI</h2><p class="sub">When it's on, AI answers questions in IT help and sums up tickets for your whole organisation. Everything else works without it.</p></div>
       </header>
       @if (error()) {<div class="admin-error" role="alert">{{ error() }}</div>}
       @if (state(); as s) {
@@ -23,20 +23,20 @@ import { AiState, HostedService } from './hosted.service';
             <button type="button" class="btn" [class.btn-primary]="!s.on" [disabled]="busy()" (click)="turn(s)">{{ s.on ? 'Turn off' : 'Agree and turn on' }}</button>
           </div>
           <div class="notice">
-            <p>This text is then sent to {{ s.notice.provider }}, {{ s.notice.place }}:</p>
+            <p>When AI is on, Servie sends this text to {{ s.notice.provider }}, {{ s.notice.place }}:</p>
             <ul>
               @for (item of s.notice.sent; track item) {<li>{{ item }}</li>}
             </ul>
             <p>{{ s.notice.removed }}</p>
             <p>{{ s.notice.kept }}
               <a [href]="s.notice.terms" target="_blank" rel="noopener noreferrer">{{ s.notice.provider }}'s terms</a>,
-              <a [href]="s.notice.data" target="_blank" rel="noopener noreferrer">what it says of your data</a></p>
+              <a [href]="s.notice.data" target="_blank" rel="noopener noreferrer">what it says about your data</a></p>
           </div>
         } @else {
-          <div class="notice"><p>Not offered at the moment.</p></div>
+          <div class="notice"><p>AI isn't available at the moment.</p></div>
         }
       } @else if (absent()) {
-        <div class="notice"><p>Not offered yet.</p></div>
+        <div class="notice"><p>AI isn't available yet.</p></div>
       }
     </section>
   `,

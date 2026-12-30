@@ -105,7 +105,7 @@ def test_two_dependencies_that_would_close_a_loop_together(client, db_session, a
     other.execute("select pg_advisory_xact_lock(hashtextextended('servie dependencies ' || servie.current_org(), 0))")
     other.execute("insert into task_dependencies (task_id, depends_on_id) values (%s, %s)", (second["id"], task["id"]))
     with held_up(other, lambda: client.post(f"/api/tasks/{task['id']}/dependencies", json={"depends_on_id": second["id"]}, headers=admin_headers)) as [answer]:
-        assert (answer.status_code, answer.json()["detail"]) == (400, "That would create a dependency loop")
+        assert (answer.status_code, answer.json()["detail"]) == (400, "That would make the tasks wait for each other. Choose another task")
 
 
 def test_an_action_item_becomes_one_task(client, db_session, admin_headers, other, task):

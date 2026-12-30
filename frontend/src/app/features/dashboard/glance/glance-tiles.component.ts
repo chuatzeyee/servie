@@ -41,7 +41,7 @@ let nextId = 0;
               </span>
               <span class="t-label">{{ t.label }}</span>
               @if (t.value === null) {<span class="fig nil">No data</span>}
-              @else if (data.entrance) {<span class="fig" aria-hidden="true" [appCountUp]="t.value"></span>}
+              @else if (data.entrance) {<span class="fig" aria-hidden="true" [appCountUp]="t.value" [countUpFrom]="0"></span>}
               @else {<span class="fig" aria-hidden="true">{{ fmt(t.value) }}</span>}
               <span class="chg" [attr.data-tone]="t.change.tone">{{ t.change.text }}@if (t.flag) {<span class="flag"> {{ t.flag }}</span>}</span>
               <span class="spark" [style.--c]="t.color" aria-hidden="true">
@@ -58,7 +58,7 @@ let nextId = 0;
               <button #hit type="button" class="hit" [attr.aria-expanded]="pinned()" [attr.aria-controls]="id + 'open'"
                 [attr.aria-label]="aria()" (click)="toggle()"></button>
               <span class="t-label" aria-hidden="true">Open now</span>
-              @if (data.entrance) {<span class="fig" aria-hidden="true" [appCountUp]="b.open"></span>}
+              @if (data.entrance) {<span class="fig" aria-hidden="true" [appCountUp]="b.open" [countUpFrom]="0"></span>}
               @else {<span class="fig" aria-hidden="true">{{ fmt(b.open) }}</span>}
               <span class="chg old" [class.none]="!b.overMonth" aria-hidden="true">
                 @if (b.overMonth) {<span class="n">{{ fmt(b.overMonth) }}</span> over a month} @else {None over a month}
@@ -186,7 +186,7 @@ let nextId = 0;
     @keyframes g-rise { from { opacity: 0; transform: translateY(8px); } }
     @keyframes g-fade { from { opacity: 0; } }
     @keyframes g-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-    @keyframes g-pop { from { transform: scale(0); } }
+    @keyframes g-pop { from { opacity: 0; transform: scale(0.6); } }
     @keyframes g-grow { from { transform: scaleX(0); } }
     @keyframes g-pulse { 50% { opacity: 0.5; } }
     @container tiles (max-width: 680px) {

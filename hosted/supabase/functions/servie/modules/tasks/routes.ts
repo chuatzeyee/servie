@@ -96,7 +96,7 @@ export const routes: Routes = {
   "DELETE /api/tasks/{task_id}": async (c) => {
     const { db, user, access } = c;
     const task = await taskToDelete(c, c.path.task_id);
-    if (task.owner_id !== user.id && !atLeast(access.tasks, "manage")) refuse(403, "Only the owner or a manager can delete");
+    if (task.owner_id !== user.id && !atLeast(access.tasks, "manage")) refuse(403, "Only the owner or a manager can delete this task");
     await logAction(db, user.id, "delete_task", "task", task.id, { title: task.title });
     await db.run(sql`delete from tasks where id = ${task.id}`);
     return ok();

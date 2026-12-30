@@ -34,13 +34,13 @@ export const dependencies: Routes = {
     // two that are added together could close a loop that neither sees
     await oneAtATime(db, "dependencies");
     if (await db.value(sql`select 1 from task_dependencies where task_id = ${path.task_id} and depends_on_id = ${on}`)) {
-      refuse(409, "Dependency already exists");
+      refuse(409, "This task already depends on that one");
     }
     const loop = await db.value(sql`
       with recursive needed (id) as (
         select ${on}::int union select d.depends_on_id from task_dependencies d join needed on d.task_id = needed.id)
       select 1 from needed where id = ${path.task_id}`);
-    if (loop) refuse(400, "That would create a dependency loop");
+    if (loop) refuse(400, "That would make the tasks wait for each other. Choose another task");
     await db.insert("task_dependencies", { task_id: path.task_id, depends_on_id: on });
     await logAction(db, user.id, "add_dependency", "task", path.task_id, { on });
     return ok();

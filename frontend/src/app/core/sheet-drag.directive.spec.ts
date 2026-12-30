@@ -22,8 +22,9 @@ const BOTTOM = 'position: fixed; left: 0; right: 0; bottom: 0; height: 200px;';
 const CENTRED = 'position: fixed; left: 50%; top: 50%; width: 200px; height: 200px; transform: translate(-50%, -50%);';
 const SIDE = 'position: fixed; top: 0; right: 0; bottom: 0; width: 120px;';
 
-function pointer(type: string, y: number): PointerEvent {
-  return new PointerEvent(type, { pointerId: 7, pointerType: 'touch', button: 0, clientX: 20, clientY: y, bubbles: true });
+function pointer(type: string, y: number, t?: number): PointerEvent {
+  const event = new PointerEvent(type, { pointerId: 7, pointerType: 'touch', button: 0, clientX: 20, clientY: y, bubbles: true });
+  return t === undefined ? event : Object.defineProperty(event, 'timeStamp', { value: t });
 }
 
 function setup(layout: string) {
@@ -57,6 +58,31 @@ describe('SheetDragDirective', () => {
     drag(120);
     host.dispatchEvent(pointer('pointerup', 0));
     expect(fixture.componentInstance.dismissed).toBe(1);
+  });
+
+  it('dismisses on a flick, however long the finger was still before it', () => {
+    const { fixture, host, handle } = setup(BOTTOM);
+    const y = handle.getBoundingClientRect().top + 10;
+    handle.dispatchEvent(pointer('pointerdown', y, 0));
+    [10, 20, 30, 40].forEach((d) => host.dispatchEvent(pointer('pointermove', y + d, 500 + d)));
+    host.dispatchEvent(pointer('pointerup', y + 40, 540));
+    expect(fixture.componentInstance.dismissed).toBe(1);
+  });
+
+  it('springs back when the touch is cancelled, however far it was', () => {
+    const { fixture, host, drag } = setup(BOTTOM);
+    drag(120);
+    host.dispatchEvent(pointer('pointercancel', 0));
+    expect(fixture.componentInstance.dismissed).toBe(0);
+    expect(host.style.transform).toBe('');
+  });
+
+  it('gives a little when pulled up, and stays', () => {
+    const { fixture, host, drag } = setup(BOTTOM);
+    expect(drag(-30)).toBe('translateY(-5px)');
+    expect(drag(-300)).toBe('translateY(-12px)');
+    host.dispatchEvent(pointer('pointerup', 0));
+    expect(fixture.componentInstance.dismissed).toBe(0);
   });
 
   it('never drags a centred dialog, so its centring transform survives', () => {

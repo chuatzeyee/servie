@@ -143,8 +143,8 @@ class TestUpload:
             return resp.json()["detail"]
 
         assert "xlsx" in error("junk.xlsx", io.BytesIO(b"not a workbook"))
-        assert "Empty" in error("empty.xlsx", _sheet([None, None], []))
-        assert "Missing expected columns" in error("cols.xlsx", _sheet(["Number", "Opened"], []))
+        assert "This spreadsheet is empty" in error("empty.xlsx", _sheet([None, None], []))
+        assert "This file needs the column Number" in error("cols.xlsx", _sheet(["Number", "Opened"], []))
 
     def test_upload_skips_blank_lines(self, client, engineer_headers):
         rows = [RESOLUTION_ROWS[0], [None] * len(RESOLUTION_HEADER), RESOLUTION_ROWS[1]]

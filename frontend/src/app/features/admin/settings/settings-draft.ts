@@ -107,7 +107,7 @@ export class SettingsDraft {
   private check(changed: readonly FieldKey[]): Record<string, string> {
     const wrong: Record<string, string> = {};
     for (const key of changed) {
-      if (REQUIRED.has(key) && !this.line(key as LineKey).trim()) wrong[key] = 'This cannot be empty.';
+      if (REQUIRED.has(key) && !this.line(key as LineKey).trim()) wrong[key] = "This can't be empty.";
     }
     const hours = this.shown().session_hours;
     if (changed.includes('session_hours') && !(Number.isInteger(hours) && hours >= MIN_HOURS && hours <= MAX_HOURS)) {
@@ -126,7 +126,7 @@ export class SettingsDraft {
     });
     this.errors.set(Object.fromEntries(named));
     const all = named.length === faults.length && faults.length > 0;
-    this.failed.set(all ? 'Nothing was saved. See the marked fields.' : parseErrorDetail(error) ?? COULD_NOT);
+    this.failed.set(all ? 'Nothing was saved. Check the marked fields.' : parseErrorDetail(error) ?? COULD_NOT);
   }
 }
 

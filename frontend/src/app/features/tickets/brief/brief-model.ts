@@ -164,7 +164,7 @@ export function latestDataText(through: Record<Dataset, string | null>, scope: S
   const parts = DATASET_ORDER.filter((ds) => (scope === '' || scope === ds) && through[ds]).map(
     (ds) => `${DATASET_NOUN[ds]} data ends ${formatDay(through[ds] as string)}`,
   );
-  if (!parts.length) return scope === '' ? 'No ticket data has been uploaded yet.' : `No ${DATASET_NOUN[scope]} data has been uploaded yet.`;
+  if (!parts.length) return scope === '' ? 'Import a file from your ticket system to see your tickets here.' : `No ${DATASET_NOUN[scope]} data yet. Import a file to see it here.`;
   return `Latest ${parts.join('; ')}.`;
 }
 

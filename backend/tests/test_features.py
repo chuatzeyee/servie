@@ -213,7 +213,7 @@ def test_dependency_rejects_self_and_cycle(client, db_session, engineer_headers)
         f"/api/tasks/{c['id']}/dependencies", json={"depends_on_id": a["id"]}, headers=engineer_headers
     )
     assert r.status_code == 400
-    assert "loop" in r.json()["detail"]
+    assert "wait for each other" in r.json()["detail"]
 
 
 def test_duplicate_dependency_conflict(client, db_session, engineer_headers):

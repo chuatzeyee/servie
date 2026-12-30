@@ -126,7 +126,7 @@ def _open_ended(db: Session, a: date | None, b: date | None) -> tuple[date, date
     """Resolve a missing bound to the data bounds of every dataset."""
     bounds = [lohi for lohi in dataset_bounds(db).values() if lohi[0]]
     if not bounds:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "No ticket data uploaded yet")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No tickets yet. Import an export from your ticket system first")
     lo = min(first for first, _ in bounds)
     hi = max(last for _, last in bounds)
     label = period_label(a, b)  # 'All time' | 'Until …' | 'From …'
@@ -162,7 +162,7 @@ def _nonempty_report(db: Session, q: ReportQuery) -> dict:
     rep = _report(db, q)
     if not rep["total"]:
         raise HTTPException(status.HTTP_404_NOT_FOUND,
-                            "No tickets in this period for the selected teams")
+                            "No tickets in this period for the selected teams. Choose another period or more teams")
     return rep
 
 

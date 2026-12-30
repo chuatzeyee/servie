@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { AuthService } from '../../core/auth.service';
 import { Asset, StocktakeSession, Variance, Warehouse } from '../../core/models';
 import { StocktakeCountComponent } from './stocktake-count.component';
@@ -64,7 +65,7 @@ describe('stocktake', () => {
       can = () => true;
       TestBed.configureTestingModule({
         providers: [
-          provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
+          provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations(), provideRouter([]),
           { provide: AuthService, useValue: { can: (m: string, l?: string) => can(m, l), user: () => null } },
         ],
       });
@@ -85,7 +86,7 @@ describe('stocktake', () => {
 
     it('add up the quarter, and wait for a result before they say how many are sighted', () => {
       const f = overview((q) => [session(7, A, q, false)]);
-      expect(buttons(f)).toEqual(['Continue', 'Begin']);
+      expect(buttons(f)).toEqual(['Continue', 'Start']);
       expect(f.componentInstance.sighted()).toBeNull();
       reply('/stocktake/sessions/7/variance', variance([asset(1, 'LT-1')], [asset(2, 'LT-2')]));
       expect(f.componentInstance.sighted()).toEqual({ seen: 1, held: 3 });
@@ -99,7 +100,7 @@ describe('stocktake', () => {
 
     it('let somebody who may only look see results, and begin nothing', () => {
       can = (_, level) => level !== 'edit';
-      expect(buttons(overview((q) => [session(7, A, q, false)]))).toEqual(['See how far']);
+      expect(buttons(overview((q) => [session(7, A, q, false)]))).toEqual(['See progress']);
     });
 
     it('begin a count for the quarter that is chosen', fakeAsync(() => {

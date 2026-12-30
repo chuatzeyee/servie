@@ -272,7 +272,7 @@ def test_view_as_cannot_change_the_lists(client, db_session, admin_headers):
     headers = {"Authorization": f"Bearer {session['access_token']}"}
     assert _networks(client, headers)
     for resp in _writes(client, headers):
-        assert (resp.status_code, resp.json()["detail"]) == (403, "View-as is read-only.")
+        assert (resp.status_code, resp.json()["detail"]) == (403, "You can't change anything while viewing as someone else.")
 
 
 def test_changes_are_in_the_history(client, admin_headers, db_session):

@@ -9,6 +9,7 @@ import { AGREEMENT_VERSION, OPERATOR, SOURCE_CODE, TERMS_VERSION } from '../lega
 import { AccountStore } from '../session/account.store';
 import { keeper } from '../session/keeper';
 import { linkTo, pageHash } from '../session/place';
+import { BrandComponent } from './brand.component';
 import { FrameComponent } from './frame.component';
 import { OUTER_STYLES } from './outer.styles';
 import { RefusalComponent } from './refusal.component';
@@ -22,7 +23,7 @@ interface Available { readonly available: boolean; readonly message: string | nu
 @Component({
   selector: 'servie-register',
   standalone: true,
-  imports: [FormsModule, FrameComponent, RefusalComponent],
+  imports: [BrandComponent, FormsModule, FrameComponent, RefusalComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './register.page.html',
   styles: [OUTER_STYLES, REGISTER_STYLES],
@@ -98,7 +99,7 @@ export class RegisterPage implements OnDestroy {
     let state: AddressState;
     try {
       const { available, message } = await firstValueFrom(this.api.get<Available>(`/organisations/addresses/${address}`));
-      state = available ? { kind: 'free' } : { kind: 'refused', why: `${message ?? 'This address cannot be used'}.` };
+      state = available ? { kind: 'free' } : { kind: 'refused', why: `${message ?? 'You can\'t use this address'}.` };
     } catch {
       state = { kind: 'unknown' }; // registering asks again
     }
@@ -117,7 +118,7 @@ export class RegisterPage implements OnDestroy {
       window.scrollTo(0, 0);
     } catch (error) {
       const why = parseErrorDetail(error);
-      this.error.set(why ? `${why.replace(/\.$/, '')}.` : 'Servie did not answer. Look at your organisations before you try again: it may have been registered.');
+      this.error.set(why ? `${why.replace(/\.$/, '')}.` : 'Servie didn\'t answer. Your organisation may be registered already, so check your organisations before you try again.');
       if (why && /address/.test(why)) this.check(this.form().address);
     } finally {
       this.busy.set(false);

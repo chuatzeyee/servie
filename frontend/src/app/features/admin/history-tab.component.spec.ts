@@ -58,10 +58,10 @@ describe('HistoryTabComponent', () => {
   it('asks the server for a kind, and searches what is loaded', async () => {
     await show([row(2), row(1, { action: 'disable_user', detail: {} })], [row(2)]);
     const search = el().querySelector<HTMLInputElement>('.search')!;
-    search.value = 'switched off';
+    search.value = 'deactivated';
     search.dispatchEvent(new Event('input'));
     fixture.detectChanges();
-    expect(said()).toEqual(["Ada Lim switched off Kim Lee's account"]);
+    expect(said()).toEqual(["Ada Lim deactivated Kim Lee's account"]);
     expect(el().querySelector('footer')!.textContent).toContain('1 of 2 entries');
     el().querySelector<HTMLButtonElement>('[data-kind=user]')!.click();
     await settle();
@@ -70,7 +70,7 @@ describe('HistoryTabComponent', () => {
 
   it('says how far back it goes while older entries are not loaded, then loads them', async () => {
     await show(Array.from({ length: 100 }, (_, i) => row(200 - i)), [row(5)]);
-    expect(el().querySelector('footer')!.textContent).toMatch(/back to Sunday 20 December.*Older ones are not loaded\./);
+    expect(el().querySelector('footer')!.textContent).toMatch(/back to Sunday 20 December.*Older ones aren't loaded yet\./);
     el().querySelector<HTMLButtonElement>('.older')!.click();
     await settle();
     expect(history.calls.mostRecent().args[0].before_id).toBe(101);

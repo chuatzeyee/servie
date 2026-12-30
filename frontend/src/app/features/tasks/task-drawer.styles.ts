@@ -5,6 +5,7 @@
 export const TASK_DRAWER_STYLES = `
   .scrim { position: fixed; inset: 0; z-index: var(--z-sheet, 70); background: rgba(10, 8, 6, 0.6); animation: td-fade var(--dur-2, 240ms) ease-out both; }
   .drawer {
+    --leave: translateX(40px);
     position: fixed; top: 0; right: 0; bottom: 0; z-index: calc(var(--z-sheet, 70) + 1); width: min(700px, 100vw); max-height: 100dvh;
     display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line);
     box-shadow: -24px 0 64px rgba(0, 0, 0, 0.4);
@@ -63,8 +64,9 @@ export const TASK_DRAWER_STYLES = `
 
   @media (max-width: 600px) {
     .drawer {
+      --leave: translateY(100%); --leave-o: 1;
       top: calc(12px + env(safe-area-inset-top)); width: 100%; border-left: 0; border-top: 1px solid var(--line-strong);
-      border-radius: 16px 16px 0 0; box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.45);
+      border-radius: 16px 16px 0 0; box-shadow: 0 24px 0 var(--panel), 0 -12px 48px rgba(0, 0, 0, 0.45);
       animation: td-up 280ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
     }
     .sheet-grab { display: flex; flex: none; }

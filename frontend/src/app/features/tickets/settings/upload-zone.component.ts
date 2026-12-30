@@ -6,6 +6,7 @@ import {
 } from '@ng-icons/lucide';
 import { Observable, Subject, catchError, concatMap, map, of } from 'rxjs';
 import { OrgProfileService } from '../../../core/org-profile.service';
+import { RowsDirective } from '../../../core/rows.directive';
 import { TicketsApi, apiErrorMessage } from '../data/tickets-api';
 import { UploadReceipt } from '../models';
 import { fmtInt } from '../ui/chart-math';
@@ -33,7 +34,7 @@ function sizeText(bytes: number): string {
 /** Why a file is refused before upload, or '' when it can go. */
 function refusal(file: File): string {
   if (!file.name.toLowerCase().endsWith('.xlsx')) return 'Not an .xlsx file. Export the report as Excel (.xlsx).';
-  if (file.size > MAX_BYTES) return 'File too large (30 MB max).';
+  if (file.size > MAX_BYTES) return 'That file is over 30 MB. Export a shorter period and try again.';
   return '';
 }
 
@@ -43,11 +44,11 @@ export function receiptNotes(r: UploadReceipt): string[] {
   return [
     r.has_resolution ? 'Resolution dates found' : 'No resolution dates in this export',
     r.has_priority ? 'Priority found' : 'No priority column',
-    ...(r.dataset === 'incident' && !r.has_notes ? ['No resolution notes, so IT help cannot learn from these tickets'] : []),
+    ...(r.dataset === 'incident' && !r.has_notes ? ["No resolution notes, so IT help can't learn from these tickets"] : []),
     ...(r.unparsed_dates ? [`${plural(r.unparsed_dates, 'date')} could not be read`] : []),
     ...(r.skipped_rows ? [`${plural(r.skipped_rows, 'row')} without a ticket number left out`] : []),
-    ...(r.unclassified ? [`${plural(r.unclassified, 'ticket')} fell back to a category label`] : []),
-    ...(r.ignored_columns.length ? [`Ignored columns: ${r.ignored_columns.join(', ')}`] : []),
+    ...(r.unclassified ? [`${plural(r.unclassified, 'ticket')} matched no rule and got a category label`] : []),
+    ...(r.ignored_columns.length ? [`Columns left out: ${r.ignored_columns.join(', ')}`] : []),
   ];
 }
 
@@ -55,7 +56,7 @@ export function receiptNotes(r: UploadReceipt): string[] {
 @Component({
   selector: 'app-upload-zone',
   standalone: true,
-  imports: [NgIcon],
+  imports: [NgIcon, RowsDirective],
   providers: [
     provideIcons({ lucideCircleAlert, lucideCircleCheck, lucideFileSpreadsheet, lucideLoaderCircle, lucideRotateCw, lucideUpload }),
   ],
@@ -78,9 +79,9 @@ export function receiptNotes(r: UploadReceipt): string[] {
         <h3>Uploads</h3>
         @if (finished()) {<button type="button" class="link" (click)="clearFinished()">Clear finished</button>}
       </div>
-      <ol class="queue">
+      <ol class="queue" appRows>
         @for (it of items(); track it.id) {
-          <li class="item enter" [class]="it.status">
+          <li class="item enter-fade" [class]="it.status">
             <div class="row">
               <ng-icon class="file" name="lucideFileSpreadsheet" size="18" aria-hidden="true" />
               <span class="name" [title]="it.file.name">{{ it.file.name }}</span>
@@ -99,7 +100,7 @@ export function receiptNotes(r: UploadReceipt): string[] {
             }
             @if (it.receipt; as r) {
               <dl class="receipt">
-                <div><dt>Dataset</dt><dd>{{ datasetLabel[r.dataset] }}</dd></div>
+                <div><dt>Kind</dt><dd>{{ datasetLabel[r.dataset] }}</dd></div>
                 <div><dt>Rows</dt><dd class="num">{{ fmt(r.rows) }}</dd></div>
                 <div><dt>New</dt><dd class="num">{{ fmt(r.new) }}</dd></div>
                 <div><dt>Updated</dt><dd class="num">{{ fmt(r.updated) }}</dd></div>
@@ -157,6 +158,8 @@ export function receiptNotes(r: UploadReceipt): string[] {
     .size { color: var(--ink-3); font-family: var(--font-mono); flex: none; }
     .status { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex: none; color: var(--ink-2); }
     .done .status { color: var(--ok); }
+    .done .status ng-icon { animation: tick var(--dur-3) var(--ease-out) 80ms backwards; }
+    @keyframes tick { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
     .failed .status { color: var(--danger); }
     .bar { position: relative; height: 4px; margin-top: var(--s2); border-radius: 2px; background: var(--raise); box-shadow: var(--neu-inset); overflow: hidden; }
     .bar.run::after { content: ''; position: absolute; inset: 0; width: 35%; border-radius: 2px; background: var(--duty); animation: slide 1.2s var(--ease-in-out) infinite; }

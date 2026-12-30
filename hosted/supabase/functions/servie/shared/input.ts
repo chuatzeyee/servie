@@ -17,7 +17,7 @@ export interface Input {
 const MB = 1024 * 1024;
 /** A picture's own route refuses it at 1 MB with its own words; any other body is refused here. */
 const LIMIT = 4 * MB;
-const TOO_LARGE = "This is too large to send";
+const TOO_LARGE = "This is too large to send. Make it smaller and try again";
 
 /** For a request that says itself that it is too large: refused before anything else, signed in or not. */
 export function refuseLarge(request: Request, limit = LIMIT, words = TOO_LARGE): void {

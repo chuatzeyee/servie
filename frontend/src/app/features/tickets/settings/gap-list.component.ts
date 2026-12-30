@@ -28,7 +28,7 @@ const gapKey = (g: Gap): string => `${g.dataset}|${g.from}|${g.to}`;
   template: `
     @for (ds of datasets(); track ds.dataset) {
       <section class="ds" [attr.aria-label]="label(ds) + ' coverage'">
-        <h3>{{ label(ds) }} <span class="span">{{ ds.first ? span(ds.first, ds.last) : 'Never uploaded' }}</span></h3>
+        <h3>{{ label(ds) }} <span class="span">{{ ds.first ? span(ds.first, ds.last) : 'Nothing uploaded yet' }}</span></h3>
         <ul>
           @if (ds.missing_since) {
             <li class="warn">
@@ -65,14 +65,14 @@ const gapKey = (g: Gap): string => `${g.dataset}|${g.from}|${g.to}`;
                       {{ d.busy ? 'Saving...' : 'Acknowledge' }}</button>
                     <button type="button" class="btn btn-ghost" [disabled]="d.busy" (click)="draft.set(null)">Cancel</button>
                   </form>
-                  <p class="hint">Acknowledged gaps turn grey and stop warning everyone. Shared with all users.</p>
+                  <p class="hint">An acknowledged gap turns grey and stops the warnings for everyone.</p>
                   @if (d.error) {<p class="error" role="alert">{{ d.error }}</p>}
                 </li>
               }
             }
           }
           @if (!ds.missing_since && !ds.gaps.length && ds.first) {
-            <li class="ok"><ng-icon name="lucideCircleCheck" size="16" aria-hidden="true" /><span class="text">Continuous coverage, up to date.</span></li>
+            <li class="ok"><ng-icon name="lucideCircleCheck" size="16" aria-hidden="true" /><span class="text">No gaps, and up to date.</span></li>
           }
         </ul>
       </section>

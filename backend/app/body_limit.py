@@ -15,7 +15,7 @@ LIMIT = 4 * MB  # above the largest picture a route takes
 FILE_LIMIT = 31 * MB  # a 30 MB export and the form around it
 FILE_ROUTES = frozenset({"/api/tickets/upload", "/api/tickets/import/inspect", "/api/chatbot/kb"})
 OWN_LIMIT = frozenset({"/api/profile/logo"})  # these stop earlier by themselves, and say what an image may be
-TOO_LARGE = "This is too large to send"
+TOO_LARGE = "This is too large to send. Make it smaller and try again"
 
 
 class BodyLimit:

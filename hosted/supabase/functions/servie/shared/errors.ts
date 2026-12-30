@@ -19,7 +19,7 @@ export const ok = (data: unknown = null, meta?: Record<string, unknown>) =>
 
 const err = (message: string) => ({ success: false, data: null, error: message });
 
-const RETRY = "Conflicts with existing data, please retry";
+const RETRY = "This clashes with something already saved. Reload the page and try again";
 
 /** The SQLSTATE of what a query threw, or undefined. */
 export const sqlState = (error: unknown): string | undefined => {
@@ -39,9 +39,9 @@ export function errorResponse(error: unknown): Response {
     return Response.json({ detail: (error as Error).message }, { status: Number(state.slice(2)) });
   }
   if (state?.startsWith("23")) return Response.json(err(RETRY), { status: 409 });
-  if (state?.startsWith("22")) return Response.json(err("A value sent is not one that can be stored"), { status: 422 });
+  if (state?.startsWith("22")) return Response.json(err("Something you entered can't be saved. Check it and try again"), { status: 422 });
   if (state === "40P01" || state === "55P03") {
-    return Response.json(err("Someone else is changing this, please retry"), { status: 409 });
+    return Response.json(err("Someone else is changing this. Try again in a moment"), { status: 409 });
   }
   // the message may quote a row: the log gets the kind and the place, never the values
   console.error("failed", state ?? "", error instanceof Error ? `${error.name} ${error.stack?.split("\n").slice(1, 6).join("\n")}` : "");

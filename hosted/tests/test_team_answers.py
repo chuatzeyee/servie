@@ -189,5 +189,5 @@ def test_refusals_say_the_same(people, rows, same_answer, db_session):
     for person in (bo, di):
         assert same_answer(person, f"/api/leave/{entry.id}", "PUT", json=leave).status_code == 403
     assert same_answer(di, f"/api/leave/{entry.id}", "DELETE").status_code == 403
-    assert same_answer(cy, "/api/leave", "POST", json=leave).json()["detail"] == "Overlaps your existing annual leave (2026-08-03 to 2026-08-05)"
+    assert same_answer(cy, "/api/leave", "POST", json=leave).json()["detail"] == "This overlaps your annual leave (2026-08-03 to 2026-08-05). Choose other dates"
     assert same_answer(cy, f"/api/tasks/{task.id}", "DELETE").status_code in (403, 404)

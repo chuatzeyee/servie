@@ -12,7 +12,7 @@
 <div class="bar" role="search" aria-label="Find people">
   <div class="find">
     <ng-icon name="lucideSearch" size="16" aria-hidden="true" />
-    <input class="input" type="search" placeholder="Name or e-mail" aria-label="Search by name or e-mail" autocomplete="off" [ngModel]="filter().text" (ngModelChange)="narrow({ text: $event })" />
+    <input class="input" type="search" placeholder="Name or email" aria-label="Search by name or email" autocomplete="off" [ngModel]="filter().text" (ngModelChange)="narrow({ text: $event })" />
   </div>
   <button type="button" class="btn filters-btn" [attr.aria-expanded]="filtersShown()" aria-controls="people-filters" (click)="filtersShown.set(!filtersShown())">
     <ng-icon name="lucideListFilter" size="16" aria-hidden="true" />Filters{{ filtersOn() ? ' (' + filtersOn() + ')' : '' }}
@@ -32,11 +32,11 @@
       <option ngValue="all">All states</option>
       <option ngValue="active">Active</option>
       <option ngValue="disabled">Deactivated</option>
-      <option ngValue="exceptions">Own access rules</option>
+      <option ngValue="exceptions">Has exceptions</option>
     </select>
   </div>
   @if (canAdd()) {
-    <button type="button" class="btn btn-primary add" (click)="add.emit()"><ng-icon name="lucideUserPlus" size="16" aria-hidden="true" />Add people</button>
+    <button type="button" class="btn btn-primary add" (click)="add.emit()"><ng-icon name="lucideUserPlus" size="16" aria-hidden="true" />Add teammates</button>
   }
 </div>
 
@@ -53,7 +53,7 @@
 <div class="people" [class.choosing]="chosen().length">
   @if (people().length) {
     <div class="head">
-      <input type="checkbox" aria-label="Select everybody in the list" [checked]="allChosen()" [indeterminate]="chosen().length > 0 && !allChosen()" (change)="toggleAll()" />
+      <input type="checkbox" aria-label="Select everyone in the list" [checked]="allChosen()" [indeterminate]="chosen().length > 0 && !allChosen()" (change)="toggleAll()" />
       <span class="count" role="status">{{ filtered() ? people().length + ' of ' + total() : total() }} {{ total() === 1 ? 'person' : 'people' }}
         @if (filtered()) {<button type="button" class="clear" (click)="clearFilter()">Clear</button>}
       </span>
@@ -70,7 +70,7 @@
           <div class="row-name">
             <button type="button" class="who" [attr.aria-label]="'Edit ' + u.full_name" (click)="edit.emit(u)">{{ u.full_name }}</button>
             @if (store.isMe(u)) {<span class="tag">You</span>}
-            @if (u.has_overrides) {<span class="tag own" title="Some modules are set for this person alone, in Access">Own access rules</span>}
+            @if (u.has_overrides) {<span class="tag own" title="In Access, some modules are set for this person only">Has exceptions</span>}
             @if (u.status !== 'active') {<span class="tag">Deactivated</span>} @else {<span class="tag narrow">{{ store.profileName(store.profileOf(u)) }}</span>}
           </div>
           <div class="row-sub mail">{{ u.email }}</div>
@@ -98,8 +98,8 @@
       @if (store.loaded()) {
         <li class="empty">
           <ng-icon name="lucideSearch" size="22" aria-hidden="true" />
-          <strong>Nobody fits</strong>
-          <p>No person has this name or address with the filters you chose.</p>
+          <strong>Nobody matches</strong>
+          <p>Nobody has this name or email address with the filters you chose.</p>
           <button type="button" class="btn" (click)="clearFilter()">Clear the search and filters</button>
         </li>
       } @else if (!store.loadFailed()) {
@@ -115,7 +115,7 @@
     <div class="row-acts">
       <app-row-menu text="Change profile" label="Profile for the people you selected" [items]="profileItems()" [disabled]="store.working()" (picked)="giveProfile($event)" />
       <button type="button" class="btn" [disabled]="store.working()" (click)="deactivateChosen()">{{ store.working() ? 'Working' : 'Deactivate' }}</button>
-      <button type="button" class="icon-btn" aria-label="Select nobody" (click)="clearChosen()"><ng-icon name="lucideX" size="16" aria-hidden="true" /></button>
+      <button type="button" class="icon-btn" aria-label="Clear the selection" (click)="clearChosen()"><ng-icon name="lucideX" size="16" aria-hidden="true" /></button>
     </div>
   </div>
 }

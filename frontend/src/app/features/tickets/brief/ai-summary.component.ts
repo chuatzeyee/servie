@@ -75,7 +75,7 @@ function stamp(iso: string | undefined): string {
           </button>
         </div>
       } @else {
-        <p class="intro">A short narrative of this period, written from the numbers on this page.</p>
+        <p class="intro">Get a short summary of this period, written from the numbers on this page.</p>
         @if (error(); as e) {<p class="error" role="alert">{{ e }}</p>}
         <button type="button" class="btn generate" [disabled]="busy()" (click)="generate()">
           <ng-icon [name]="busy() ? 'lucideLoaderCircle' : 'lucideSparkles'" size="16" [class.spin]="busy()" />

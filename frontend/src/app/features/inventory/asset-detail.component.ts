@@ -11,6 +11,7 @@ import { OrgProfileService } from '../../core/org-profile.service';
 import { ReferenceService } from '../../core/reference.service';
 import { SHEET_STYLES } from '../shared/sheet';
 import { SheetDragDirective } from '../../core/sheet-drag.directive';
+import { SHEET_LEAVE } from '../shared/sheet-leave';
 import { ASSET_TYPE_LABELS } from './inventory-sheets.component';
 
 export type AssetLite = Asset;
@@ -39,6 +40,8 @@ const KIND_META: Record<string, { icon: string; label: string }> = {
 @Component({
   selector: 'app-asset-detail',
   standalone: true,
+  animations: [SHEET_LEAVE],
+  host: { '[@sheet]': '' },
   imports: [DatePipe, FormsModule, NgIcon, SheetDragDirective],
   providers: [provideIcons({ lucideArrowDownLeft, lucideArrowRight, lucideArrowUpRight, lucideCircle, lucideEye, lucidePlus, lucideTag, lucideUser, lucideWarehouse, lucideX })],
   template: `
@@ -134,7 +137,7 @@ const KIND_META: Record<string, { icon: string; label: string }> = {
       @if (loading()) {
         <p class="hint">Loading history</p>
       } @else if (movements().length === 0) {
-        <p class="hint">No recorded movements yet.</p>
+        <p class="hint">No movements yet.</p>
       } @else {
         <div class="timeline">
           @for (m of movements(); track m.id) {
@@ -362,7 +365,7 @@ export class AssetDetailComponent {
       this.updated.emit(updated);
       await this.loadMovements();
     } catch {
-      this.tagError.set('Could not save tags.');
+      this.tagError.set('Could not save the tags. Try again.');
     } finally {
       this.saving.set(false);
     }

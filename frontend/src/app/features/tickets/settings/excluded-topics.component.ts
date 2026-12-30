@@ -35,7 +35,7 @@ export class ExcludedTopicsComponent {
   protected readonly count = computed(() => this.ex.topics().length);
   protected readonly sub = computed(() =>
     this.tickets.view().noise === 'hide'
-      ? `Topics that are not incidents or problems, such as ${this.org.words().example_excluded_topic}. While Hide alerts is on they are left out of every figure, as monitoring alerts are. The same list as the Excluded button above the Brief.`
-      : 'Topics that are not incidents or problems. Hide alerts is off, so they are counted now; turn it on to leave them out. The same list as the Excluded button above the Brief.',
+      ? `Topics that are not incidents or problems, such as ${this.org.words().example_excluded_topic}. While Hide alerts is on, they are left out of every figure, like monitoring alerts. The Excluded button above the Brief shows the same list.`
+      : 'Topics that are not incidents or problems. Hide alerts is off, so they are counted now. Turn it on to leave them out. The Excluded button above the Brief shows the same list.',
   );
 }

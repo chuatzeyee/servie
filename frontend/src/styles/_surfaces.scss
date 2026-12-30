@@ -49,7 +49,7 @@ button.card:active,
   line-height: 1.1;
 }
 
-/* drifting glow orbs: fixed, slow, GPU-cheap; the shell stills them on data pages */
+/* glow orbs: fixed and still; the shell dims them on data pages */
 .orb {
   position: fixed;
   border-radius: 50%;
@@ -57,7 +57,6 @@ button.card:active,
   opacity: var(--orb-opacity);
   pointer-events: none;
   z-index: 0;
-  transition: opacity var(--dur-4) var(--ease-in-out);
 }
 .orb-a {
   width: 480px;
@@ -65,7 +64,6 @@ button.card:active,
   background: var(--orb-a, #ff9a52);
   top: -140px;
   right: -100px;
-  animation: drift-a 26s ease-in-out infinite alternate;
 }
 .orb-b {
   width: 380px;
@@ -73,17 +71,6 @@ button.card:active,
   background: var(--orb-b, #ff6b1a);
   bottom: -160px;
   left: 22%;
-  animation: drift-b 32s ease-in-out infinite alternate;
-}
-@keyframes drift-a {
-  to {
-    transform: translate(-110px, 130px) scale(1.15);
-  }
-}
-@keyframes drift-b {
-  to {
-    transform: translate(150px, -90px) scale(0.9);
-  }
 }
 
 /* marquee ticker */
@@ -181,6 +168,15 @@ button.card:active,
 }
 .cdk-drop-list-dragging .cdk-drag {
   transition: transform 200ms var(--ease-out);
+}
+/* let go: it glides from the hand to its place */
+.cdk-drag-animating {
+  transition: transform 180ms var(--ease-out);
+}
+/* on the list, since the card in the hand lets the pointer through */
+.cdk-drop-list-dragging,
+.cdk-drop-list-dragging * {
+  cursor: grabbing !important;
 }
 
 ::-webkit-scrollbar {

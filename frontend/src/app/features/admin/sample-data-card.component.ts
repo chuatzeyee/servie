@@ -30,7 +30,7 @@ const PATH = '/setup/sample';
           <header class="panel-head">
             <div>
               <h2 tabindex="-1">Sample data</h2>
-              <p class="sub">{{ s.added ? 'Invented people, tasks, devices and tickets are mixed with yours. Remove them when you start in earnest.' : 'Fills the app with invented people, tasks, devices and tickets, to try it out. You can remove them again.' }}</p>
+              <p class="sub">{{ s.added ? 'Made-up people, tasks, devices and tickets are mixed in with yours. Remove them when you start for real.' : 'Fill the app with made-up people, tasks, devices and tickets to try it out. You can remove them later.' }}</p>
             </div>
             <div class="panel-acts">
               @if (s.added) {
@@ -45,7 +45,7 @@ const PATH = '/setup/sample';
           }
           <div role="status">
             @if (s.stays.length) {
-              <h3>{{ s.removed ? 'Removed, except what you use' : 'Stays after removal, because you use it' }}</h3>
+              <h3>{{ s.removed ? 'Removed, except what you use' : 'These stay when you remove the rest, because you use them' }}</h3>
               <ul>
                 @for (row of s.stays; track $index) {
                   <li><span class="name">{{ row.name }}</span>&ngsp;<span class="why">{{ row.kind }}. {{ row.why }}</span></li>
@@ -95,7 +95,7 @@ export class SampleDataCardComponent implements OnInit {
   }
 
   protected async remove(): Promise<void> {
-    if (!confirm('Remove the sample data? Changes made to it are lost.')) return;
+    if (!confirm('Remove the sample data? You will also lose any changes made to it.')) return;
     await this.change(this.api.delete<SampleStatus>(PATH), 'Could not remove the sample data.');
   }
 

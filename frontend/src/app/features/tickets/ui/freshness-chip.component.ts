@@ -58,7 +58,7 @@ function toRow(dataset: Dataset, src: SourceDataset | undefined, today: Date): F
     through: last ? formatDay(last, false) : 'none',
     detail: last
       ? `Through ${formatDay(last)}, ${(src?.rows ?? 0).toLocaleString('en-GB')} tickets, ${STATUS_TEXT[status]}`
-      : 'Never uploaded',
+      : 'Nothing uploaded yet',
     gaps,
   };
 }

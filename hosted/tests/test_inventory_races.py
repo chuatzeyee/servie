@@ -95,7 +95,7 @@ def test_a_loan_of_an_asset_being_deleted(call, db_session, asset, first):
 
 def test_one_step_taken_twice(call, db_session, asset):
     answers = together(row("assets"), (asset,), *[call("POST", f"/api/inventory/assets/{asset}/stage", {"stage": "imaging"})] * 2)
-    assert (codes(answers), refusal(answers)) == ([200, 400], "Invalid transition imaging -> imaging")
+    assert (codes(answers), refusal(answers)) == ([200, 400], "This asset can't go from imaging to imaging")
     assert count(db_session, AssetMovement, kind=MovementKind.stage) == 1
 
 
@@ -104,7 +104,7 @@ def test_more_issues_of_a_key_than_copies(call, db_session, add, copies):
     key = add(WarehouseKey(label="Gate", copies=copies))
     issues = [call("POST", f"/api/keys/{key}/issue", {"holder": f"Person {n}"}) for n in range(copies + 1)]
     answers = together(row("warehouse_keys"), (key,), *issues)
-    assert (codes(answers), refusal(answers)) == ([201] * copies + [409], "All copies of this key are already issued out")
+    assert (codes(answers), refusal(answers)) == ([201] * copies + [409], "Every copy of this key is issued. Return one first")
     assert count(db_session, KeyIssue) == copies
 
 
@@ -125,7 +125,7 @@ def test_a_key_issued_while_it_is_deleted(call, db_session, add):
 def test_two_stocktakes_of_one_room(call, db_session, rooms):
     start = call("POST", "/api/stocktake/sessions", {"warehouse_id": rooms[0], "quarter": "2026-Q4"})
     answers = together(row("warehouses"), (rooms[0],), start, start)
-    assert (codes(answers), refusal(answers)) == ([201, 409], "An open stocktake session already exists for this warehouse")
+    assert (codes(answers), refusal(answers)) == ([201, 409], "A stocktake is already open for this warehouse. Finish it first")
     assert count(db_session, StocktakeSession) == 1
 
 

@@ -67,7 +67,7 @@ export type Entrance = 'rise' | 'fade' | 'none';
     @container editorial (max-width: 880px) { .row { grid-template-columns: minmax(0, 1fr); } }
     @container editorial (max-width: 560px) { .row, .lower { --g-gap: 14px; --g-pad: 16px; } }
     /* entrance: rise and stagger on the first visit, a short fade on return, nothing extra when switched in */
-    :host ::ng-deep .enter { animation-delay: calc(var(--i, 0) * 60ms); }
+    :host ::ng-deep .enter { animation-delay: calc(var(--i, 0) * 30ms); }
     :host([data-entrance='fade']) ::ng-deep .enter { animation: enter-fade 200ms var(--ease-out) backwards; }
     :host([data-entrance='none']) ::ng-deep .enter { animation: none; }
   `,

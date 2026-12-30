@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, input, output, signal, viewChild } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideChevronDown, lucideEllipsis } from '@ng-icons/lucide';
+import { MENU_MOTION } from '../../shared/open-motion';
 import { initialsOf } from './access-model';
 
 export interface MenuItem {
@@ -30,15 +31,16 @@ const GAP = 6;
         <ng-icon name="lucideEllipsis" size="18" aria-hidden="true" />
       }
     </button>
-    <div #menu popover="auto" role="menu" class="menu" [attr.aria-label]="label()" (beforetoggle)="place($event)" (toggle)="shown($event)" (keydown)="key($event)">
-      @if (open()) {
+    <div #menu popover="auto" role="menu" class="menu" [attr.aria-label]="label()" (beforetoggle)="place($event)" (toggle)="shown($event)" (keydown)="key($event)"
+      (transitionend)="drawn.set(open())">
+      @if (drawn()) {
         @for (i of items(); track i.key) {
           <button type="button" role="menuitem" tabindex="-1" [class.danger]="i.danger" [disabled]="i.disabled" (click)="pick(i)">{{ i.label }}</button>
         }
       }
     </div>
   `,
-  styles: `
+  styles: [MENU_MOTION, `
     :host { display: inline-flex; min-width: 0; max-width: 100%; }
     .person {
       display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 36px; padding: 3px 10px 3px 4px;
@@ -64,7 +66,7 @@ const GAP = 6;
       .menu button:hover:not(:disabled) { background: var(--panel); }
     }
     @media (pointer: coarse) { .icon-btn { width: 44px; height: 44px; } .person, .menu button { min-height: 44px; } }
-  `,
+  `],
 })
 export class MoreMenuComponent {
   readonly label = input.required<string>();
@@ -74,6 +76,8 @@ export class MoreMenuComponent {
   readonly picked = output<string>();
 
   protected readonly open = signal(false);
+  /** The entries stay until the menu has faded out. */
+  protected readonly drawn = signal(false);
   protected readonly initials = initialsOf;
   private readonly button = viewChild.required<ElementRef<HTMLButtonElement>>('button');
   private readonly menu = viewChild.required<ElementRef<HTMLElement>>('menu');
@@ -93,12 +97,16 @@ export class MoreMenuComponent {
     const opens = (event as ToggleEvent).newState === 'open';
     this.open.set(opens);
     if (!opens) return removeEventListener('scroll', this.scrolled, true);
+    this.drawn.set(true);
     addEventListener('scroll', this.scrolled, true);
     const at = this.button().nativeElement.getBoundingClientRect();
     const { clientWidth, clientHeight } = document.documentElement;
     const above = at.bottom > clientHeight * 0.6;
     const toLeft = at.left + at.width / 2 > clientWidth / 2;
-    Object.assign(this.menu().nativeElement.style, {
+    const { style } = this.menu().nativeElement;
+    style.setProperty('--pop-dy', above ? '4px' : '-4px');
+    Object.assign(style, {
+      transformOrigin: `${above ? 'bottom' : 'top'} ${toLeft ? 'right' : 'left'}`,
       top: above ? 'auto' : `${at.bottom + GAP}px`,
       bottom: above ? `${clientHeight - at.top + GAP}px` : 'auto',
       left: toLeft ? 'auto' : `${Math.max(EDGE, at.left)}px`,

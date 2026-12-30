@@ -16,7 +16,7 @@ interface Session {
   closed_at: string | null;
 }
 
-const ALREADY_OPEN = "An open stocktake session already exists for this warehouse";
+const ALREADY_OPEN = "A stocktake is already open for this warehouse. Finish it first";
 const UNIQUE = "23505";
 
 const sessions = (where: Sql): Sql => sql`
@@ -51,7 +51,7 @@ export const routes: Routes = {
     // shared: several people count at once, and closing waits for them
     const session = await db.one<Session>(sql`select * from stocktake_sessions where id = ${path.session_id} for share`)
       ?? refuse(404, "Stocktake session not found");
-    if (session.closed_at !== null) refuse(400, "Session is closed");
+    if (session.closed_at !== null) refuse(400, "This stocktake is closed. Start a new one to count again");
     const { match, candidates } = await matchAsset(db, session.warehouse_id, body.heard);
     if (match === undefined) {
       return ok({ matched: false, asset: null, already_sighted: false, candidates: await assetsOut(db, candidates) });
@@ -80,7 +80,7 @@ export const routes: Routes = {
 
   "POST /api/stocktake/sessions/{session_id}/close": async ({ db, user, path }) => {
     const session = await getLocked<Session>(db, "stocktake_sessions", path.session_id, "Stocktake session");
-    if (session.closed_at !== null) refuse(400, "Session already closed");
+    if (session.closed_at !== null) refuse(400, "This stocktake is already closed");
     await db.run(sql`update stocktake_sessions set closed_at = clock_timestamp() where id = ${session.id}`);
     await logAction(db, user.id, "close_stocktake", "stocktake", session.id);
     return ok(await sessionOut(db, session.id));

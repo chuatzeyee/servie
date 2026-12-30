@@ -66,7 +66,7 @@ class TestLeaveRoutes:
         assert _report(client, engineer_headers).status_code == 201
         resp = _report(client, engineer_headers, start_date="2026-08-05", end_date="2026-08-07")
         assert resp.status_code == 409
-        assert "Overlaps" in str(resp.json())
+        assert "This overlaps your" in str(resp.json())
 
     def test_overlap_other_user_ok(self, client, engineer_headers, manager_headers):
         assert _report(client, engineer_headers).status_code == 201

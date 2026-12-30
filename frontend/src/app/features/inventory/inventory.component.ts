@@ -142,7 +142,7 @@ const CREATE_LABELS: Record<Tab, string> = { assets: 'New asset', templates: 'Ne
                   </td>
                 </tr>
               } @empty {
-                <tr><td colspan="7" class="empty">No assets match the current filters.</td></tr>
+                <tr><td colspan="7" class="empty">No assets match your search and filters.</td></tr>
               }
             </tbody>
           </table>
@@ -175,7 +175,7 @@ const CREATE_LABELS: Record<Tab, string> = { assets: 'New asset', templates: 'Ne
             }
           </div>
         } @empty {
-          <p class="empty">No templates yet. Managers can define standard builds here.</p>
+          <p class="empty">No templates yet. Managers can save your standard builds here.</p>
         }
       </div>
     }
@@ -353,23 +353,23 @@ export class InventoryComponent implements OnInit {
       // Only a 400 means "out of sequence": offer override. Any other status
       // (403 no permission, 409, 500) is a genuine error, not an override case.
       if (!(e instanceof HttpErrorResponse && e.status === 400)) {
-        this.showError(apiError(e, 'Stage change failed'));
+        this.showError(apiError(e, 'Could not change the stage'));
         this.loadAssets();
         return;
       }
     }
-    if (this.auth.can('inventory', 'manage') && confirm(`"${STAGE_LABELS[a.stage]} to ${STAGE_LABELS[stage]}" is out of sequence. Override?`)) {
+    if (this.auth.can('inventory', 'manage') && confirm(`${STAGE_LABELS[a.stage]} to ${STAGE_LABELS[stage]} isn't the usual next step. Change the stage anyway?`)) {
       try {
         await firstValueFrom(this.api.post(`/inventory/assets/${a.id}/stage`, { stage, override: true }));
       } catch (e2) {
-        this.showError(apiError(e2, 'Stage change failed'));
+        this.showError(apiError(e2, 'Could not change the stage'));
       }
     }
     this.loadAssets();
   }
 
   async remove(a: Asset): Promise<void> {
-    if (!confirm(`Delete asset ${a.inventory_number}? This cannot be undone.`)) {
+    if (!confirm(`Delete ${a.inventory_number} and its movement history? This cannot be undone.`)) {
       return;
     }
     try {

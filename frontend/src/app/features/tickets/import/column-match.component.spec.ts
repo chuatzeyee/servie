@@ -74,7 +74,7 @@ describe('ColumnMatchComponent', () => {
     });
     expect(el.querySelector('#match-order')).toBeNull();
     expect(text()).toContain('Day first');
-    expect(text()).toContain('3 dates cannot be read and will be left empty');
+    expect(text()).toContain("3 dates can't be read and will be left empty");
     go().click();
     expect(sent[0].date_order).toBeNull();
   });
@@ -82,11 +82,11 @@ describe('ColumnMatchComponent', () => {
   it('says that a column has no readable date, or no date, instead of that all are clear', () => {
     const { choose, text } = open({ dates: { Created: count({ unreadable: 2 }), Closed: count({ clear: 1, unreadable: 1 }) } });
     choose('opened', 'Created');
-    expect(text()).toContain('2 dates cannot be read and will be left empty');
+    expect(text()).toContain("2 dates can't be read and will be left empty");
     expect(text()).toContain('Not recognised');
     expect(text()).not.toContain('Clear');
     choose('opened', 'Closed');
-    expect(text()).toContain('1 date cannot be read and will be left empty');
+    expect(text()).toContain("1 date can't be read and will be left empty");
     expect(text()).not.toContain('Clear in every row');
     choose('opened', 'Colour');
     expect(text()).toContain('No dates');
@@ -100,14 +100,14 @@ describe('ColumnMatchComponent', () => {
     });
     expect(text()).toContain('5 dates are day first and 1 is month first');
     choose('order', 'dmy');
-    expect(text()).toContain('1 date cannot be read and will be left empty');
+    expect(text()).toContain("1 date can't be read and will be left empty");
   });
 
   it('offers a remembered match for checking, with its order', () => {
     const { el, text, sent } = open({
       matches: { number: 'Key', description: 'Summary', closed_at: 'Closed' }, date_order: 'ambiguous', remembered: true, remembered_order: 'dmy',
     });
-    expect(text()).toContain('Same match as last time');
+    expect(text()).toContain('Matched the same way as last time');
     expect(el.querySelector<HTMLSelectElement>('#match-order')!.value).toBe('dmy');
     expect(sent).toEqual([]);
   });

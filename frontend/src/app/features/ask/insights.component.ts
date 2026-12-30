@@ -67,7 +67,7 @@ const PERIODS = [7, 30, 90];
 
         <section>
           <h3>Questions to cover</h3>
-          <p class="hint">Nothing in the knowledge base matched these, or the asker said the answer did not help: the articles to write or fix next.</p>
+          <p class="hint">The knowledge base had no match for these, or the answer didn't help. Write or fix these articles next.</p>
           @if (d.gaps.length) {
             <ul class="gaps">
               @for (g of d.gaps; track $index) {
@@ -112,7 +112,7 @@ const PERIODS = [7, 30, 90];
           <h3>Knowledge base</h3>
           <p class="hint">
             {{ s.articles | number }} articles@if (s.imported_at) {, updated {{ s.imported_at | date: 'd MMM yyyy' }}}, and {{ s.tickets | number }} resolved tickets with notes.
-            To update, export the Knowledge Articles list from {{ ticketSystem.name() }} as XML and import it here.
+            To update the articles, export the Knowledge Articles list from {{ ticketSystem.name() }} as XML and import it here.
           </p>
           @if (!s.tickets) {
             <p class="hint">
@@ -242,7 +242,7 @@ export class ChatInsightsComponent {
     this.error.set('');
     this.api.get<Insights>('/chatbot/insights', { days: this.days() }).subscribe({
       next: (d) => this.data.set(d),
-      error: () => this.error.set('The insights did not load. Try again.'),
+      error: () => this.error.set("The insights didn't load. Choose a period to try again."),
     });
   }
 
@@ -263,7 +263,7 @@ export class ChatInsightsComponent {
       this.imported.emit();
     } catch (e) {
       const detail = e instanceof HttpErrorResponse ? (e.error as { detail?: string } | null)?.detail : null;
-      this.notice.set(detail || 'The import failed.');
+      this.notice.set(detail || "The knowledge base wasn't imported. Check that the file is the XML export and try again.");
     } finally {
       this.importing.set(false);
     }

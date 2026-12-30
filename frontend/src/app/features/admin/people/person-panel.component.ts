@@ -52,16 +52,16 @@ const draftOf = (u: User): Draft =>
                 @for (p of store.profiles(); track p.id) {<option [ngValue]="p.id">{{ p.name }}</option>}
               </select>
               <p class="help" id="person-profile-help">
-                @if (store.isMe(u)) {You cannot change your own profile.}
-                @else if (u.has_overrides) {Some modules are set for this person alone. <a routerLink="/admin" [queryParams]="{ tab: 'access' }">See Access</a>}
-                @else {Decides what this person may open and change.}
+                @if (store.isMe(u)) {You can't change your own profile.}
+                @else if (u.has_overrides) {Some modules are set for this person only. <a routerLink="/admin" [queryParams]="{ tab: 'access' }">See Access</a>}
+                @else {Decides what this person can open and change.}
               </p>
             </div>
           }
           <div class="f">
-            <span class="l">In the teams</span>
+            <span class="l">Teams</span>
             @for (p of u.positions ?? []; track $index) {<span class="place">{{ label(p) }}</span>}
-            @empty {<p class="help">In no team yet. <a routerLink="/admin" [queryParams]="{ tab: 'teams' }">Arrange the teams</a></p>}
+            @empty {<p class="help">Not in a team yet. <a routerLink="/admin" [queryParams]="{ tab: 'teams' }">Set up teams</a></p>}
           </div>
           @if (error()) {<p class="wrong" role="alert">{{ error() }}</p>}
         </form>
@@ -126,7 +126,7 @@ export class PersonPanelComponent {
 
   protected close(): void {
     if (this.busy()) return;
-    if (this.dirty() && !confirm('Close without saving the changes?')) return;
+    if (this.dirty() && !confirm('Close without saving your changes?')) return;
     this.closed.emit();
   }
 
@@ -135,7 +135,7 @@ export class PersonPanelComponent {
     if (!user || this.busy() || !this.dirty()) return;
     const { full_name, title, job_title_id, profile_id } = this.draft();
     const name = full_name.trim();
-    if (!name) return this.error.set('Give a name.');
+    if (!name) return this.error.set('Add a name.');
     const changes: PersonChanges = {
       ...(name !== user.full_name && { full_name: name }),
       ...(title.trim() !== user.title && { title: title.trim() }),
